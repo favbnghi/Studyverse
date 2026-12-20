@@ -1,1377 +1,2636 @@
-<!-- STUDY HUB - TRANG CHỦ -->
-<header class="study-header" id="home">
-  <h1>STUDY HUB</h1>
-  <p>Góc học tập của học sinh lớp 8 ✨</p>
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8f5">
+
+  <title>Studyverse – Your Little Learning Space</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
 
   <style>
     :root {
       --bg: #fffaf7;
-      --surface: #ffffff;
-      --pink: #f5b8ce;
-      --pink-dark: #d982a5;
-      --pink-light: #fff0f5;
+      --white: #ffffff;
+      --pink: #f4b8ca;
+      --pink-light: #fde7ee;
+      --pink-dark: #c86d8d;
+      --cream: #fff3e8;
       --text: #51434a;
-      --muted: #927e87;
-      --border: #f3dce5;
-      --shadow: 0 8px 25px rgba(190, 125, 153, .10);
+      --muted: #927f87;
+      --border: #f1dfe5;
+      --shadow: 0 12px 32px rgba(166, 104, 127, .10);
+      --radius: 22px;
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
       scroll-behavior: smooth;
     }
 
     body {
-      margin: 0;
+      min-height: 100vh;
       background: var(--bg);
       color: var(--text);
-      font-family: "Be Vietnam Pro", Arial, sans-serif;
-      line-height: 1.7;
+      font-family: "Be Vietnam Pro", sans-serif;
+      line-height: 1.6;
     }
 
-    .study-header {
-      padding: 65px 20px 45px;
-      text-align: center;
-      background: linear-gradient(135deg, #fff0f5, #fffaf2);
+    button,
+    input {
+      font: inherit;
     }
 
-    .study-header h1 {
-      margin: 0;
-      color: var(--pink-dark);
-      font-size: clamp(36px, 7vw, 58px);
-      font-weight: 800;
-      letter-spacing: 2px;
+    button {
+      cursor: pointer;
     }
 
-    .study-header p {
-      margin: 8px 0 0;
-      color: var(--muted);
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    .study-nav {
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 10;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 13px 16px;
-      background: rgba(255, 255, 255, .94);
+      z-index: 100;
+      background: rgba(255, 250, 247, .94);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(12px);
     }
 
-    .study-nav a {
-      padding: 8px 14px;
-      border-radius: 30px;
-      color: var(--text);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      transition: .2s;
-    }
-
-    .study-nav a:hover {
-      background: var(--pink-light);
-      color: var(--pink-dark);
-    }
-
-    .study-main {
-      width: min(1100px, 92%);
-      margin: 35px auto 70px;
-    }
-
-    .study-main section {
-      margin-bottom: 35px;
-      padding: 25px;
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      background: var(--surface);
-      box-shadow: var(--shadow);
-      scroll-margin-top: 85px;
-    }
-
-    .study-main h2 {
-      margin: 0 0 10px;
-      color: var(--pink-dark);
-      font-size: 24px;
-    }
-
-    .study-main p {
-      color: var(--muted);
-    }
-
-    .subject-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .top-inner {
+      max-width: 1180px;
+      margin: auto;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
       gap: 18px;
     }
 
-    .subject-card {
-      display: block;
-      padding: 23px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: linear-gradient(145deg, #fff, #fff6f8);
-      color: var(--text);
-      text-decoration: none;
-      transition: transform .2s, box-shadow .2s;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: none;
+      background: none;
+      color: var(--pink-dark);
+      font-size: 1.3rem;
+      font-weight: 900;
     }
 
-    .subject-card:hover {
-      transform: translateY(-4px);
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f7c5d4, #fce8d9);
+      color: #a94d70;
+    }
+
+    .top-spacer {
+      flex: 1;
+    }
+
+    .search {
+      width: min(340px, 34vw);
+    }
+
+    .search input {
+      width: 100%;
+      padding: 11px 16px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      outline: none;
+      background: white;
+    }
+
+    .search input:focus {
+      border-color: var(--pink-dark);
+      box-shadow: 0 0 0 3px var(--pink-light);
+    }
+
+    .nav-btn,
+    .soft-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: var(--pink-light);
+      color: #a65374;
+      font-weight: 700;
+    }
+
+    .primary-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      background: var(--pink-dark);
+      color: white;
+      font-weight: 700;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: auto;
+      padding: 30px 22px 90px;
+    }
+
+    .view {
+      display: none;
+      animation: fade .22s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: .4;
+        transform: translateY(5px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 6vw, 62px);
+      border-radius: 30px;
+      background: linear-gradient(120deg,
+          #fff0f4,
+          #fff6ec 62%,
+          #fdf0e7);
       box-shadow: var(--shadow);
     }
 
-    .subject-card span {
-      font-size: 30px;
-    }
-
-    .subject-card h3 {
-      margin: 8px 0 3px;
+    .eyebrow {
       color: var(--pink-dark);
+      font-size: .78rem;
+      letter-spacing: 2px;
+      font-weight: 800;
+      text-transform: uppercase;
     }
 
-    .subject-card p {
-      margin: 0;
-      font-size: 13px;
+    .hero h1 {
+      margin: 12px 0;
+      color: #654b57;
+      font-size: clamp(2rem, 5vw, 3.7rem);
+      line-height: 1.15;
     }
 
-    @media (max-width: 600px) {
-      .study-header {
-        padding: 45px 15px 30px;
-      }
-
-      .study-nav {
-        justify-content: flex-start;
-        overflow-x: auto;
-        flex-wrap: nowrap;
-      }
-
-      .study-nav a {
-        white-space: nowrap;
-      }
-
-      .study-main {
-        width: 94%;
-        margin-top: 22px;
-      }
-
-      .study-main section {
-        padding: 18px;
-      }
-
-      .subject-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* =================================
-   STUDYVERSE - LITERATURE QUIZ
-================================= */
-
-    .literature-quiz {
-      margin-top: 30px;
-      padding: 24px;
-      background: #fff8fa;
-      border: 1px solid #f3dce5;
-      border-radius: 22px;
-      box-shadow: 0 8px 25px rgba(217, 130, 165, 0.08);
-    }
-
-    .literature-quiz h2 {
-      color: #c96f95;
-      margin-bottom: 8px;
-    }
-
-    .literature-quiz>p {
-      color: #927e87;
+    .hero p {
+      max-width: 580px;
       margin-bottom: 22px;
+      color: var(--muted);
     }
 
-    .quiz-question {
-      padding: 18px;
-      margin-bottom: 16px;
-      background: #fff;
-      border: 1px solid #f3dce5;
-      border-radius: 16px;
+    .hero-deco {
+      position: absolute;
+      right: 7%;
+      top: 12%;
+      font-size: clamp(4rem, 10vw, 8rem);
+      opacity: .22;
     }
 
-    .quiz-question>p {
-      color: #51434a;
-      margin-bottom: 14px;
-      line-height: 1.6;
-    }
-
-    .quiz-question label {
+    .section-head {
       display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px 12px;
-      margin: 7px 0;
-      border-radius: 10px;
-      background: #fff9fb;
-      color: #66535c;
+      justify-content: space-between;
+      align-items: end;
+      gap: 12px;
+      margin: 32px 0 16px;
+    }
+
+    .section-head h2 {
+      font-size: 1.45rem;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      padding: 21px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+      transition: .18s;
+    }
+
+    .card.clickable {
       cursor: pointer;
-      transition: 0.2s;
     }
 
-    .quiz-question label:hover {
-      background: #ffeaf1;
+    .card.clickable:hover {
+      transform: translateY(-3px);
+      border-color: #e9b6c8;
     }
 
-    .quiz-question input {
-      accent-color: #d982a5;
-      margin-top: 4px;
+    .grade-card {
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(145deg, #fff, #fff3f6);
     }
 
-    #bs-quiz-submit,
-    #bs-quiz-reset {
-      padding: 12px 20px;
+    .grade-num {
+      color: var(--pink-dark);
+      font-size: 2.5rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .card h3 {
+      margin: 8px 0 4px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .arrow {
+      align-self: flex-end;
+      color: var(--pink-dark);
+      font-size: 1.3rem;
+    }
+
+    .breadcrumb {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .breadcrumb button {
       border: none;
-      border-radius: 12px;
-      font-weight: 600;
+      background: none;
+      color: var(--pink-dark);
+      font-weight: 700;
+    }
+
+    .page-title {
+      margin-bottom: 5px;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+    }
+
+    .page-sub {
+      margin-bottom: 22px;
+      color: var(--muted);
+    }
+
+    .term-card {
+      min-height: 145px;
       cursor: pointer;
-      margin: 8px 6px 8px 0;
-      transition: 0.2s;
+      background: linear-gradient(145deg, #fff, #fff5ee);
     }
 
-    #bs-quiz-submit {
-      background: #e99ab7;
-      color: white;
+    .term-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: var(--cream);
+      font-size: 1.4rem;
     }
 
-    #bs-quiz-reset {
-      background: #fce5ed;
-      color: #b96e8d;
+    .subject-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 112px;
+      cursor: pointer;
     }
 
-    #bs-quiz-submit:hover,
-    #bs-quiz-reset:hover {
-      transform: translateY(-2px);
-      filter: brightness(0.97);
+    .subject-icon {
+      width: 54px;
+      height: 54px;
+      flex: 0 0 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: var(--pink-light);
+      font-size: 1.55rem;
     }
 
-    #bs-quiz-result {
-      margin-top: 22px;
-      color: #51434a;
+    .toolbar {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin: 18px 0;
     }
 
-    #bs-quiz-result:empty {
+    .content-layout {
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .sidebox {
+      position: sticky;
+      top: 88px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: white;
+    }
+
+    .side-link {
+      display: block;
+      width: 100%;
+      padding: 9px 10px;
+      border: none;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    .side-link:hover,
+    .side-link.active {
+      background: var(--pink-light);
+      color: #a65374;
+    }
+
+    .lesson-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .lesson {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: white;
+    }
+
+    .lesson-body {
+      display: none;
+      margin-top: 15px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .lesson.open .lesson-body {
+      display: block;
+    }
+
+    .footer {
+      padding: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+      font-size: .85rem;
+    }
+
+    .mobile-nav {
       display: none;
     }
 
-    #bs-quiz-result h3 {
-      color: #c96f95;
-    }
+    @media(max-width:760px) {
+      .top-inner {
+        padding: 10px 14px;
+        gap: 9px;
+      }
 
-    .quiz-score {
-      font-size: 32px;
-      font-weight: 800;
-      color: #d982a5;
-      margin: 12px 0;
-    }
+      .brand {
+        font-size: 1.05rem;
+      }
 
-    .quiz-review-item {
-      margin-top: 12px;
-      padding: 14px;
-      background: white;
-      border: 1px solid #f3dce5;
-      border-radius: 13px;
-      line-height: 1.6;
-    }
+      .search {
+        width: auto;
+        flex: 1;
+      }
 
-    .quiz-review-item p {
-      margin: 5px 0;
-    }
+      .top-inner>.nav-btn {
+        display: none;
+      }
 
-    @media (max-width: 600px) {
-      .literature-quiz {
+      main {
+        padding: 22px 14px 95px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+      }
+
+      .card {
         padding: 16px;
       }
 
-      .quiz-question {
-        padding: 13px;
+      .content-layout {
+        grid-template-columns: 1fr;
       }
 
-      #bs-quiz-submit,
-      #bs-quiz-reset {
-        width: 100%;
-        margin: 6px 0;
+      .sidebox {
+        position: static;
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+      }
+
+      .mobile-nav {
+        display: flex;
+        position: fixed;
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        z-index: 100;
+        justify-content: space-around;
+        padding: 8px;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, .95);
+        box-shadow: var(--shadow);
+      }
+
+      .mobile-nav button {
+        border: none;
+        background: none;
+        color: var(--muted);
+        font-size: .72rem;
+      }
+    }
+
+    @media(max-width:390px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 25px 20px;
       }
     }
   </style>
+</head>
 
-</header>
+<body>
 
-<nav class="study-nav">
-  <a href="#home">Trang chủ</a>
-  <a href="#hk1">Học kỳ 1</a>
-  <a href="#math">Toán</a>
-  <a href="#literature">Ngữ văn</a>
-  <a href="#english">Tiếng Anh</a>
-  <a href="#science">KHTN</a>
-</nav>
+  <div class="app">
 
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="top-inner">
 
-<main class="study-main">
+        <button class="brand" onclick="goHome()">
+          <span class="brand-mark">S</span>
+          Studyverse
+        </button>
 
-  <!-- TỔNG QUAN -->
-  <section id="hk1">
-    <h2>🌷 Lớp 8 – Học kỳ 1</h2>
-    <p>Chào mừng đến với không gian học tập Studyverse!</p>
-    <div class="subject-grid">
-      <a class="subject-card" href="#math">
-        <span>📐</span>
-        <h3>Toán học</h3>
-        <p>Đại số và Hình học</p>
-      </a>
+        <div class="top-spacer"></div>
 
-      <a class="subject-card" href="#literature">
-        <span>📖</span>
-        <h3>Ngữ văn</h3>
-        <p>Đọc hiểu và viết</p>
-      </a>
+        <label class="search">
+          <input id="globalSearch" type="search" placeholder="Tìm bài học..." oninput="searchLessons(this.value)">
+        </label>
 
-      <a class="subject-card" href="#english">
-        <span>🌍</span>
-        <h3>Tiếng Anh</h3>
-        <p>Grammar và Vocabulary</p>
-      </a>
+        <button class="nav-btn" onclick="showSaved()">
+          ♡ Đã lưu
+        </button>
 
-      <a class="subject-card" href="#science">
-        <span>🔬</span>
-        <h3>KHTN</h3>
-        <p>Hóa học, Vật lý, Sinh học</p>
-      </a>
-    </div>
-  </section>
-
-  <!-- TOÁN -->
-  <section id="math">
-    <h2>📐 Toán học</h2>
-    <p>Không gian học tập môn Toán lớp 8.</p>
-    <div class="subject-grid">
-      <div class="subject-card">
-        <span>➗</span>
-        <h3>Đại số</h3>
-        <p>Biểu thức đại số · Đa thức · Phân thức</p>
       </div>
-      <div class="subject-card">
-        <span>📏</span>
-        <h3>Hình học</h3>
-        <p>Tứ giác · Định lý · Hình học phẳng</p>
-      </div>
-      <div class="subject-card">
-        <span>🧠</span>
-        <h3>Bài tập</h3>
-        <p>Luyện tập và vận dụng kiến thức</p>
-      </div>
-      <div class="subject-card">
-        <span>📝</span>
-        <h3>Ôn tập</h3>
-        <p>Đề kiểm tra và tổng hợp công thức</p>
-      </div>
-    </div>
-  </section>
+    </header>
 
-  <!-- NGỮ VĂN -->
-  <section id="literature">
-    <h2>📖 Ngữ văn</h2>
-    <p>Đọc, hiểu và cảm nhận thế giới qua ngôn từ.</p>
-    <div class="subject-grid">
-      <div class="subject-card">
-        <span>📚</span>
-        <h3>Đọc hiểu</h3>
-        <p>Thể loại · Nội dung · Nghệ thuật</p>
-      </div>
-      <div class="subject-card">
-        <span>✍️</span>
-        <h3>Tiếng Việt</h3>
-        <p>Từ ngữ · Câu · Biện pháp tu từ</p>
-      </div>
-      <div class="subject-card">
-        <span>🖋️</span>
-        <h3>Tập làm văn</h3>
-        <p>Nghị luận · Thuyết minh · Tự sự</p>
-      </div>
-      <div class="subject-card">
-        <span>💬</span>
-        <h3>Nghị luận xã hội</h3>
-        <p>Luận điểm · Lý lẽ · Bằng chứng</p>
-        <!-- ĐẶT NỘI DUNG NLXH VÀO ĐÂY -->
+    <main>
 
-        <!-- ==============================
-     STUDYVERSE - ÔN TẬP NGỮ VĂN 8
-================================== -->
+      <!-- TRANG CHỦ -->
+      <section id="homeView" class="view active">
 
-        <div class="literature-content">
+        <div class="hero">
 
-          <h2>📚 KHO TÀNG ÔN TẬP NGỮ VĂN 8</h2>
-          <p>Hệ thống kiến thức, phương pháp làm bài và luyện tập.</p>
+          <div class="eyebrow">
+            YOUR LITTLE LEARNING SPACE
+          </div>
 
-          <style>
-            .literature-content {
-              margin-top: 25px;
-              color: #51434a;
-            }
+          <h1>
+            Learn gently.<br>
+            Grow endlessly.
+          </h1>
 
-            .literature-content h2,
-            .literature-content h3 {
-              color: #d982a5;
-            }
+          <p>
+            Một góc học tập nhỏ xinh để khám phá kiến thức,
+            luyện tập mỗi ngày và theo dõi hành trình trưởng thành
+            của bạn.
+          </p>
 
-            .literature-content details {
-              margin: 14px 0;
-              border: 1px solid #f3dce5;
-              border-radius: 15px;
-              background: #fffafc;
-              overflow: hidden;
-            }
+          <button class="primary-btn" onclick="document.getElementById('grades').scrollIntoView({behavior:'smooth'})">
+            Khám phá lớp học →
+          </button>
 
-            .literature-content summary {
-              padding: 16px;
-              cursor: pointer;
-              font-weight: 700;
-              color: #bd7191;
-              background: #fff0f5;
-            }
+          <div class="hero-deco">✿</div>
 
-            .literature-content .lesson {
-              padding: 16px;
-              line-height: 1.8;
-            }
-
-            .literature-content .example {
-              padding: 12px;
-              margin: 10px 0;
-              border-left: 3px solid #e9a6c0;
-              background: #fff1f6;
-              border-radius: 7px;
-            }
-
-            .literature-content table {
-              width: 100%;
-              border-collapse: collapse;
-              margin: 12px 0;
-              font-size: 14px;
-            }
-
-            .literature-content th,
-            .literature-content td {
-              border: 1px solid #f0dce4;
-              padding: 9px;
-              text-align: left;
-            }
-
-            .literature-content th {
-              background: #fff0f5;
-              color: #bd7191;
-            }
-
-            .literature-content .note {
-              color: #987d89;
-              font-size: 13px;
-            }
-          </style>
-
-          <!-- 1. KHUNG BÀI NLXH -->
-
-          <details open>
-            <summary>1. 🌷 Công thức viết bài nghị luận xã hội</summary>
-            <div class="lesson">
-
-              <h3>A. Mở bài – Dùng cho nhiều đề</h3>
-              <div class="example">
-                Trong cuộc sống hiện đại, bên cạnh những giá trị tốt đẹp mà con người luôn hướng đến, vẫn còn tồn tại
-                nhiều vấn đề đáng quan tâm. Một trong số đó là [vấn đề nghị luận]. Đây là vấn đề có ảnh hưởng nhất định
-                đến mỗi cá nhân và toàn xã hội, đòi hỏi chúng ta cần có nhận thức đúng đắn và hành động phù hợp.
-              </div>
-
-              <h3>B. Thân bài</h3>
-
-              <p><b>1. Giải thích khái niệm</b></p>
-              <p>Làm rõ vấn đề nghị luận là gì, biểu hiện của nó như thế nào.</p>
-
-              <p><b>2. Thực trạng</b></p>
-              <p>Nêu tình hình hiện nay, những biểu hiện thường gặp trong đời sống, học đường hoặc trên không gian mạng.
-              </p>
-
-              <p><b>3. Nguyên nhân</b></p>
-              <ul>
-                <li>Chủ quan: nhận thức chưa đúng, thiếu ý thức, thiếu khả năng tự kiểm soát.</li>
-                <li>Khách quan: tác động từ môi trường sống, gia đình, bạn bè, xã hội và công nghệ.</li>
-              </ul>
-
-              <p><b>4. Hậu quả</b></p>
-              <p>Phân tích ảnh hưởng đối với bản thân, gia đình, nhà trường và cộng đồng.</p>
-
-              <p><b>5. Dẫn chứng</b></p>
-              <p>Sử dụng một trường hợp thực tế, một nghiên cứu hoặc báo cáo đáng tin cậy, một sự việc được báo chí phản
-                ánh. Cần ghi đúng nguồn và chỉ dùng thông tin đã kiểm chứng.</p>
-
-              <p><b>6. Mở rộng và phản đề</b></p>
-              <p>Nhìn nhận vấn đề ở nhiều khía cạnh; phê phán hành vi sai trái nhưng tránh đánh đồng tất cả mọi người.
-                Có thể thừa nhận mặt tích cực nếu vấn đề có hai mặt.</p>
-
-              <p><b>7. Giải pháp</b></p>
-              <ul>
-                <li>Cá nhân: nâng cao nhận thức, rèn luyện ý thức và thay đổi hành vi.</li>
-                <li>Gia đình: quan tâm, định hướng và làm gương.</li>
-                <li>Nhà trường: giáo dục, tuyên truyền và xây dựng môi trường tích cực.</li>
-                <li>Xã hội: nâng cao trách nhiệm cộng đồng và thực hiện quy định phù hợp.</li>
-              </ul>
-
-              <p><b>8. Liên hệ bản thân</b></p>
-              <p>Nêu nhận thức, việc làm cụ thể và cam kết thay đổi của bản thân.</p>
-
-              <h3>C. Kết bài – Dùng cho nhiều đề</h3>
-              <div class="example">
-                Có thể thấy, [vấn đề nghị luận] là một vấn đề đáng để mỗi người suy ngẫm. Mỗi chúng ta cần bắt đầu từ
-                những nhận thức đúng đắn và hành động thiết thực để góp phần xây dựng một môi trường sống văn minh, lành
-                mạnh và tốt đẹp hơn.
-              </div>
-
-              <p class="note">Lưu ý: Đây là khung tham khảo. Khi làm bài, cần thay nội dung trong ngoặc vuông và điều
-                chỉnh câu chữ cho phù hợp với từng đề.</p>
-            </div>
-          </details>
-
-          <!-- 2. TÁM CHỦ ĐỀ -->
-
-          <details>
-            <summary>2. 📱 Nghiện mạng xã hội</summary>
-            <div class="lesson">
-              <p><b>Giải thích:</b> Là tình trạng sử dụng mạng xã hội quá mức, khó kiểm soát, ảnh hưởng đến học tập,
-                sinh hoạt và các mối quan hệ.</p>
-              <p><b>Thực trạng:</b> Dành quá nhiều thời gian lướt video, kiểm tra thông báo, chạy theo lượt thích và
-                bình luận.</p>
-              <p><b>Nguyên nhân:</b> Nhu cầu giải trí, tâm lý sợ bỏ lỡ thông tin, thiếu kỹ năng quản lý thời gian, sức
-                hấp dẫn của nội dung trực tuyến.</p>
-              <p><b>Hậu quả:</b> Sao nhãng học tập, giảm giao tiếp trực tiếp, tiếp nhận thông tin thiếu chọn lọc, ảnh
-                hưởng đến giấc ngủ và sinh hoạt.</p>
-              <p><b>Dẫn chứng có thể tìm:</b> Tài liệu của UNICEF về trẻ em và môi trường mạng; nghiên cứu về sức khỏe
-                tinh thần và thói quen sử dụng mạng xã hội; các trường hợp được báo chí phản ánh.</p>
-              <p><b>Phản đề:</b> Không thể phủ nhận mạng xã hội giúp kết nối, học tập và cập nhật thông tin. Điều quan
-                trọng là sử dụng có kiểm soát.</p>
-              <p><b>Giải pháp:</b> Lập thời gian biểu, chọn lọc nội dung, tắt thông báo không cần thiết, ưu tiên học tập
-                và giao tiếp ngoài đời.</p>
-              <p><b>Liên hệ:</b> Em cần sử dụng mạng xã hội đúng mục đích, không để thế giới trực tuyến chi phối cuộc
-                sống thực.</p>
-            </div>
-          </details>
-
-          <details>
-            <summary>3. 🎮 Nghiện trò chơi điện tử</summary>
-            <div class="lesson">
-              <p><b>Giải thích:</b> Là tình trạng dành quá nhiều thời gian cho trò chơi điện tử, mất khả năng kiểm soát
-                và để việc chơi ảnh hưởng đáng kể đến cuộc sống.</p>
-              <p><b>Thực trạng:</b> Chơi kéo dài, bỏ bê bài tập, thức khuya hoặc cáu gắt khi không được chơi.</p>
-              <p><b>Nguyên nhân:</b> Muốn giải trí, áp lực học tập, thiếu hoạt động thay thế, sức hấp dẫn của phần
-                thưởng trong trò chơi.</p>
-              <p><b>Hậu quả:</b> Học tập sa sút, sinh hoạt thiếu điều độ, hạn chế giao tiếp và ảnh hưởng đến sức khỏe.
-              </p>
-              <p><b>Dẫn chứng có thể tìm:</b> Tổ chức Y tế Thế giới (WHO) với tài liệu về rối loạn chơi game trong
-                ICD-11; nghiên cứu về hành vi chơi game và sức khỏe học đường.</p>
-              <p><b>Phản đề:</b> Trò chơi điện tử không hoàn toàn xấu; chúng có thể giúp giải trí, rèn luyện tư duy nếu
-                được sử dụng hợp lý.</p>
-              <p><b>Giải pháp:</b> Giới hạn thời gian, hoàn thành nhiệm vụ học tập trước, tham gia thể thao và hoạt động
-                ngoại khóa.</p>
-              <p><b>Liên hệ:</b> Em cần làm chủ thời gian và xem trò chơi là hình thức giải trí, không phải ưu tiên hàng
-                đầu.</p>
-            </div>
-          </details>
-
-          <details>
-            <summary>4. 🎭 Sống ảo và xây dựng hình ảnh giả tạo trên mạng</summary>
-            <div class="lesson">
-              <p><b>Giải thích:</b> Là việc quá chú trọng hình ảnh trên không gian mạng, đôi khi tạo dựng một cuộc sống
-                khác xa thực tế để thu hút sự chú ý.</p>
-              <p><b>Thực trạng:</b> Chạy theo lượt thích, phô trương, chỉnh sửa hình ảnh quá mức hoặc thể hiện bản thân
-                không chân thực.</p>
-              <p><b>Nguyên nhân:</b> Mong muốn được công nhận, tâm lý so sánh, áp lực từ xu hướng và sự thiếu tự tin.
-              </p>
-              <p><b>Hậu quả:</b> Dễ mất phương hướng, hình thành thói quen so sánh, tiêu tốn thời gian và làm giảm sự
-                chân thành trong quan hệ.</p>
-              <p><b>Dẫn chứng có thể tìm:</b> Tài liệu UNICEF về hình ảnh bản thân và an toàn trực tuyến; các bài nghiên
-                cứu về áp lực so sánh trên mạng xã hội.</p>
-              <p><b>Phản đề:</b> Chia sẻ hình ảnh, thành tựu hay khoảnh khắc đẹp không đồng nghĩa với sống ảo. Vấn đề
-                nằm ở sự giả tạo và lệ thuộc vào sự công nhận.</p>
-              <p><b>Giải pháp:</b> Sống chân thực, tôn trọng bản thân, hạn chế so sánh và cân bằng giữa đời sống trực
-                tuyến với thực tế.</p>
-              <p><b>Liên hệ:</b> Em cần trân trọng giá trị thật của mình thay vì chỉ tìm kiếm sự chú ý trên mạng.</p>
-            </div>
-          </details>
-
-          <details>
-            <summary>5. 🗑️ Vứt rác bừa bãi</summary>
-            <div class="lesson">
-              <p><b>Giải thích:</b> Là hành vi thải bỏ rác không đúng nơi quy định, gây mất vệ sinh và ảnh hưởng đến môi
-                trường.</p>
-              <p><b>Thực trạng:</b> Rác xuất hiện ở đường phố, trường học, công viên, kênh rạch và nơi công cộng.</p>
-              <p><b>Nguyên nhân:</b> Thiếu ý thức, tiện tay vứt bỏ, thiếu trách nhiệm và thói quen xấu.</p>
-              <p><b>Hậu quả:</b> Gây mất mỹ quan, ô nhiễm môi trường, tắc nghẽn hệ thống thoát nước và ảnh hưởng đến hệ
-                sinh thái.</p>
-              <p><b>Dẫn chứng có thể tìm:</b> Báo cáo môi trường của Bộ Nông nghiệp và Môi trường; tài liệu của UNEP về
-                ô nhiễm rác thải và quản lý chất thải.</p>
-              <p><b>Phản đề:</b> Không nên chỉ đổ lỗi cho cá nhân; hệ thống thu gom và cơ sở vật chất cũng cần được cải
-                thiện.</p>
-              <p><b>Giải pháp:</b> Bỏ rác đúng nơi, phân loại rác, tham gia vệ sinh trường lớp và nhắc nhở mọi người có
-                ý thức.</p>
-              <p><b>Liên hệ:</b> Em sẽ không xả rác bừa bãi và chủ động giữ gìn vệ sinh nơi mình sinh sống.</p>
-            </div>
-          </details>
-
-          <details>
-            <summary>6. 🛍️ Sử dụng và thải bỏ túi ni-lông không đúng cách</summary>
-            <div class="lesson">
-              <p><b>Giải thích:</b> Là việc lạm dụng túi ni-lông dùng một lần và vứt bỏ chúng thiếu kiểm soát.</p>
-              <p><b>Thực trạng:</b> Túi ni-lông được sử dụng phổ biến trong mua bán, sinh hoạt và thường bị thải bỏ sau
-                một lần sử dụng.</p>
-              <p><b>Nguyên nhân:</b> Giá thành thấp, tiện lợi, thói quen tiêu dùng và thiếu lựa chọn thay thế phù hợp.
-              </p>
-              <p><b>Hậu quả:</b> Làm gia tăng rác thải khó phân hủy, gây ô nhiễm đất, nước và có thể ảnh hưởng đến sinh
-                vật.</p>
-              <p><b>Dẫn chứng có thể tìm:</b> Tài liệu UNEP về ô nhiễm nhựa; báo cáo của cơ quan môi trường Việt Nam về
-                chất thải nhựa.</p>
-              <p><b>Phản đề:</b> Túi ni-lông có một số công dụng nhất định; mục tiêu là giảm sử dụng không cần thiết và
-                xử lý đúng cách, không phải quy kết mọi trường hợp sử dụng đều sai.</p>
-              <p><b>Giải pháp:</b> Dùng túi tái sử dụng, từ chối túi khi không cần, phân loại và bỏ rác đúng nơi quy
-                định.</p>
-              <p><b>Liên hệ:</b> Em có thể bắt đầu bằng việc mang túi cá nhân khi mua sắm và hạn chế đồ nhựa dùng một
-                lần.</p>
-            </div>
-          </details>
-
-          <details>
-            <summary>7. 🏫 Bạo lực học đường</summary>
-            <div class="lesson">
-              <p><b>Giải thích:</b> Là những hành vi cố ý gây tổn hại về thể chất hoặc tinh thần giữa các thành viên
-                trong môi trường học đường.</p>
-              <p><b>Thực trạng:</b> Có thể biểu hiện qua xúc phạm, cô lập, đe dọa, bắt nạt trực tiếp hoặc trên mạng.</p>
-              <p><b>Nguyên nhân:</b> Thiếu kỹ năng kiểm soát cảm xúc, mâu thuẫn không được giải quyết, ảnh hưởng từ môi
-                trường xung quanh và thiếu sự hỗ trợ kịp thời.</p>
-              <p><b>Hậu quả:</b> Gây tổn thương tinh thần, ảnh hưởng việc học, phá vỡ tình bạn và làm mất an toàn trường
-                học.</p>
-              <p><b>Dẫn chứng có thể tìm:</b> Các báo cáo của UNESCO về bạo lực và bắt nạt học đường; tài liệu UNICEF về
-                bảo vệ trẻ em.</p>
-              <p><b>Phản đề:</b> Không nên xem việc trêu chọc hay xúc phạm là chuyện đùa nếu hành vi đó khiến người khác
-                bị tổn thương.</p>
-              <p><b>Giải pháp:</b> Tôn trọng sự khác biệt, học cách giải quyết mâu thuẫn, báo với giáo viên hoặc người
-                lớn đáng tin cậy khi cần hỗ trợ.</p>
-              <p><b>Liên hệ:</b> Em sẽ không cổ vũ bạo lực, không chia sẻ nội dung bắt nạt và sẵn sàng tìm kiếm sự giúp
-                đỡ khi chứng kiến sự việc.</p>
-            </div>
-          </details>
-
-          <details>
-            <summary>8. 🤐 Nói tục, chửi thề</summary>
-            <div class="lesson">
-              <p><b>Giải thích:</b> Là việc sử dụng những từ ngữ thô tục, xúc phạm hoặc thiếu lịch sự trong giao tiếp.
-              </p>
-              <p><b>Thực trạng:</b> Một số học sinh sử dụng lời lẽ thiếu chuẩn mực khi trò chuyện, tranh cãi hoặc giao
-                tiếp trên mạng.</p>
-              <p><b>Nguyên nhân:</b> Bắt chước bạn bè, ảnh hưởng từ nội dung trực tuyến, thói quen giao tiếp và thiếu ý
-                thức về sức mạnh của ngôn từ.</p>
-              <p><b>Hậu quả:</b> Gây khó chịu, tổn thương người nghe, làm xấu hình ảnh bản thân và tạo môi trường giao
-                tiếp thiếu văn minh.</p>
-              <p><b>Dẫn chứng có thể tìm:</b> Quy tắc ứng xử trong trường học; tài liệu giáo dục về văn hóa giao tiếp và
-                ứng xử trên không gian mạng.</p>
-              <p><b>Phản đề:</b> Không phải mọi cách nói thân mật hay tiếng lóng đều xấu; cần phân biệt hoàn cảnh, đối
-                tượng và mức độ phù hợp.</p>
-              <p><b>Giải pháp:</b> Suy nghĩ trước khi nói, chọn từ ngữ lịch sự, kiểm soát cảm xúc và góp ý nhẹ nhàng khi
-                cần.</p>
-              <p><b>Liên hệ:</b> Em sẽ rèn luyện cách giao tiếp văn minh, tôn trọng người đối diện.</p>
-            </div>
-          </details>
-
-          <details>
-            <summary>9. 📚 Học vẹt, học tủ</summary>
-            <div class="lesson">
-              <p><b>Giải thích:</b> Học vẹt là ghi nhớ máy móc mà không hiểu bản chất; học tủ là chỉ tập trung vào một
-                số nội dung được dự đoán sẽ xuất hiện trong bài kiểm tra.</p>
-              <p><b>Thực trạng:</b> Chỉ học thuộc lời giải, học đối phó, bỏ qua kiến thức khác và lúng túng khi gặp câu
-                hỏi biến đổi.</p>
-              <p><b>Nguyên nhân:</b> Áp lực điểm số, thiếu phương pháp học, tâm lý ngại tư duy và mong muốn đạt kết quả
-                nhanh.</p>
-              <p><b>Hậu quả:</b> Kiến thức thiếu vững chắc, khó vận dụng, dễ quên và hạn chế khả năng tư duy độc lập.
-              </p>
-              <p><b>Dẫn chứng có thể tìm:</b> Tài liệu của UNESCO về phương pháp học tập; nghiên cứu giáo dục về học
-                thuộc máy móc và học tập chủ động.</p>
-              <p><b>Phản đề:</b> Ghi nhớ không phải điều xấu. Học thuộc có ích khi đi cùng hiểu bài, luyện tập và vận
-                dụng.</p>
-              <p><b>Giải pháp:</b> Hiểu bản chất, tự diễn đạt kiến thức, luyện nhiều dạng bài, ôn tập thường xuyên và
-                phân bổ thời gian hợp lý.</p>
-              <p><b>Liên hệ:</b> Em sẽ chủ động học hiểu thay vì chỉ ghi nhớ máy móc hoặc học đối phó.</p>
-            </div>
-          </details>
-
-          <!-- 3. HÁN VIỆT -->
-
-          <details>
-            <summary>10. 🈶 Từ Hán Việt và cách sử dụng</summary>
-            <div class="lesson">
-              <p><b>Từ Hán Việt</b> là những từ có yếu tố gốc Hán được đọc theo âm Hán Việt và sử dụng trong tiếng Việt.
-              </p>
-
-              <table>
-                <tr>
-                  <th>Từ</th>
-                  <th>Ý nghĩa</th>
-                  <th>Ví dụ</th>
-                </tr>
-                <tr>
-                  <td>Ý thức</td>
-                  <td>Sự nhận biết và tự giác</td>
-                  <td>Mỗi người cần nâng cao ý thức bảo vệ môi trường.</td>
-                </tr>
-                <tr>
-                  <td>Trách nhiệm</td>
-                  <td>Điều phải làm và chịu trách nhiệm</td>
-                  <td>Học sinh cần có trách nhiệm với hành động của mình.</td>
-                </tr>
-                <tr>
-                  <td>Văn minh</td>
-                  <td>Tiến bộ trong cách sống và ứng xử</td>
-                  <td>Hãy xây dựng môi trường học đường văn minh.</td>
-                </tr>
-                <tr>
-                  <td>Nhân ái</td>
-                  <td>Yêu thương con người</td>
-                  <td>Lòng nhân ái giúp con người biết sẻ chia.</td>
-                </tr>
-                <tr>
-                  <td>Hậu quả</td>
-                  <td>Kết quả xấu do một việc gây ra</td>
-                  <td>Hành vi thiếu trách nhiệm có thể để lại hậu quả nghiêm trọng.</td>
-                </tr>
-                <tr>
-                  <td>Giải pháp</td>
-                  <td>Cách giải quyết vấn đề</td>
-                  <td>Chúng ta cần tìm ra giải pháp phù hợp.</td>
-                </tr>
-                <tr>
-                  <td>Hiện tượng</td>
-                  <td>Sự việc xảy ra và có thể quan sát</td>
-                  <td>Đây là hiện tượng đáng quan tâm trong xã hội.</td>
-                </tr>
-                <tr>
-                  <td>Nhận thức</td>
-                  <td>Quá trình hiểu và đánh giá sự vật</td>
-                  <td>Cần thay đổi nhận thức trước khi thay đổi hành động.</td>
-                </tr>
-                <tr>
-                  <td>Phẩm chất</td>
-                  <td>Đặc điểm tốt đẹp của con người</td>
-                  <td>Trung thực là phẩm chất đáng quý.</td>
-                </tr>
-                <tr>
-                  <td>Thiết thực</td>
-                  <td>Có ích và phù hợp thực tế</td>
-                  <td>Hãy bắt đầu bằng những hành động thiết thực.</td>
-                </tr>
-              </table>
-
-              <h3>Một số yếu tố Hán Việt thường gặp</h3>
-              <ul>
-                <li>Nhân: người – nhân ái, nhân loại.</li>
-                <li>Đức: phẩm chất tốt – đạo đức, đức tính.</li>
-                <li>Học: học tập – học vấn, học thuật.</li>
-                <li>Văn: chữ nghĩa, văn hóa – văn minh, văn học.</li>
-                <li>Tâm: lòng, suy nghĩ – tâm hồn, lương tâm.</li>
-                <li>Bảo: giữ gìn – bảo vệ, bảo tồn.</li>
-                <li>Trách: bổn phận – trách nhiệm.</li>
-              </ul>
-
-              <p class="note">Không nên cố nhồi nhét từ Hán Việt vào bài. Chỉ sử dụng khi hiểu nghĩa và phù hợp ngữ
-                cảnh.</p>
-            </div>
-          </details>
-
-          <!-- 4. SẮC THÁI NGHĨA -->
-
-          <details>
-            <summary>11. 🎨 Sắc thái nghĩa của từ</summary>
-            <div class="lesson">
-              <p>Sắc thái nghĩa là phần ý nghĩa bổ sung thể hiện thái độ, cảm xúc hoặc cách đánh giá của người nói,
-                người viết.</p>
-
-              <table>
-                <tr>
-                  <th>Nhóm từ</th>
-                  <th>Sắc thái</th>
-                  <th>Ví dụ</th>
-                </tr>
-                <tr>
-                  <td>Chăm chỉ</td>
-                  <td>Tích cực</td>
-                  <td>Bạn ấy chăm chỉ học tập.</td>
-                </tr>
-                <tr>
-                  <td>Siêng năng</td>
-                  <td>Tích cực, nhấn mạnh sự cần cù</td>
-                  <td>Đức tính siêng năng rất đáng quý.</td>
-                </tr>
-                <tr>
-                  <td>Lười biếng</td>
-                  <td>Tiêu cực</td>
-                  <td>Lười biếng khiến công việc trì trệ.</td>
-                </tr>
-                <tr>
-                  <td>Hy sinh</td>
-                  <td>Trang trọng, tích cực</td>
-                  <td>Cha mẹ hy sinh vì con cái.</td>
-                </tr>
-                <tr>
-                  <td>Chết</td>
-                  <td>Trung tính, trực tiếp</td>
-                  <td>Cây đã chết.</td>
-                </tr>
-                <tr>
-                  <td>Qua đời</td>
-                  <td>Trang trọng, thể hiện sự kính trọng</td>
-                  <td>Ông đã qua đời.</td>
-                </tr>
-                <tr>
-                  <td>Ăn</td>
-                  <td>Trung tính</td>
-                  <td>Em ăn cơm.</td>
-                </tr>
-                <tr>
-                  <td>Xơi</td>
-                  <td>Lịch sự hoặc trang trọng tùy ngữ cảnh</td>
-                  <td>Mời ông xơi cơm.</td>
-                </tr>
-                <tr>
-                  <td>Trẻ con</td>
-                  <td>Thông dụng</td>
-                  <td>Trẻ con cần được chăm sóc.</td>
-                </tr>
-                <tr>
-                  <td>Thiếu nhi</td>
-                  <td>Trang trọng hơn</td>
-                  <td>Thiếu nhi là thế hệ tương lai.</td>
-                </tr>
-              </table>
-
-              <h3>Các sắc thái thường gặp</h3>
-              <ul>
-                <li>Sắc thái tích cực: khen ngợi, trân trọng, yêu quý.</li>
-                <li>Sắc thái tiêu cực: chê bai, phê phán, coi thường.</li>
-                <li>Sắc thái trung tính: thông báo, miêu tả khách quan.</li>
-                <li>Sắc thái trang trọng: thường dùng trong văn bản chính thức.</li>
-                <li>Sắc thái thân mật: thường dùng trong giao tiếp gần gũi.</li>
-              </ul>
-            </div>
-          </details>
-
-          <!-- 5. NHẬN BIẾT VĂN BẢN NGHỊ LUẬN -->
-
-          <details>
-            <summary>12. 🔎 Nhận biết văn bản nghị luận</summary>
-            <div class="lesson">
-              <h3>Dấu hiệu của văn bản nghị luận</h3>
-              <ul>
-                <li>Nêu ra một vấn đề hoặc ý kiến cần bàn luận.</li>
-                <li>Thể hiện quan điểm, thái độ của người viết.</li>
-                <li>Sử dụng luận điểm, lý lẽ và bằng chứng.</li>
-                <li>Nhằm thuyết phục người đọc, người nghe.</li>
-              </ul>
-
-              <h3>Các thành phần quan trọng</h3>
-              <table>
-                <tr>
-                  <th>Thành phần</th>
-                  <th>Khái niệm</th>
-                  <th>Cách nhận biết</th>
-                </tr>
-                <tr>
-                  <td>Luận đề</td>
-                  <td>Vấn đề lớn được bàn luận</td>
-                  <td>Toàn bộ văn bản đang bàn về điều gì?</td>
-                </tr>
-                <tr>
-                  <td>Luận điểm</td>
-                  <td>Ý kiến chính làm sáng tỏ luận đề</td>
-                  <td>Người viết khẳng định điều gì?</td>
-                </tr>
-                <tr>
-                  <td>Lý lẽ</td>
-                  <td>Lập luận giải thích, phân tích, chứng minh</td>
-                  <td>Vì sao ý kiến đó hợp lý?</td>
-                </tr>
-                <tr>
-                  <td>Bằng chứng</td>
-                  <td>Sự việc, số liệu, nhân vật hoặc dẫn liệu thực tế</td>
-                  <td>Có điều gì chứng minh cho ý kiến?</td>
-                </tr>
-              </table>
-
-              <h3>Các phương pháp lập luận</h3>
-              <ul>
-                <li><b>Giải thích:</b> Làm rõ khái niệm, ý nghĩa của vấn đề.</li>
-                <li><b>Chứng minh:</b> Dùng bằng chứng để làm sáng tỏ nhận định.</li>
-                <li><b>Phân tích:</b> Chia vấn đề thành các khía cạnh để xem xét.</li>
-                <li><b>Bình luận:</b> Đánh giá, nhận xét về vấn đề.</li>
-                <li><b>So sánh:</b> Đối chiếu các sự vật, hiện tượng hoặc quan điểm.</li>
-                <li><b>Bác bỏ:</b> Chỉ ra điểm sai hoặc thiếu thuyết phục của ý kiến.</li>
-              </ul>
-
-              <h3>Cách trả lời câu hỏi nhận biết</h3>
-              <div class="example">
-                Văn bản trên thuộc kiểu văn bản nghị luận vì người viết đã nêu ra một vấn đề, trình bày quan điểm và sử
-                dụng lý lẽ, bằng chứng nhằm thuyết phục người đọc.
-              </div>
-            </div>
-          </details>
-
-          <!-- 6. CÂU CHỦ ĐỀ VÀ KIỂU ĐOẠN -->
-
-          <details>
-            <summary>13. 📝 Câu chủ đề và 4 kiểu triển khai đoạn văn</summary>
-            <div class="lesson">
-              <h3>Câu chủ đề là gì?</h3>
-              <p>Câu chủ đề là câu nêu ý chính của đoạn văn, giúp người đọc xác định đoạn văn tập trung bàn về điều gì.
-              </p>
-
-              <div class="example">
-                Ví dụ: Tinh thần tự học có vai trò vô cùng quan trọng đối với sự tiến bộ của mỗi học sinh.
-              </div>
-
-              <h3>1. Đoạn diễn dịch</h3>
-              <p>Câu chủ đề nằm ở đầu đoạn, các câu sau triển khai và làm rõ ý chính.</p>
-              <div class="example">
-                Tinh thần tự học có vai trò quan trọng đối với mỗi học sinh. Khi chủ động học tập, chúng ta có thể hiểu
-                sâu kiến thức và phát hiện những điểm còn hạn chế. Bên cạnh đó, tự học còn giúp rèn luyện tính kiên trì
-                và khả năng tư duy độc lập. Vì vậy, mỗi học sinh cần xây dựng cho mình thói quen tự học tích cực.
-              </div>
-
-              <h3>2. Đoạn quy nạp</h3>
-              <p>Các câu đầu đưa ra những ý cụ thể, câu cuối khái quát thành ý chính.</p>
-              <div class="example">
-                Khi tự học, học sinh có cơ hội tìm hiểu kiến thức theo tốc độ của riêng mình. Quá trình ấy giúp chúng ta
-                rèn luyện khả năng suy nghĩ độc lập và ghi nhớ lâu hơn. Đồng thời, tự học còn tạo nên tinh thần chủ động
-                trước những khó khăn. Có thể khẳng định, tự học là một yếu tố quan trọng góp phần tạo nên thành công
-                trong học tập.
-              </div>
-
-              <h3>3. Đoạn song song</h3>
-              <p>Các câu cùng triển khai những khía cạnh khác nhau của chủ đề, không có một câu chủ đề khái quát rõ
-                ràng.</p>
-              <div class="example">
-                Đọc sách giúp con người mở rộng vốn hiểu biết. Đọc sách còn bồi dưỡng tâm hồn và cảm xúc. Đọc sách cũng
-                góp phần phát triển khả năng ngôn ngữ và tư duy. Mỗi cuốn sách hay đều có thể đem đến cho người đọc một
-                bài học ý nghĩa.
-              </div>
-
-              <h3>4. Đoạn phối hợp</h3>
-              <p>Câu đầu nêu ý chính, các câu tiếp theo phân tích và câu cuối khẳng định, mở rộng ý.</p>
-              <div class="example">
-                Lòng nhân ái là phẩm chất đáng quý trong cuộc sống. Người có lòng nhân ái luôn biết quan tâm, sẻ chia và
-                giúp đỡ những người xung quanh. Một hành động nhỏ cũng có thể đem lại niềm vui và sự động viên lớn lao
-                cho người khác. Vì thế, mỗi chúng ta cần nuôi dưỡng lòng nhân ái bằng những việc làm thiết thực hằng
-                ngày.
-              </div>
-
-              <table>
-                <tr>
-                  <th>Kiểu đoạn</th>
-                  <th>Vị trí ý chính</th>
-                </tr>
-                <tr>
-                  <td>Diễn dịch</td>
-                  <td>Đầu đoạn</td>
-                </tr>
-                <tr>
-                  <td>Quy nạp</td>
-                  <td>Cuối đoạn</td>
-                </tr>
-                <tr>
-                  <td>Song song</td>
-                  <td>Các câu cùng triển khai chủ đề</td>
-                </tr>
-                <tr>
-                  <td>Phối hợp</td>
-                  <td>Đầu và cuối đoạn</td>
-                </tr>
-              </table>
-            </div>
-          </details>
-
-          <!-- 7. VIẾT ĐOẠN VĂN 6-8 CÂU -->
-
-          <details>
-            <summary>14. ✍️ Các dạng đoạn văn 6–8 câu thường gặp</summary>
-            <div class="lesson">
-              <h3>Dạng 1: Đồng tình với một ý kiến</h3>
-              <p><b>Cách làm:</b> Nêu quan điểm → giải thích → đưa lý lẽ → dẫn chứng → khẳng định.</p>
-              <div class="example">
-                Em hoàn toàn đồng tình với ý kiến cho rằng mỗi học sinh cần có tinh thần tự học. Bởi lẽ, tự học giúp
-                chúng ta chủ động tiếp nhận kiến thức thay vì chỉ phụ thuộc vào thầy cô. Khi tự tìm tòi và giải quyết
-                vấn đề, học sinh còn có cơ hội rèn luyện tư duy độc lập. Chẳng hạn, một bạn thường xuyên tự đọc lại bài
-                và luyện tập sẽ dễ dàng nhận ra những phần kiến thức mình chưa hiểu. Tuy nhiên, tự học không có nghĩa là
-                từ chối sự hướng dẫn của người khác. Chúng ta vẫn cần biết trao đổi và học hỏi khi gặp khó khăn. Vì vậy,
-                tinh thần tự học là phẩm chất cần thiết mà mỗi học sinh nên rèn luyện.
-              </div>
-
-              <h3>Dạng 2: Rút ra thông điệp hoặc bài học</h3>
-              <p><b>Cách làm:</b> Nêu thông điệp → giải thích ý nghĩa → chỉ ra giá trị → hành động bản thân.</p>
-              <div class="example">
-                Qua văn bản, em rút ra bài học rằng mỗi người cần biết sống có trách nhiệm. Trách nhiệm giúp chúng ta ý
-                thức được bổn phận của mình đối với bản thân và những người xung quanh. Một người có trách nhiệm sẽ
-                không dễ dàng đổ lỗi hay bỏ mặc công việc. Trong học tập, điều đó thể hiện qua việc hoàn thành nhiệm vụ
-                và trung thực trong kiểm tra. Trong cuộc sống, trách nhiệm còn được thể hiện bằng sự quan tâm và giữ lời
-                hứa. Bài học ấy nhắc nhở em phải biết suy nghĩ trước khi hành động. Em sẽ bắt đầu rèn luyện trách nhiệm
-                từ những việc nhỏ hằng ngày.
-              </div>
-
-              <h3>Dạng 3: Nêu suy nghĩ hoặc cảm nhận của bản thân</h3>
-              <p><b>Cách làm:</b> Nêu cảm nhận → giải thích → phân tích → liên hệ.</p>
-              <div class="example">
-                Em cho rằng lòng biết ơn là một tình cảm vô cùng đáng trân trọng. Bởi lẽ, không ai có thể trưởng thành
-                mà không nhận được sự yêu thương và giúp đỡ từ người khác. Lòng biết ơn giúp con người biết trân trọng
-                những điều mình đang có. Đó có thể là sự chăm sóc của gia đình, sự dạy dỗ của thầy cô hay sự giúp đỡ từ
-                bạn bè. Khi biết ơn, chúng ta cũng sẽ có ý thức sống tốt đẹp và có ích hơn. Ngược lại, sự vô tâm và ích
-                kỷ dễ khiến con người quên đi những giá trị quý báu. Vì vậy, em sẽ thể hiện lòng biết ơn bằng những hành
-                động chân thành mỗi ngày.
-              </div>
-
-              <p class="note">Các đoạn mẫu đều có 7 câu. Khi làm bài, cần bám sát văn bản và yêu cầu cụ thể của đề,
-                không học thuộc máy móc.</p>
-            </div>
-          </details>
-
-          <!-- 8. LUYỆN TẬP -->
-
-          <details>
-            <summary>15. 🧠 Bài tập tự kiểm tra kiến thức</summary>
-            <div class="lesson">
-
-              <p><b>Câu 1.</b> Luận điểm là gì?</p>
-              <p>A. Một ví dụ minh họa.</p>
-              <p>B. Ý kiến chính dùng để làm sáng tỏ luận đề.</p>
-              <p>C. Một từ ngữ trong văn bản.</p>
-              <p>D. Tên của văn bản.</p>
-
-              <p><b>Câu 2.</b> Đoạn văn có câu chủ đề ở cuối đoạn thường là kiểu nào?</p>
-              <p>A. Diễn dịch.</p>
-              <p>B. Song song.</p>
-              <p>C. Quy nạp.</p>
-              <p>D. Phối hợp.</p>
-
-              <p><b>Câu 3.</b> Từ nào dưới đây mang sắc thái trang trọng hơn?</p>
-              <p>A. Chết.</p>
-              <p>B. Qua đời.</p>
-              <p>C. Mất toi.</p>
-              <p>D. Ngủm.</p>
-
-              <p><b>Câu 4.</b> Hành động nào thể hiện việc sử dụng mạng xã hội có trách nhiệm?</p>
-              <p>A. Chia sẻ mọi thông tin chưa kiểm chứng.</p>
-              <p>B. Bình luận xúc phạm người khác.</p>
-              <p>C. Kiểm tra nguồn tin trước khi chia sẻ.</p>
-              <p>D. Dành toàn bộ thời gian rảnh để lướt mạng.</p>
-
-              <p><b>Câu 5.</b> Thành phần nào dùng để chứng minh cho luận điểm?</p>
-              <p>A. Bằng chứng.</p>
-              <p>B. Nhan đề.</p>
-              <p>C. Tên tác giả.</p>
-              <p>D. Lời chào.</p>
-
-              <details>
-                <summary>🔑 Xem đáp án</summary>
-                <div class="example">
-                  Câu 1: B<br>
-                  Câu 2: C<br>
-                  Câu 3: B<br>
-                  Câu 4: C<br>
-                  Câu 5: A
-                </div>
-              </details>
-
-            </div>
-          </details>
-          <section class="literature-quiz" id="bs-literature-quiz">
-            <h2>📝 Luyện tập Ngữ văn 8</h2>
-            <p>Chọn một đáp án đúng cho mỗi câu hỏi nhé!</p>
-
-            <div class="quiz-question">
-              <p><b>Câu 1.</b> Văn bản nghị luận chủ yếu được viết nhằm mục đích gì?</p>
-              <label><input type="radio" name="bsq1" value="A"> A. Kể lại một câu chuyện</label>
-              <label><input type="radio" name="bsq1" value="B"> B. Trình bày ý kiến và thuyết phục người đọc</label>
-              <label><input type="radio" name="bsq1" value="C"> C. Miêu tả cảnh vật</label>
-              <label><input type="radio" name="bsq1" value="D"> D. Bộc lộ cảm xúc בלבד</label>
-            </div>
-
-            <div class="quiz-question">
-              <p><b>Câu 2.</b> Luận điểm là gì?</p>
-              <label><input type="radio" name="bsq2" value="A"> A. Ý kiến chính được nêu ra để bàn luận</label>
-              <label><input type="radio" name="bsq2" value="B"> B. Một câu chuyện minh họa</label>
-              <label><input type="radio" name="bsq2" value="C"> C. Một từ ngữ đặc sắc</label>
-              <label><input type="radio" name="bsq2" value="D"> D. Phần chú thích cuối văn bản</label>
-            </div>
-
-            <div class="quiz-question">
-              <p><b>Câu 3.</b> Yếu tố nào giúp làm sáng tỏ luận điểm?</p>
-              <label><input type="radio" name="bsq3" value="A"> A. Tiêu đề và hình ảnh</label>
-              <label><input type="radio" name="bsq3" value="B"> B. Luận cứ gồm lí lẽ và bằng chứng</label>
-              <label><input type="radio" name="bsq3" value="C"> C. Số lượng đoạn văn</label>
-              <label><input type="radio" name="bsq3" value="D"> D. Những câu cảm thán</label>
-            </div>
-
-            <div class="quiz-question">
-              <p><b>Câu 4.</b> Từ nào sau đây là từ Hán Việt?</p>
-              <label><input type="radio" name="bsq4" value="A"> A. Cây cối</label>
-              <label><input type="radio" name="bsq4" value="B"> B. Nhà cửa</label>
-              <label><input type="radio" name="bsq4" value="C"> C. Nhân ái</label>
-              <label><input type="radio" name="bsq4" value="D"> D. Ăn uống</label>
-            </div>
-
-            <div class="quiz-question">
-              <p><b>Câu 5.</b> Câu chủ đề thường có chức năng gì?</p>
-              <label><input type="radio" name="bsq5" value="A"> A. Nêu ý chính của đoạn văn</label>
-              <label><input type="radio" name="bsq5" value="B"> B. Chỉ dùng để kết thúc bài viết</label>
-              <label><input type="radio" name="bsq5" value="C"> C. Thay thế toàn bộ dẫn chứng</label>
-              <label><input type="radio" name="bsq5" value="D"> D. Không có chức năng cụ thể</label>
-            </div>
-
-            <div class="quiz-question">
-              <p><b>Câu 6.</b> Đoạn văn diễn dịch thường có câu chủ đề ở đâu?</p>
-              <label><input type="radio" name="bsq6" value="A"> A. Cuối đoạn</label>
-              <label><input type="radio" name="bsq6" value="B"> B. Đầu đoạn</label>
-              <label><input type="radio" name="bsq6" value="C"> C. Giữa đoạn</label>
-              <label><input type="radio" name="bsq6" value="D"> D. Không có câu chủ đề</label>
-            </div>
-
-            <div class="quiz-question">
-              <p><b>Câu 7.</b> Đoạn văn quy nạp thường triển khai theo trình tự nào?</p>
-              <label><input type="radio" name="bsq7" value="A"> A. Nêu ý chính trước, giải thích sau</label>
-              <label><input type="radio" name="bsq7" value="B"> B. Các ý ngang hàng, không có ý chính</label>
-              <label><input type="radio" name="bsq7" value="C"> C. Dẫn dắt, phân tích rồi khái quát ý chính ở
-                cuối</label>
-              <label><input type="radio" name="bsq7" value="D"> D. Chỉ đưa ra ví dụ</label>
-            </div>
-
-            <div class="quiz-question">
-              <p><b>Câu 8.</b> Hành động nào thể hiện việc sử dụng mạng xã hội có trách nhiệm?</p>
-              <label><input type="radio" name="bsq8" value="A"> A. Chia sẻ mọi thông tin chưa kiểm chứng</label>
-              <label><input type="radio" name="bsq8" value="B"> B. Bình luận xúc phạm người khác</label>
-              <label><input type="radio" name="bsq8" value="C"> C. Công khai thông tin riêng tư của bạn bè</label>
-              <label><input type="radio" name="bsq8" value="D"> D. Kiểm tra độ tin cậy trước khi chia sẻ</label>
-            </div>
-
-            <div class="quiz-question">
-              <p><b>Câu 9.</b> Bằng chứng trong bài nghị luận cần đáp ứng yêu cầu nào?</p>
-              <label><input type="radio" name="bsq9" value="A"> A. Càng dài càng tốt</label>
-              <label><input type="radio" name="bsq9" value="B"> B. Xác thực, phù hợp và có sức thuyết phục</label>
-              <label><input type="radio" name="bsq9" value="C"> C. Không cần liên quan đến luận điểm</label>
-              <label><input type="radio" name="bsq9" value="D"> D. Có thể tự tưởng tượng</label>
-            </div>
-
-            <div class="quiz-question">
-              <p><b>Câu 10.</b> Phần kết bài của bài văn nghị luận xã hội thường cần làm gì?</p>
-              <label><input type="radio" name="bsq10" value="A"> A. Mở ra một vấn đề hoàn toàn khác</label>
-              <label><input type="radio" name="bsq10" value="B"> B. Kể thêm một câu chuyện dài</label>
-              <label><input type="radio" name="bsq10" value="C"> C. Khẳng định lại vấn đề và rút ra thông điệp</label>
-              <label><input type="radio" name="bsq10" value="D"> D. Liệt kê tất cả dẫn chứng</label>
-            </div>
-
-            <button type="button" id="bs-quiz-submit">Chấm điểm ✨</button>
-            <button type="button" id="bs-quiz-reset">Làm lại ↻</button>
-
-            <div id="bs-quiz-result" aria-live="polite"></div>
-          </section>
         </div>
 
-        <!-- KẾT THÚC ÔN TẬP NGỮ VĂN -->
+        <!-- CHỌN LỚP -->
+        <div class="section-head">
 
-      </div>
-    </div>
-  </section>
+          <div>
+            <div class="eyebrow">CHOOSE YOUR JOURNEY</div>
+            <h2>Chọn khối lớp</h2>
+          </div>
 
-  <!-- TIẾNG ANH -->
-  <section id="english">
-    <h2>🌍 Tiếng Anh</h2>
-    <p>Improve your English every day!</p>
-    <div class="subject-grid">
-      <div class="subject-card">
-        <span>📘</span>
-        <h3>Grammar</h3>
-        <p>Ngữ pháp và cấu trúc câu</p>
-      </div>
-      <div class="subject-card">
-        <span>🔤</span>
-        <h3>Vocabulary</h3>
-        <p>Từ vựng theo chủ đề</p>
-      </div>
-      <div class="subject-card">
-        <span>📖</span>
-        <h3>Reading & Writing</h3>
-        <p>Đọc hiểu và luyện viết</p>
-      </div>
-      <div class="subject-card">
-        <span>🎧</span>
-        <h3>Listening & Speaking</h3>
-        <p>Nghe và giao tiếp</p>
-      </div>
-    </div>
-  </section>
+          <span class="muted">03 khối lớp</span>
 
-  <!-- KHTN -->
-  <section id="science">
-    <h2>🔬 Khoa học tự nhiên</h2>
-    <p>Khám phá thế giới tự nhiên qua ba lĩnh vực.</p>
-    <div class="subject-grid">
-      <div class="subject-card">
-        <span>🧪</span>
-        <h3>Hóa học</h3>
-        <p>Chất · Phản ứng hóa học · Dung dịch</p>
-      </div>
-      <div class="subject-card">
-        <span>⚡</span>
-        <h3>Vật lý</h3>
-        <p>Lực · Áp suất · Điện và nhiệt</p>
-      </div>
-      <div class="subject-card">
-        <span>🧬</span>
-        <h3>Sinh học</h3>
-        <p>Cơ thể sống · Tế bào · Sinh vật</p>
-      </div>
-    </div>
-  </section>
+        </div>
 
-</main>
+        <div class="grid" id="grades">
 
-<footer>
-  <h3>Studyverse</h3>
-  <p>Your Little Learning Space</p>
-  <small>Made with love for learning · 2026</small>
-</footer>
+          <article class="card grade-card clickable" onclick="openGrade(8)">
+            <div class="grade-num">08</div>
+
+            <div>
+              <h3>Lớp 8</h3>
+              <p>Khám phá và củng cố nền tảng THCS</p>
+            </div>
+
+            <span class="arrow">↗</span>
+          </article>
+
+          <article class="card grade-card clickable" onclick="openGrade(9)">
+            <div class="grade-num">09</div>
+
+            <div>
+              <h3>Lớp 9</h3>
+              <p>Ôn luyện và chuẩn bị cho chặng đường mới</p>
+            </div>
+
+            <span class="arrow">↗</span>
+          </article>
+
+          <article class="card grade-card clickable" onclick="openGrade(10)">
+            <div class="grade-num">10</div>
+
+            <div>
+              <h3>Lớp 10</h3>
+              <p>Bắt đầu hành trình học tập THPT</p>
+            </div>
+
+            <span class="arrow">↗</span>
+          </article>
+
+        </div>
+
+        <!-- GÓC HỌC TẬP -->
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">YOUR STUDY SPACE</div>
+            <h2>Góc học tập của bạn</h2>
+          </div>
+        </div>
+
+        <div class="grid">
+
+          <article class="card">
+
+            <div class="term-icon">♡</div>
+
+            <h3>Bài đã lưu</h3>
+
+            <p id="savedCount">
+              0 bài học yêu thích
+            </p>
+
+            <button class="soft-btn" style="margin-top:14px" onclick="showSaved()">
+              Xem danh sách
+            </button>
+
+          </article>
+
+          <article class="card">
+
+            <div class="term-icon">✓</div>
+
+            <h3>Tiến độ học tập</h3>
+
+            <p id="progressText">
+              0 bài đã hoàn thành
+            </p>
+
+            <div class="progress-wrap">
+              <div id="homeProgress" class="progress-bar"></div>
+            </div>
+
+          </article>
+
+          <article class="card">
+
+            <div class="term-icon">⌕</div>
+
+            <h3>Tìm kiếm nhanh</h3>
+
+            <p>
+              Tìm bài học trong tất cả lớp,
+              học kỳ và môn học.
+            </p>
+
+            <button class="soft-btn" style="margin-top:14px" onclick="document.getElementById('globalSearch').focus()">
+              Tìm bài học
+            </button>
+
+          </article>
+
+        </div>
+
+      </section>
 
 
-<script>
-  // Hiệu ứng khi chọn thẻ môn học
-  document.querySelectorAll(".subject-card").forEach(card => {
-    card.addEventListener("click", function () {
-      const title = this.querySelector("h3");
+      <!-- TRANG CHỌN LỚP -->
+      <section id="gradeView" class="view">
 
-      if (title) {
-        console.log("Đã chọn:", title.textContent);
-      }
-    });
-  });
+        <div class="breadcrumb">
+          <button onclick="goHome()">Trang chủ</button>
+          <span>›</span>
+          <span id="gradeCrumb">Lớp 8</span>
+        </div>
 
-  // Đánh dấu mục menu đang được chọn
-  const navLinks = document.querySelectorAll(".study-nav a");
+        <div class="eyebrow">YOUR CLASSROOM</div>
 
-  navLinks.forEach(link => {
-    link.addEventListener("click", function () {
-      navLinks.forEach(item => item.style.background = "");
-      this.style.background = "#fff0f5";
-      this.style.color = "#d982a5";
-    });
-  });
-</script>
+        <h1 class="page-title" id="gradeTitle">
+          Lớp 8
+        </h1>
 
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const answers = {
-      bsq1: "B",
-      bsq2: "A",
-      bsq3: "B",
-      bsq4: "C",
-      bsq5: "A",
-      bsq6: "B",
-      bsq7: "C",
-      bsq8: "D",
-      bsq9: "B",
-      bsq10: "C"
-    };
+        <p class="page-sub">
+          Chọn học kỳ để khám phá nội dung học tập.
+        </p>
 
-    const explanations = {
-      bsq1: "Văn bản nghị luận trình bày ý kiến và dùng lí lẽ, bằng chứng để thuyết phục.",
-      bsq2: "Luận điểm là ý kiến chính mà người viết triển khai và bảo vệ.",
-      bsq3: "Luận cứ gồm lí lẽ và bằng chứng giúp làm sáng tỏ luận điểm.",
-      bsq4: "Nhân ái là từ Hán Việt.",
-      bsq5: "Câu chủ đề nêu nội dung chính của đoạn văn.",
-      bsq6: "Đoạn diễn dịch thường đặt câu chủ đề ở đầu đoạn.",
-      bsq7: "Đoạn quy nạp triển khai các ý rồi khái quát ở cuối đoạn.",
-      bsq8: "Cần kiểm tra độ tin cậy của thông tin trước khi chia sẻ.",
-      bsq9: "Bằng chứng cần xác thực, phù hợp và có sức thuyết phục.",
-      bsq10: "Kết bài thường khẳng định lại vấn đề và nêu thông điệp."
-    };
+        <div class="grid">
 
-    const submit = document.getElementById("bs-quiz-submit");
-    const reset = document.getElementById("bs-quiz-reset");
-    const result = document.getElementById("bs-quiz-result");
+          <article class="card term-card clickable" onclick="openTerm(1)">
+            <div class="term-icon">📖</div>
+            <h3>Học kỳ 1</h3>
+            <p>Kiến thức và bài tập học kỳ I</p>
+            <span class="arrow">→</span>
+          </article>
 
-    if (!submit || !reset || !result) return;
+          <article class="card term-card clickable" onclick="openTerm(2)">
+            <div class="term-icon">🌷</div>
+            <h3>Học kỳ 2</h3>
+            <p>Kiến thức và bài tập học kỳ II</p>
+            <span class="arrow">→</span>
+          </article>
 
-    submit.addEventListener("click", function () {
-      let score = 0;
-      let unanswered = 0;
-      let review = "";
+        </div>
 
-      for (let i = 1; i <= 10; i++) {
-        const question = "bsq" + i;
-        const selected = document.querySelector(
-          'input[name="' + question + '"]:checked'
-        );
+      </section>
 
-        if (!selected) unanswered++;
 
-        const correct = selected && selected.value === answers[question];
+      <!-- TRANG CHỌN MÔN -->
+      <section id="termView" class="view">
 
-        if (correct) score++;
+        <div class="breadcrumb">
+          <button onclick="goHome()">Trang chủ</button>
+          <span>›</span>
 
-        review += `
-        <div class="quiz-review-item">
-          <p>
-            <strong>Câu ${i}:</strong>
-            ${correct ? "✅ Chính xác" : "❌ Chưa đúng"}
+          <button onclick="openGrade(currentGrade)">
+            Lớp <span id="termGradeCrumb">8</span>
+          </button>
+
+          <span>›</span>
+          <span id="termCrumb">Học kỳ 1</span>
+        </div>
+
+        <div class="eyebrow">SUBJECTS</div>
+
+        <h1 class="page-title" id="termTitle">
+          Lớp 8 · Học kỳ 1
+        </h1>
+
+        <p class="page-sub">
+          Chọn một môn học. Mỗi môn có trang nội dung riêng.
+        </p>
+
+        <div class="grid" id="subjectGrid">
+
+          <!-- JavaScript sẽ tạo danh sách môn tại đây -->
+
+        </div>
+
+      </section>
+
+
+      <!-- TRANG NỘI DUNG MÔN HỌC -->
+      <section id="subjectView" class="view">
+
+        <div class="breadcrumb">
+
+          <button onclick="goHome()">Trang chủ</button>
+          <span>›</span>
+
+          <button onclick="openGrade(currentGrade)">
+            Lớp <span id="subjectGradeCrumb">8</span>
+          </button>
+
+          <span>›</span>
+
+          <button onclick="openTerm(currentTerm)">
+            HK<span id="subjectTermCrumb">1</span>
+          </button>
+
+          <span>›</span>
+
+          <span id="subjectCrumb">Toán học</span>
+
+        </div>
+
+        <div class="eyebrow" id="subjectEyebrow">
+          STUDY ROOM
+        </div>
+
+        <h1 class="page-title" id="subjectTitle">
+          Toán học
+        </h1>
+
+        <p class="page-sub" id="subjectSubtitle">
+          Nội dung học tập theo lớp và học kỳ.
+        </p>
+
+        <!-- CÁC CHUYÊN ĐỀ -->
+        <div class="toolbar" id="subjectTabs">
+
+        </div>
+
+        <div class="content-layout">
+
+          <!-- MỤC LỤC -->
+          <aside class="sidebox">
+
+            <h3>MỤC LỤC</h3>
+
+            <div id="lessonNav">
+
+            </div>
+
+          </aside>
+
+          <!-- DANH SÁCH BÀI HỌC -->
+          <div>
+
+            <div class="lesson-list" id="lessonList">
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- TRANG BÀI ĐÃ LƯU -->
+      <section id="savedView" class="view">
+
+        <div class="breadcrumb">
+          <button onclick="goHome()">Trang chủ</button>
+          <span>›</span>
+          <span>Đã lưu</span>
+        </div>
+
+        <div class="eyebrow">YOUR COLLECTION</div>
+
+        <h1 class="page-title">
+          Bài học đã lưu ♡
+        </h1>
+
+        <p class="page-sub">
+          Những nội dung bạn muốn xem lại.
+        </p>
+
+        <div class="lesson-list" id="savedList"></div>
+
+      </section>
+
+
+      <!-- TRANG TÌM KIẾM -->
+      <section id="searchView" class="view">
+
+        <div class="breadcrumb">
+          <button onclick="goHome()">Trang chủ</button>
+          <span>›</span>
+          <span>Tìm kiếm</span>
+        </div>
+
+        <div class="eyebrow">SEARCH</div>
+
+        <h1 class="page-title">
+          Kết quả tìm kiếm
+        </h1>
+
+        <p class="page-sub" id="searchLabel"></p>
+
+        <div class="lesson-list" id="searchResults"></div>
+
+      </section>
+
+
+      <!-- CHI TIẾT BÀI HỌC -->
+      <section id="lessonView" class="view">
+
+        <div class="breadcrumb">
+          <button onclick="goHome()">Trang chủ</button>
+          <span>›</span>
+          <button onclick="openGrade(currentGrade)">
+            Lớp <span id="lessonGradeCrumb">8</span>
+          </button>
+          <span>›</span>
+          <button onclick="openTerm(currentTerm)">
+            HK<span id="lessonTermCrumb">1</span>
+          </button>
+          <span>›</span>
+          <span id="lessonSubjectCrumb">Môn học</span>
+        </div>
+
+        <div class="lesson-detail">
+
+          <div class="lesson-detail-top">
+            <span class="lesson-tag" id="lessonTag">
+              BÀI HỌC
+            </span>
+
+            <button class="save-button" id="lessonSaveButton" onclick="toggleCurrentLessonSave()">
+              ♡ Lưu bài
+            </button>
+          </div>
+
+          <h1 class="page-title" id="lessonTitle">
+            Tên bài học
+          </h1>
+
+          <p class="page-sub" id="lessonDescription">
+            Nội dung bài học.
           </p>
-          <p>Đáp án đúng: <strong>${answers[question]}</strong></p>
-          <p>${explanations[question]}</p>
+
+          <div class="lesson-content" id="lessonContent"></div>
+
+          <div class="lesson-actions">
+
+            <button class="primary-button" id="completeButton" onclick="toggleComplete()">
+              ✓ Đánh dấu đã hoàn thành
+            </button>
+
+            <button class="secondary-button" onclick="openSubject(currentSubject)">
+              ← Quay lại danh sách bài
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- KIỂM TRA NHANH -->
+        <div class="quiz-box">
+
+          <div class="eyebrow">QUICK CHECK</div>
+
+          <h2>Kiểm tra kiến thức ✨</h2>
+
+          <p class="page-sub">
+            Trả lời câu hỏi để ôn lại nội dung vừa học.
+          </p>
+
+          <div id="quizArea">
+
+            <p id="quizQuestion">
+              Câu hỏi sẽ xuất hiện tại đây.
+            </p>
+
+            <div id="quizOptions"></div>
+
+            <p id="quizFeedback"></p>
+
+            <button class="primary-button" onclick="checkQuizAnswer()">
+              Kiểm tra đáp án
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- FOOTER -->
+      <footer class="footer">
+
+        <div class="footer-brand">
+          <span class="brand-mark">S</span>
+          <span>Studyverse</span>
+        </div>
+
+        <p>
+          Một góc nhỏ để học tập, khám phá và trưởng thành.
+        </p>
+
+        <div class="footer-bottom">
+          © 2026 Studyverse · Made for learning ♡
+        </div>
+
+      </footer>
+
+
+      <!-- THANH ĐIỀU HƯỚNG MOBILE -->
+      <nav class="mobile-nav">
+
+        <button onclick="goHome()">
+          <span>⌂</span>
+          <small>Trang chủ</small>
+        </button>
+
+        <button onclick="showSaved()">
+          <span>♡</span>
+          <small>Đã lưu</small>
+        </button>
+
+        <button onclick="showProgress()">
+          <span>✓</span>
+          <small>Tiến độ</small>
+        </button>
+
+      </nav>
+
+
+      <!-- THÔNG BÁO -->
+      <div class="toast" id="toast" role="status"></div>
+
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+
+
+    // ==========================================
+    // STUDYVERSE - PHẦN 5/6
+    // DỮ LIỆU VÀ HỆ THỐNG ĐIỀU HƯỚNG
+    // ==========================================
+
+    const $ = (selector) => document.querySelector(selector);
+
+    // Dữ liệu các môn học
+    const SUBJECTS = {
+      math: {
+        name: "Toán học",
+        icon: "📐",
+        description: "Công thức, lý thuyết và bài tập Toán học.",
+        parts: ["Đại số", "Hình học"]
+      },
+
+      literature: {
+        name: "Ngữ văn",
+        icon: "📚",
+        description: "Đọc hiểu, tiếng Việt và kỹ năng nghị luận.",
+        parts: [
+          "Đọc hiểu",
+          "Tiếng Việt",
+          "Nghị luận xã hội",
+          "Nghị luận văn học"
+        ]
+      },
+
+      english: {
+        name: "Tiếng Anh",
+        icon: "🌍",
+        description: "Từ vựng, ngữ pháp và kỹ năng tiếng Anh.",
+        parts: [
+          "Vocabulary",
+          "Grammar",
+          "Reading",
+          "Writing",
+          "Listening"
+        ]
+      },
+
+      science: {
+        name: "Khoa học tự nhiên",
+        icon: "🔬",
+        description: "Khám phá thế giới qua Vật lý, Hóa học và Sinh học.",
+        parts: ["Vật lý", "Hóa học", "Sinh học"]
+      }
+    };
+
+
+    // Dữ liệu chuyên đề theo lớp và học kỳ
+    const TOPICS = {
+
+      math: {
+        8: {
+          1: {
+            "Đại số": [
+              "Đơn thức và đa thức",
+              "Các phép toán với đa thức",
+              "Hằng đẳng thức đáng nhớ",
+              "Phân tích đa thức thành nhân tử",
+              "Phân thức đại số"
+            ],
+            "Hình học": [
+              "Tứ giác",
+              "Hình thang và hình bình hành",
+              "Hình chữ nhật và hình thoi",
+              "Hình vuông",
+              "Định lý Thalès"
+            ]
+          },
+          2: {
+            "Đại số": [
+              "Phương trình bậc nhất",
+              "Giải bài toán bằng cách lập phương trình",
+              "Hàm số và đồ thị",
+              "Bất phương trình bậc nhất"
+            ],
+            "Hình học": [
+              "Tam giác đồng dạng",
+              "Các trường hợp đồng dạng",
+              "Định lý Pythagore",
+              "Hình chóp tam giác đều",
+              "Hình chóp tứ giác đều"
+            ]
+          }
+        },
+
+        9: {
+          1: {
+            "Đại số": [
+              "Căn bậc hai",
+              "Biến đổi căn thức",
+              "Hàm số bậc nhất",
+              "Hệ phương trình bậc nhất hai ẩn"
+            ],
+            "Hình học": [
+              "Hệ thức lượng trong tam giác vuông",
+              "Tỉ số lượng giác",
+              "Đường tròn",
+              "Vị trí tương đối của đường thẳng và đường tròn"
+            ]
+          },
+          2: {
+            "Đại số": [
+              "Hàm số bậc hai",
+              "Phương trình bậc hai",
+              "Định lý Viète",
+              "Giải bài toán bằng phương trình"
+            ],
+            "Hình học": [
+              "Góc ở tâm và góc nội tiếp",
+              "Độ dài đường tròn",
+              "Diện tích hình tròn",
+              "Hình trụ và hình nón",
+              "Hình cầu"
+            ]
+          }
+        },
+
+        10: {
+          1: {
+            "Đại số": [
+              "Mệnh đề và tập hợp",
+              "Bất phương trình bậc nhất hai ẩn",
+              "Hệ bất phương trình",
+              "Hàm số bậc hai",
+              "Phương trình quy về phương trình bậc hai"
+            ],
+            "Hình học": [
+              "Vectơ",
+              "Tổng và hiệu hai vectơ",
+              "Tích của vectơ với một số",
+              "Tọa độ vectơ"
+            ]
+          },
+          2: {
+            "Đại số": [
+              "Đại số tổ hợp",
+              "Quy tắc đếm",
+              "Hoán vị và chỉnh hợp",
+              "Tổ hợp",
+              "Xác suất"
+            ],
+            "Hình học": [
+              "Phương pháp tọa độ trong mặt phẳng",
+              "Đường thẳng",
+              "Đường tròn",
+              "Ba đường conic"
+            ]
+          }
+        }
+      },
+
+
+      literature: {
+        8: {
+          1: {
+            "Đọc hiểu": [
+              "Truyện ngắn",
+              "Thơ sáu chữ và bảy chữ",
+              "Văn bản thông tin",
+              "Văn bản nghị luận"
+            ],
+            "Tiếng Việt": [
+              "Từ tượng hình và từ tượng thanh",
+              "Trợ từ, thán từ",
+              "Thành phần biệt lập",
+              "Nghĩa tường minh và hàm ý"
+            ],
+            "Nghị luận xã hội": [
+              "Viết đoạn văn nghị luận xã hội",
+              "Nghị luận về một vấn đề đời sống",
+              "Cách đưa dẫn chứng vào bài viết"
+            ],
+            "Nghị luận văn học": [
+              "Phân tích nhân vật trong truyện",
+              "Phân tích chủ đề tác phẩm",
+              "Phân tích một bài thơ"
+            ]
+          },
+          2: {
+            "Đọc hiểu": [
+              "Văn bản truyện",
+              "Thơ trào phúng",
+              "Văn bản nghị luận",
+              "Văn bản thông tin"
+            ],
+            "Tiếng Việt": [
+              "Sắc thái nghĩa của từ",
+              "Biện pháp tu từ",
+              "Câu hỏi tu từ",
+              "Đoạn dẫn trực tiếp và gián tiếp"
+            ],
+            "Nghị luận xã hội": [
+              "Nghị luận về một hiện tượng đời sống",
+              "Nghị luận về một tư tưởng, đạo lý",
+              "Cách mở bài và kết bài",
+              "Kỹ năng lập luận và phản biện"
+            ],
+            "Nghị luận văn học": [
+              "Phân tích tác phẩm truyện",
+              "Phân tích thơ",
+              "So sánh hai nhân vật",
+              "Đánh giá giá trị nội dung và nghệ thuật"
+            ]
+          }
+        },
+
+        9: {
+          1: {
+            "Đọc hiểu": [
+              "Truyện truyền kỳ",
+              "Truyện ngắn hiện đại",
+              "Thơ và truyện thơ",
+              "Văn bản nghị luận"
+            ],
+            "Tiếng Việt": [
+              "Từ ngữ địa phương",
+              "Điển tích và điển cố",
+              "Lời dẫn trực tiếp và gián tiếp",
+              "Các biện pháp tu từ"
+            ],
+            "Nghị luận xã hội": [
+              "Nghị luận về vấn đề xã hội",
+              "Nghị luận về lối sống",
+              "Phân tích nguyên nhân và hậu quả"
+            ],
+            "Nghị luận văn học": [
+              "Phân tích truyện",
+              "Phân tích thơ",
+              "Phân tích nhân vật",
+              "Phân tích nghệ thuật tác phẩm"
+            ]
+          },
+          2: {
+            "Đọc hiểu": [
+              "Văn bản thông tin",
+              "Văn bản nghị luận",
+              "Kịch",
+              "Truyện hiện đại"
+            ],
+            "Tiếng Việt": [
+              "Nghĩa của từ trong ngữ cảnh",
+              "Câu đơn và câu ghép",
+              "Liên kết câu và liên kết đoạn",
+              "Phép tu từ"
+            ],
+            "Nghị luận xã hội": [
+              "Nghị luận về một vấn đề cần giải quyết",
+              "Nghị luận về trách nhiệm cá nhân",
+              "Kỹ năng phản biện"
+            ],
+            "Nghị luận văn học": [
+              "Phân tích chủ đề và nhân vật",
+              "Phân tích nghệ thuật kể chuyện",
+              "So sánh các tác phẩm",
+              "Viết bài nghị luận văn học hoàn chỉnh"
+            ]
+          }
+        },
+
+        10: {
+          1: {
+            "Đọc hiểu": [
+              "Sử thi",
+              "Thần thoại",
+              "Truyện",
+              "Thơ trữ tình"
+            ],
+            "Tiếng Việt": [
+              "Lỗi dùng từ và lỗi ngữ pháp",
+              "Biện pháp tu từ",
+              "Thực hành tiếng Việt",
+              "Ngôn ngữ nói và ngôn ngữ viết"
+            ],
+            "Nghị luận xã hội": [
+              "Nghị luận về một vấn đề xã hội",
+              "Xây dựng luận điểm",
+              "Phân tích và đánh giá dẫn chứng"
+            ],
+            "Nghị luận văn học": [
+              "Phân tích tác phẩm văn học",
+              "Phân tích nhân vật",
+              "Phân tích giá trị nghệ thuật"
+            ]
+          },
+          2: {
+            "Đọc hiểu": [
+              "Văn bản thông tin",
+              "Văn bản nghị luận",
+              "Văn học trung đại",
+              "Văn học hiện đại"
+            ],
+            "Tiếng Việt": [
+              "Phong cách ngôn ngữ",
+              "Biện pháp tu từ",
+              "Đặc điểm của văn bản",
+              "Liên kết và mạch lạc"
+            ],
+            "Nghị luận xã hội": [
+              "Nghị luận về một vấn đề tư tưởng",
+              "Nghị luận về trách nhiệm cộng đồng",
+              "Kỹ năng lập luận nâng cao"
+            ],
+            "Nghị luận văn học": [
+              "Phân tích và đánh giá tác phẩm",
+              "So sánh hai đoạn thơ",
+              "Phân tích phong cách tác giả",
+              "Viết bài nghị luận văn học"
+            ]
+          }
+        }
+      },
+
+
+      english: {
+        8: {
+          1: {
+            "Vocabulary": [
+              "Leisure activities",
+              "Life in the countryside",
+              "Teenagers",
+              "Ethnic groups",
+              "Traditions and customs"
+            ],
+            "Grammar": [
+              "Verbs of liking and disliking",
+              "Comparative forms",
+              "Simple and compound sentences",
+              "Question words",
+              "Articles"
+            ],
+            "Reading": [
+              "Reading for main ideas",
+              "Finding specific information",
+              "Guessing meaning from context"
+            ],
+            "Writing": [
+              "Writing an email",
+              "Writing a paragraph",
+              "Describing a place"
+            ],
+            "Listening": [
+              "Listening for key words",
+              "Listening for details",
+              "Short conversations"
+            ]
+          },
+          2: {
+            "Vocabulary": [
+              "Natural disasters",
+              "Communication",
+              "Science and technology",
+              "Life on other planets"
+            ],
+            "Grammar": [
+              "Conditional sentences type 1",
+              "Reported speech",
+              "Future tenses",
+              "Relative clauses"
+            ],
+            "Reading": [
+              "Reading informational texts",
+              "Understanding opinions",
+              "Reading comprehension practice"
+            ],
+            "Writing": [
+              "Writing about a natural disaster",
+              "Writing an opinion paragraph",
+              "Writing a short report"
+            ],
+            "Listening": [
+              "Listening to announcements",
+              "Listening for opinions",
+              "Listening to interviews"
+            ]
+          }
+        },
+
+        9: {
+          1: {
+            "Vocabulary": [
+              "Local environment",
+              "City life",
+              "Teen stress",
+              "Life in the past"
+            ],
+            "Grammar": [
+              "Wish sentences",
+              "Past continuous",
+              "Used to",
+              "Question words before to-infinitives"
+            ],
+            "Reading": [
+              "Reading about lifestyles",
+              "Understanding the writer's opinion",
+              "Skimming and scanning"
+            ],
+            "Writing": [
+              "Writing an informal email",
+              "Writing about a local place",
+              "Writing an opinion paragraph"
+            ],
+            "Listening": [
+              "Listening to conversations",
+              "Listening for specific details",
+              "Listening to short talks"
+            ]
+          },
+          2: {
+            "Vocabulary": [
+              "World Englishes",
+              "Tourism",
+              "English-speaking countries",
+              "Natural wonders"
+            ],
+            "Grammar": [
+              "Passive voice",
+              "Reported speech",
+              "Relative clauses",
+              "Conditional sentences"
+            ],
+            "Reading": [
+              "Reading about global issues",
+              "Understanding reference words",
+              "Inference questions"
+            ],
+            "Writing": [
+              "Writing a formal email",
+              "Writing a discussion paragraph",
+              "Writing a short essay"
+            ],
+            "Listening": [
+              "Listening to interviews",
+              "Listening for attitudes",
+              "Listening to longer conversations"
+            ]
+          }
+        },
+
+        10: {
+          1: {
+            "Vocabulary": [
+              "Family life",
+              "Humans and the environment",
+              "Music",
+              "For a better community"
+            ],
+            "Grammar": [
+              "Present simple and present continuous",
+              "Past simple and past continuous",
+              "Present perfect",
+              "Future forms",
+              "Gerunds and infinitives"
+            ],
+            "Reading": [
+              "Reading for detailed information",
+              "Identifying the main idea",
+              "Understanding implied meaning"
+            ],
+            "Writing": [
+              "Writing a paragraph",
+              "Writing an application letter",
+              "Writing an opinion essay"
+            ],
+            "Listening": [
+              "Listening for gist",
+              "Listening for details",
+              "Listening to discussions"
+            ]
+          },
+          2: {
+            "Vocabulary": [
+              "Inventions",
+              "Gender equality",
+              "Ecotourism",
+              "New ways to learn"
+            ],
+            "Grammar": [
+              "Passive voice",
+              "Relative clauses",
+              "Reported speech",
+              "Conditional sentences",
+              "Modal verbs"
+            ],
+            "Reading": [
+              "Reading academic texts",
+              "Understanding arguments",
+              "Vocabulary in context"
+            ],
+            "Writing": [
+              "Writing a problem-solution essay",
+              "Writing a report",
+              "Writing a formal letter"
+            ],
+            "Listening": [
+              "Listening to presentations",
+              "Listening to discussions",
+              "Listening for speaker attitudes"
+            ]
+          }
+        }
+      },
+
+
+      science: {
+        8: {
+          1: {
+            "Vật lý": [
+              "Khối lượng riêng",
+              "Áp suất",
+              "Áp suất chất lỏng",
+              "Lực đẩy Archimedes",
+              "Tác dụng làm quay của lực"
+            ],
+            "Hóa học": [
+              "Phản ứng hóa học",
+              "Mol và khối lượng mol",
+              "Tính theo phương trình hóa học",
+              "Dung dịch và nồng độ",
+              "Acid"
+            ],
+            "Sinh học": [
+              "Khái quát về cơ thể người",
+              "Hệ vận động",
+              "Hệ tuần hoàn",
+              "Hệ hô hấp",
+              "Hệ tiêu hóa"
+            ]
+          },
+          2: {
+            "Vật lý": [
+              "Điện tích",
+              "Dòng điện",
+              "Mạch điện",
+              "Tác dụng của dòng điện",
+              "Năng lượng và công"
+            ],
+            "Hóa học": [
+              "Base",
+              "Thang pH",
+              "Oxide",
+              "Muối",
+              "Phân bón hóa học"
+            ],
+            "Sinh học": [
+              "Hệ bài tiết",
+              "Hệ thần kinh",
+              "Da và điều hòa thân nhiệt",
+              "Hệ nội tiết",
+              "Môi trường và hệ sinh thái"
+            ]
+          }
+        },
+
+        9: {
+          1: {
+            "Vật lý": [
+              "Năng lượng cơ học",
+              "Công và công suất",
+              "Động năng và thế năng",
+              "Khúc xạ ánh sáng",
+              "Phản xạ toàn phần"
+            ],
+            "Hóa học": [
+              "Kim loại",
+              "Dãy hoạt động hóa học",
+              "Một số kim loại thông dụng",
+              "Hợp chất hữu cơ",
+              "Hydrocarbon"
+            ],
+            "Sinh học": [
+              "Di truyền học",
+              "Gene và DNA",
+              "Nhiễm sắc thể",
+              "Quy luật di truyền",
+              "Đột biến"
+            ]
+          },
+          2: {
+            "Vật lý": [
+              "Thấu kính",
+              "Ảnh của vật qua thấu kính",
+              "Điện trở",
+              "Định luật Ohm",
+              "Công và công suất điện"
+            ],
+            "Hóa học": [
+              "Dẫn xuất hydrocarbon",
+              "Alcohol",
+              "Acid acetic",
+              "Lipid và carbohydrate",
+              "Polymer"
+            ],
+            "Sinh học": [
+              "Di truyền học người",
+              "Tiến hóa",
+              "Quần thể sinh vật",
+              "Hệ sinh thái",
+              "Bảo vệ môi trường"
+            ]
+          }
+        },
+
+        10: {
+          1: {
+            "Vật lý": [
+              "Đơn vị và sai số phép đo",
+              "Chuyển động thẳng",
+              "Chuyển động biến đổi",
+              "Ba định luật Newton",
+              "Các lực trong thực tiễn"
+            ],
+            "Hóa học": [
+              "Cấu tạo nguyên tử",
+              "Nguyên tố hóa học",
+              "Cấu trúc lớp electron",
+              "Bảng tuần hoàn",
+              "Liên kết hóa học"
+            ],
+            "Sinh học": [
+              "Giới thiệu về sinh học",
+              "Các cấp độ tổ chức sống",
+              "Thành phần hóa học của tế bào",
+              "Cấu trúc tế bào",
+              "Trao đổi chất qua màng"
+            ]
+          },
+          2: {
+            "Vật lý": [
+              "Công và năng lượng",
+              "Động năng và thế năng",
+              "Động lượng",
+              "Chuyển động tròn",
+              "Biến dạng vật rắn"
+            ],
+            "Hóa học": [
+              "Phản ứng oxi hóa - khử",
+              "Năng lượng hóa học",
+              "Tốc độ phản ứng",
+              "Nhóm halogen",
+              "Liên kết và cấu trúc phân tử"
+            ],
+            "Sinh học": [
+              "Chuyển hóa năng lượng",
+              "Phân bào",
+              "Sinh trưởng và phát triển",
+              "Sinh sản ở sinh vật",
+              "Vi sinh vật"
+            ]
+          }
+        }
+      }
+
+    };
+
+
+    // Trạng thái hiện tại
+    let currentGrade = 8;
+    let currentTerm = 1;
+    let currentSubject = "math";
+    let currentPart = "";
+    let currentLesson = null;
+
+    let savedIds = JSON.parse(
+      localStorage.getItem("studyverse_saved") || "[]"
+    );
+
+    let completedIds = JSON.parse(
+      localStorage.getItem("studyverse_completed") || "[]"
+    );
+
+    let quizSelected = null;
+
+
+    // Chuyển đổi giữa các màn hình
+    function showView(viewId) {
+      document.querySelectorAll(".view").forEach(view => {
+        view.classList.remove("active");
+      });
+
+      const target = document.getElementById(viewId);
+
+      if (target) {
+        target.classList.add("active");
+      }
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+
+    // Trang chủ
+    function goHome() {
+      showView("homeView");
+    }
+
+
+    // Chọn lớp
+    function openGrade(grade) {
+      currentGrade = Number(grade);
+
+      $("#gradeTitle").textContent = `Lớp ${grade}`;
+      $("#gradeCrumb").textContent = grade;
+
+      showView("gradeView");
+    }
+
+
+    // Chọn học kỳ
+    function openTerm(term) {
+      currentTerm = Number(term);
+
+      $("#termGradeCrumb").textContent = currentGrade;
+      $("#termCrumb").textContent = `Học kỳ ${term}`;
+      $("#termTitle").textContent =
+        `Lớp ${currentGrade} · Học kỳ ${term}`;
+
+      renderSubjects();
+
+      showView("termView");
+    }
+
+
+    // Hiển thị các môn học
+    function renderSubjects() {
+      const grid = $("#subjectGrid");
+      grid.innerHTML = "";
+
+      Object.entries(SUBJECTS).forEach(([key, subject]) => {
+        const card = document.createElement("article");
+
+        card.className = "card subject-card clickable";
+
+        card.innerHTML = `
+          <div class="subject-icon">${subject.icon}</div>
+          <h3>${subject.name}</h3>
+          <p>${subject.description}</p>
+          <span class="arrow">→</span>
+        `;
+
+        card.addEventListener("click", () => {
+          openSubject(key);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+
+    // Tạo danh sách bài học cho một môn
+    function getLessons(subjectKey) {
+      const subjectData =
+        TOPICS[subjectKey]?.[currentGrade]?.[currentTerm];
+
+      if (!subjectData) return [];
+
+      const lessons = [];
+
+      Object.entries(subjectData).forEach(([part, titles]) => {
+        titles.forEach((title, index) => {
+          const id = [
+            currentGrade,
+            currentTerm,
+            subjectKey,
+            part,
+            index
+          ].join("_");
+
+          lessons.push({
+            id,
+            title,
+            part,
+            subjectKey,
+            grade: currentGrade,
+            term: currentTerm,
+            description:
+              `${SUBJECTS[subjectKey].name} · ${part} · Lớp ${currentGrade}`,
+            content: makeLessonContent(
+              subjectKey,
+              part,
+              title
+            )
+          });
+        });
+      });
+
+      return lessons;
+    }
+
+
+    // Nội dung khởi đầu cho bài học
+    function makeLessonContent(subjectKey, part, title) {
+      const subjectName = SUBJECTS[subjectKey].name;
+
+      const introductions = {
+        math: `
+          <h2>1. Kiến thức cần nhớ</h2>
+          <p>
+            Đây là phần tổng hợp kiến thức nền tảng của chủ đề
+            <strong>${title}</strong>.
+          </p>
+          <h2>2. Phương pháp học</h2>
+          <p>
+            Đọc kỹ định nghĩa, ghi nhớ công thức và xem xét
+            điều kiện áp dụng trước khi giải bài tập.
+          </p>
+          <h2>3. Luyện tập</h2>
+          <p>
+            Hãy tự giải bài tập theo từng bước, trình bày rõ ràng
+            và kiểm tra lại kết quả.
+          </p>
+        `,
+
+        literature: `
+          <h2>1. Trọng tâm kiến thức</h2>
+          <p>
+            Chủ đề <strong>${title}</strong> thuộc phần
+            <strong>${part}</strong> của môn Ngữ văn.
+          </p>
+          <h2>2. Cách triển khai</h2>
+          <p>
+            Xác định yêu cầu đề bài, tìm ý chính, lựa chọn dẫn chứng
+            phù hợp và sắp xếp lập luận theo trình tự hợp lý.
+          </p>
+          <h2>3. Ghi nhớ</h2>
+          <p>
+            Khi viết, cần diễn đạt mạch lạc, có liên kết giữa các ý
+            và tránh đưa dẫn chứng không liên quan.
+          </p>
+        `,
+
+        english: `
+          <h2>1. Key points</h2>
+          <p>
+            This lesson focuses on <strong>${title}</strong>
+            in the ${part} section.
+          </p>
+          <h2>2. What to practise</h2>
+          <p>
+            Review the key language points, understand their usage
+            and practise with examples in context.
+          </p>
+          <h2>3. Remember</h2>
+          <p>
+            Try to use what you have learned in sentences,
+            short paragraphs and everyday communication.
+          </p>
+        `,
+
+        science: `
+          <h2>1. Nội dung chính</h2>
+          <p>
+            Bài học <strong>${title}</strong> thuộc phân môn
+            <strong>${part}</strong> của Khoa học tự nhiên.
+          </p>
+          <h2>2. Kiến thức cần nắm</h2>
+          <p>
+            Tìm hiểu khái niệm, hiện tượng, đặc điểm và mối liên hệ
+            giữa các kiến thức trong bài.
+          </p>
+          <h2>3. Vận dụng</h2>
+          <p>
+            Liên hệ kiến thức với các hiện tượng trong tự nhiên
+            và đời sống hằng ngày.
+          </p>
+        `
+      };
+
+      return `
+        <div class="lesson-intro">
+          <p>
+            📘 Môn học: <strong>${subjectName}</strong>
+          </p>
+          <p>
+            📂 Chuyên đề: <strong>${part}</strong>
+          </p>
+        </div>
+
+        ${introductions[subjectKey]}
+
+        <div class="note-box">
+          <strong>✦ Ghi chú:</strong>
+          Nội dung này là khung ôn tập ban đầu.
+          Cần bổ sung bài giảng, ví dụ và bài tập chi tiết
+          theo đúng sách giáo khoa đang sử dụng.
         </div>
       `;
+    }
+
+
+    // Mở trang môn học
+    function openSubject(subjectKey) {
+      currentSubject = subjectKey;
+
+      const subject = SUBJECTS[subjectKey];
+
+      if (!subject) return;
+
+      $("#subjectGradeCrumb").textContent = currentGrade;
+      $("#subjectTermCrumb").textContent = currentTerm;
+      $("#subjectCrumb").textContent = subject.name;
+
+      $("#subjectTitle").textContent = subject.name;
+
+      $("#subjectSubtitle").textContent =
+        `Lớp ${currentGrade} · Học kỳ ${currentTerm} · ${subject.description}`;
+
+      $("#subjectEyebrow").textContent =
+        `GRADE ${currentGrade} · SEMESTER ${currentTerm}`;
+
+      currentPart = subject.parts[0];
+
+      renderSubjectLessons();
+
+      showView("subjectView");
+    }
+
+
+    // Hiển thị các chuyên đề và bài học
+    function renderSubjectLessons() {
+      const subject = SUBJECTS[currentSubject];
+      const tabs = $("#subjectTabs");
+
+      tabs.innerHTML = "";
+
+      subject.parts.forEach(part => {
+        const button = document.createElement("button");
+
+        button.className =
+          "tab-button" +
+          (part === currentPart ? " active" : "");
+
+        button.textContent = part;
+
+        button.addEventListener("click", () => {
+          selectPart(part);
+        });
+
+        tabs.appendChild(button);
+      });
+
+      const allLessons = getLessons(currentSubject);
+
+      const filteredLessons = allLessons.filter(
+        lesson => lesson.part === currentPart
+      );
+
+      renderLessonList(filteredLessons);
+    }
+
+
+    // Chọn chuyên đề
+    function selectPart(part) {
+      currentPart = part;
+      renderSubjectLessons();
+    }
+
+
+    // Tạo danh sách bài học
+    function renderLessonList(lessons) {
+      const list = $("#lessonList");
+      const nav = $("#lessonNav");
+
+      list.innerHTML = "";
+      nav.innerHTML = "";
+
+      lessons.forEach((lesson, index) => {
+        const isSaved = savedIds.includes(lesson.id);
+        const isCompleted = completedIds.includes(lesson.id);
+
+        const card = document.createElement("article");
+
+        card.className = "lesson-card";
+
+        card.innerHTML = `
+          <div class="lesson-number">
+            ${String(index + 1).padStart(2, "0")}
+          </div>
+
+          <div class="lesson-card-info">
+            <h3>${lesson.title}</h3>
+            <p>${lesson.part}</p>
+            <span class="lesson-status">
+              ${isCompleted ? "✓ Đã hoàn thành" : "Chưa hoàn thành"}
+            </span>
+          </div>
+
+          <button class="open-lesson-button">
+            Học ngay →
+          </button>
+
+          <button
+            class="mini-save-button"
+            title="Lưu bài học"
+          >
+            ${isSaved ? "♥" : "♡"}
+          </button>
+        `;
+
+        card.querySelector(".open-lesson-button")
+          .addEventListener("click", () => {
+            openLesson(lesson.id);
+          });
+
+        card.querySelector(".mini-save-button")
+          .addEventListener("click", () => {
+            toggleSave(lesson.id);
+            renderSubjectLessons();
+          });
+
+        list.appendChild(card);
+
+
+        const navButton = document.createElement("button");
+
+        navButton.className = "lesson-nav-item";
+        navButton.textContent = lesson.title;
+
+        navButton.addEventListener("click", () => {
+          openLesson(lesson.id);
+        });
+
+        nav.appendChild(navButton);
+      });
+
+      if (lessons.length === 0) {
+        list.innerHTML = `
+          <p class="empty-state">
+            Chưa có bài học trong chuyên đề này.
+          </p>
+        `;
+      }
+    }
+
+
+    // Tìm một bài học bằng ID
+    function findLesson(id) {
+      for (const subjectKey of Object.keys(SUBJECTS)) {
+        const subjectData = TOPICS[subjectKey];
+
+        for (const grade of Object.keys(subjectData)) {
+          for (const term of Object.keys(subjectData[grade])) {
+            const parts = subjectData[grade][term];
+
+            for (const [part, titles] of Object.entries(parts)) {
+              for (let index = 0; index < titles.length; index++) {
+                const lessonId = [
+                  grade,
+                  term,
+                  subjectKey,
+                  part,
+                  index
+                ].join("_");
+
+                if (lessonId === id) {
+                  return {
+                    id: lessonId,
+                    title: titles[index],
+                    part,
+                    subjectKey,
+                    grade: Number(grade),
+                    term: Number(term),
+                    description:
+                      `${SUBJECTS[subjectKey].name} · ${part} · Lớp ${grade}`,
+                    content: makeLessonContent(
+                      subjectKey,
+                      part,
+                      titles[index]
+                    )
+                  };
+                }
+              }
+            }
+          }
+        }
       }
 
-      const point = score;
+      return null;
+    }
 
-      result.innerHTML = `
-      <h3>🎀 Kết quả của bạn</h3>
-      <p class="quiz-score">${score}/10 điểm</p>
-      <p>
-        ${score === 10
-          ? "Xuất sắc! Bạn đã trả lời đúng tất cả."
-          : score >= 8
-            ? "Rất tốt! Chỉ còn một chút kiến thức cần củng cố."
-            : score >= 5
-              ? "Khá ổn! Hãy xem lại những câu chưa đúng nhé."
-              : "Đừng nản nhé! Ôn lại kiến thức rồi thử lần nữa."}
-      </p>
-      <p>Số câu chưa trả lời: ${unanswered}</p>
-      <h4>Đáp án và giải thích</h4>
-      ${review}
-    `;
 
-      result.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
+    // Mở bài học chi tiết
+    function openLesson(id) {
+      const lesson = findLesson(id);
+
+      if (!lesson) return;
+
+      currentLesson = lesson;
+      currentGrade = lesson.grade;
+      currentTerm = lesson.term;
+      currentSubject = lesson.subjectKey;
+      currentPart = lesson.part;
+
+      $("#lessonGradeCrumb").textContent = lesson.grade;
+      $("#lessonTermCrumb").textContent = lesson.term;
+      $("#lessonSubjectCrumb").textContent =
+        SUBJECTS[lesson.subjectKey].name;
+
+      $("#lessonTitle").textContent = lesson.title;
+      $("#lessonDescription").textContent = lesson.description;
+      $("#lessonTag").textContent = lesson.part.toUpperCase();
+
+      $("#lessonContent").innerHTML = lesson.content;
+
+      updateLessonButtons();
+
+      showView("lessonView");
+    }
+
+
+    // Cập nhật trạng thái các nút trong bài học
+    function updateLessonButtons() {
+      if (!currentLesson) return;
+
+      const saved = savedIds.includes(currentLesson.id);
+      const completed = completedIds.includes(currentLesson.id);
+
+      $("#lessonSaveButton").textContent =
+        saved ? "♥ Đã lưu" : "♡ Lưu bài";
+
+      $("#completeButton").textContent =
+        completed
+          ? "✓ Đã hoàn thành · Bỏ đánh dấu"
+          : "✓ Đánh dấu đã hoàn thành";
+    }
+
+
+    // ==========================================
+    // STUDYVERSE - PHẦN 6/6
+    // LƯU BÀI - TÌM KIẾM - TIẾN ĐỘ - QUIZ
+    // ==========================================
+
+
+    // Lưu dữ liệu vào trình duyệt
+    function saveStorage() {
+      localStorage.setItem(
+        "studyverse_saved",
+        JSON.stringify(savedIds)
+      );
+
+      localStorage.setItem(
+        "studyverse_completed",
+        JSON.stringify(completedIds)
+      );
+
+      updateHomeStats();
+    }
+
+
+    // Thông báo nhỏ
+    function showToast(message) {
+      const toast = $("#toast");
+
+      if (!toast) return;
+
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      clearTimeout(showToast.timer);
+
+      showToast.timer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
+
+    // Lưu hoặc bỏ lưu bài học
+    function toggleSave(id) {
+      if (savedIds.includes(id)) {
+        savedIds = savedIds.filter(item => item !== id);
+        showToast("Đã bỏ lưu bài học");
+      } else {
+        savedIds.push(id);
+        showToast("Đã lưu bài học ♡");
+      }
+
+      saveStorage();
+    }
+
+
+    // Lưu bài học đang mở
+    function toggleCurrentLessonSave() {
+      if (!currentLesson) return;
+
+      toggleSave(currentLesson.id);
+      updateLessonButtons();
+    }
+
+
+    // Đánh dấu hoàn thành
+    function toggleComplete() {
+      if (!currentLesson) return;
+
+      const id = currentLesson.id;
+
+      if (completedIds.includes(id)) {
+        completedIds = completedIds.filter(
+          item => item !== id
+        );
+
+        showToast("Đã bỏ đánh dấu hoàn thành");
+      } else {
+        completedIds.push(id);
+        showToast("Hoàn thành bài học! 🎉");
+      }
+
+      saveStorage();
+      updateLessonButtons();
+    }
+
+
+    // Tạo danh sách tất cả bài học
+    function getAllLessons() {
+      const lessons = [];
+
+      for (const subjectKey of Object.keys(SUBJECTS)) {
+        for (const grade of [8, 9, 10]) {
+          for (const term of [1, 2]) {
+            const data =
+              TOPICS[subjectKey]?.[grade]?.[term];
+
+            if (!data) continue;
+
+            for (const [part, titles] of Object.entries(data)) {
+              titles.forEach((title, index) => {
+                const id = [
+                  grade,
+                  term,
+                  subjectKey,
+                  part,
+                  index
+                ].join("_");
+
+                lessons.push({
+                  id,
+                  title,
+                  part,
+                  subjectKey,
+                  grade,
+                  term,
+                  description:
+                    `${SUBJECTS[subjectKey].name} · ${part} · Lớp ${grade}`,
+                  content: makeLessonContent(
+                    subjectKey,
+                    part,
+                    title
+                  )
+                });
+              });
+            }
+          }
+        }
+      }
+
+      return lessons;
+    }
+
+
+    // Trang bài đã lưu
+    function showSaved() {
+      const list = $("#savedList");
+
+      list.innerHTML = "";
+
+      const lessons = savedIds
+        .map(id => findLesson(id))
+        .filter(Boolean);
+
+      if (lessons.length === 0) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:42px">♡</div>
+            <h3>Chưa có bài học nào được lưu</h3>
+            <p>Hãy lưu những bài học bạn muốn xem lại nhé!</p>
+          </div>
+        `;
+
+        showView("savedView");
+        return;
+      }
+
+      lessons.forEach(lesson => {
+        const card = document.createElement("article");
+
+        card.className = "lesson-card";
+
+        const info = document.createElement("div");
+        info.className = "lesson-card-info";
+
+        const title = document.createElement("h3");
+        title.textContent = lesson.title;
+
+        const description = document.createElement("p");
+        description.textContent =
+          `Lớp ${lesson.grade} · HK${lesson.term} · ${SUBJECTS[lesson.subjectKey].name}`;
+
+        info.append(title, description);
+
+        const openButton = document.createElement("button");
+        openButton.className = "open-lesson-button";
+        openButton.textContent = "Học ngay →";
+        openButton.addEventListener("click", () => {
+          openLesson(lesson.id);
+        });
+
+        const removeButton = document.createElement("button");
+        removeButton.className = "mini-save-button";
+        removeButton.textContent = "♥";
+        removeButton.title = "Bỏ lưu";
+
+        removeButton.addEventListener("click", () => {
+          toggleSave(lesson.id);
+          showSaved();
+        });
+
+        card.append(info, openButton, removeButton);
+        list.appendChild(card);
       });
+
+      showView("savedView");
+    }
+
+
+    // Thống kê trên trang chủ
+    function updateHomeStats() {
+      const savedCount = $("#savedCount");
+      const completedCount = $("#completedCount");
+      const progressCount = $("#progressCount");
+
+      if (savedCount) {
+        savedCount.textContent = savedIds.length;
+      }
+
+      if (completedCount) {
+        completedCount.textContent = completedIds.length;
+      }
+
+      if (progressCount) {
+        const total = getAllLessons().length;
+
+        const percent = total
+          ? Math.round(
+            completedIds.length / total * 100
+          )
+          : 0;
+
+        progressCount.textContent = `${percent}%`;
+      }
+    }
+
+
+    // Trang tiến độ học tập
+    function showProgress() {
+      const total = getAllLessons().length;
+      const completed = completedIds.length;
+
+      const percent = total
+        ? Math.round(completed / total * 100)
+        : 0;
+
+      const completedLessons = completedIds
+        .map(id => findLesson(id))
+        .filter(Boolean);
+
+      const list = completedLessons.map(lesson => `
+        <div class="lesson-card">
+          <div class="lesson-card-info">
+            <h3>${lesson.title}</h3>
+            <p>
+              Lớp ${lesson.grade} · HK${lesson.term} ·
+              ${SUBJECTS[lesson.subjectKey].name}
+            </p>
+          </div>
+          <span>✓</span>
+        </div>
+      `).join("");
+
+      const container = $("#searchResults");
+
+      container.innerHTML = `
+        <div class="progress-panel">
+          <h2>Tiến độ học tập của bạn</h2>
+
+          <div class="progress-number">
+            ${percent}%
+          </div>
+
+          <p>
+            Đã hoàn thành ${completed} / ${total} bài học
+          </p>
+
+          <div class="progress-track">
+            <div
+              class="progress-fill"
+              style="width:${percent}%"
+            ></div>
+          </div>
+
+          <p>Tiếp tục cố gắng nhé! 🌷</p>
+        </div>
+
+        <h2 class="progress-heading">
+          Bài học đã hoàn thành
+        </h2>
+
+        ${list || `
+          <div class="empty-state">
+            Bạn chưa hoàn thành bài học nào.
+          </div>
+        `}
+      `;
+
+      $("#searchLabel").textContent =
+        "Theo dõi những bài học bạn đã hoàn thành.";
+
+      showView("searchView");
+    }
+
+
+    // Tìm kiếm bài học trên toàn website
+    function searchLessons(keyword) {
+      const query = keyword.trim().toLocaleLowerCase("vi");
+
+      if (!query) {
+        showToast("Hãy nhập nội dung cần tìm");
+        return;
+      }
+
+      const results = getAllLessons().filter(lesson => {
+        const subject = SUBJECTS[lesson.subjectKey].name;
+
+        const searchable = [
+          lesson.title,
+          lesson.part,
+          subject,
+          lesson.grade.toString(),
+          `học kỳ ${lesson.term}`,
+          `hk${lesson.term}`,
+          `lớp ${lesson.grade}`
+        ].join(" ").toLocaleLowerCase("vi");
+
+        return searchable.includes(query);
+      });
+
+      const container = $("#searchResults");
+
+      $("#searchLabel").textContent =
+        `Tìm thấy ${results.length} kết quả cho "${keyword}"`;
+
+      container.innerHTML = "";
+
+      if (results.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:40px">🔎</div>
+            <h3>Không tìm thấy bài học</h3>
+            <p>Thử tìm bằng từ khóa khác nhé.</p>
+          </div>
+        `;
+      }
+
+      results.forEach(lesson => {
+        const card = document.createElement("article");
+
+        card.className = "lesson-card";
+
+        const info = document.createElement("div");
+        info.className = "lesson-card-info";
+
+        const title = document.createElement("h3");
+        title.textContent = lesson.title;
+
+        const description = document.createElement("p");
+        description.textContent =
+          `Lớp ${lesson.grade} · HK${lesson.term} · ${SUBJECTS[lesson.subjectKey].name}`;
+
+        info.append(title, description);
+
+        const button = document.createElement("button");
+        button.className = "open-lesson-button";
+        button.textContent = "Mở bài →";
+
+        button.addEventListener("click", () => {
+          openLesson(lesson.id);
+        });
+
+        card.append(info, button);
+        container.appendChild(card);
+      });
+
+      showView("searchView");
+    }
+
+
+    // Kết nối thanh tìm kiếm
+    const searchInput =
+      $("#searchInput") ||
+      $("#search") ||
+      $("#q");
+
+    if (searchInput) {
+      searchInput.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+          searchLessons(searchInput.value);
+        }
+      });
+    }
+
+    const searchButton =
+      $("#searchButton") ||
+      $("#searchBtn");
+
+    if (searchButton && searchInput) {
+      searchButton.addEventListener("click", () => {
+        searchLessons(searchInput.value);
+      });
+    }
+
+
+    // ==========================================
+    // HỆ THỐNG KIỂM TRA NHANH
+    // ==========================================
+
+    function createQuiz() {
+      if (!currentLesson) return;
+
+      const subjectName =
+        SUBJECTS[currentLesson.subjectKey].name;
+
+      const question = $("#quizQuestion");
+      const options = $("#quizOptions");
+      const feedback = $("#quizFeedback");
+
+      question.textContent =
+        `Bài "${currentLesson.title}" thuộc môn học nào?`;
+
+      const choices = [
+        subjectName,
+        "Môn học khác",
+        "Không xác định",
+        "Tất cả các môn"
+      ];
+
+      quizSelected = null;
+
+      options.innerHTML = "";
+
+      choices.forEach((choice, index) => {
+        const button = document.createElement("button");
+
+        button.className = "quiz-option";
+        button.textContent = choice;
+
+        button.addEventListener("click", () => {
+          quizSelected = index;
+
+          options.querySelectorAll("button").forEach(item => {
+            item.classList.remove("selected");
+          });
+
+          button.classList.add("selected");
+
+          feedback.textContent = "";
+        });
+
+        options.appendChild(button);
+      });
+
+      feedback.textContent = "";
+    }
+
+
+    // Kiểm tra đáp án
+    function checkQuizAnswer() {
+      if (!currentLesson) return;
+
+      if (quizSelected === null) {
+        showToast("Hãy chọn một đáp án trước nhé!");
+        return;
+      }
+
+      const correct =
+        SUBJECTS[currentLesson.subjectKey].name;
+
+      const choices = $("#quizOptions")
+        .querySelectorAll("button");
+
+      const selected = choices[quizSelected];
+
+      const feedback = $("#quizFeedback");
+
+      if (selected.textContent === correct) {
+        feedback.textContent =
+          "🎉 Chính xác! Bạn đã trả lời đúng.";
+
+        feedback.style.color = "#39865d";
+
+        selected.classList.add("correct");
+      } else {
+        feedback.textContent =
+          `Chưa chính xác. Đáp án đúng là: ${correct}.`;
+
+        feedback.style.color = "#d16b82";
+
+        selected.classList.add("incorrect");
+      }
+
+      $("#quizOptions")
+        .querySelectorAll("button")
+        .forEach(button => {
+          button.disabled = true;
+        });
+    }
+
+
+    // Tạo câu hỏi mỗi khi mở bài học
+    const originalOpenLesson = openLesson;
+
+    openLesson = function (id) {
+      originalOpenLesson(id);
+
+      if (currentLesson) {
+        createQuiz();
+      }
+    };
+
+
+    // ==========================================
+    // KHỞI CHẠY WEBSITE
+    // ==========================================
+
+    document.addEventListener("DOMContentLoaded", () => {
+      updateHomeStats();
+
+      if ($("#homeView")) {
+        showView("homeView");
+      }
     });
 
-    reset.addEventListener("click", function () {
-      document.querySelectorAll(
-        '#bs-literature-quiz input[type="radio"]'
-      ).forEach(input => {
-        input.checked = false;
-      });
+    // Khởi tạo ngay nếu trang đã tải xong
+    updateHomeStats();
 
-      result.innerHTML = "";
-    });
-  });
-</script>
+  </script>
 </body>
 
 </html>
