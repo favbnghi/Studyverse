@@ -490,6 +490,188 @@
         padding: 25px 20px;
       }
     }
+
+    /* =====================================
+       KHUNG TÀI LIỆU HỌC TẬP MỞ RỘNG
+       ===================================== */
+    .material-section {
+      margin: 16px 0;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    .material-section h2 {
+      margin: 0 0 10px;
+      color: #a65374;
+      font-size: 1.08rem;
+    }
+
+    .material-section p,
+    .material-section li {
+      margin: 7px 0;
+    }
+
+    .material-section ul,
+    .material-section ol {
+      padding-left: 22px;
+    }
+
+    .material-example {
+      margin: 10px 0;
+      padding: 13px 15px;
+      border-left: 4px solid var(--pink);
+      border-radius: 10px;
+      background: #fff7f9;
+    }
+
+    .material-note {
+      margin: 14px 0;
+      padding: 14px 16px;
+      border: 1px dashed #e7b5c7;
+      border-radius: 14px;
+      background: #fff8f3;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .material-source {
+      color: var(--muted);
+      font-size: .86rem;
+      overflow-wrap: anywhere;
+    }
+
+    .quiz-box {
+      margin-top: 22px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    #quizQuestion {
+      margin: 12px 0;
+      font-weight: 700;
+    }
+
+    #quizOptions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .quiz-option {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: #fffafc;
+      color: var(--text);
+      text-align: left;
+      transition: .15s;
+    }
+
+    .quiz-option:hover,
+    .quiz-option.selected {
+      border-color: var(--pink-dark);
+      background: var(--pink-light);
+    }
+
+    .quiz-option.correct {
+      border-color: #77b58d;
+      background: #effaf2;
+    }
+
+    .quiz-option.incorrect {
+      border-color: #df8b9d;
+      background: #fff1f3;
+    }
+
+    #quizFeedback {
+      margin: 12px 0;
+      font-weight: 600;
+    }
+
+    @media(max-width:560px) {
+      #quizOptions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+
+    /* STUDYVERSE - QUIZ NAVIGATION */
+
+    #quizProgress {
+      margin: 16px 0;
+      color: #d47796;
+      font-weight: 700;
+    }
+
+    .quiz-navigation {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .quiz-navigation button {
+      padding: 11px 18px;
+      border: 1px solid #edc6d4;
+      border-radius: 12px;
+      background: #fff3f7;
+      color: #a65373;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quiz-navigation button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .quiz-option.selected {
+      border-color: #df8eaa;
+      background: #fff0f5;
+    }
+
+    .quiz-option.correct {
+      border-color: #72b68b;
+      background: #eaf8ef;
+    }
+
+    .quiz-option.incorrect {
+      border-color: #dc8298;
+      background: #fff0f2;
+    }
+
+    .quiz-result-content {
+      margin-top: 22px;
+      padding: 22px;
+      border-radius: 18px;
+      background: #fff2f6;
+      text-align: center;
+      color: #89536a;
+    }
+
+    .quiz-result-content h2 {
+      font-size: 38px;
+      color: #d47796;
+      margin: 12px 0;
+    }
+
+    #quizFeedback {
+      line-height: 1.7;
+    }
+
+    @media (max-width: 480px) {
+      .quiz-navigation button {
+        flex: 1;
+        padding: 10px 8px;
+        font-size: 13px;
+      }
+    }
   </style>
 </head>
 
@@ -903,6 +1085,7 @@
 
         </div>
 
+
         <!-- KIỂM TRA NHANH -->
         <div class="quiz-box">
 
@@ -916,6 +1099,10 @@
 
           <div id="quizArea">
 
+            <div id="quizProgress">
+              Câu 1
+            </div>
+
             <p id="quizQuestion">
               Câu hỏi sẽ xuất hiện tại đây.
             </p>
@@ -927,6 +1114,18 @@
             <button class="primary-button" onclick="checkQuizAnswer()">
               Kiểm tra đáp án
             </button>
+
+            <div class="quiz-navigation">
+              <button type="button" id="quizPrev" onclick="prevQuizQuestion()" disabled>
+                ← Câu trước
+              </button>
+
+              <button type="button" id="quizNext" onclick="nextQuizQuestion()" disabled>
+                Câu tiếp →
+              </button>
+            </div>
+
+            <div id="quizResult" style="display:none;"></div>
 
           </div>
 
@@ -1143,26 +1342,38 @@
         8: {
           1: {
             "Đọc hiểu": [
-              "Truyện ngắn",
-              "Thơ sáu chữ và bảy chữ",
-              "Văn bản thông tin",
-              "Văn bản nghị luận"
+              "Lá cờ thêu sáu chữ vàng",
+              "Quang Trung đại phá quân Thanh",
+              "Ta đi tới",
+              "Thu điếu",
+              "Thiên Trường vãn vọng",
+              "Ca Huế trên sông Hương",
+              "Hịch tướng sĩ",
+              "Tinh thần yêu nước của nhân dân ta",
+              "Nam quốc sơn hà",
+              "Lễ xướng danh khoa Đinh Dậu",
+              "Lai Tân",
+              "Trưởng giả học làm sang",
+              "Chùm truyện cười dân gian Việt Nam"
             ],
             "Tiếng Việt": [
-              "Từ tượng hình và từ tượng thanh",
-              "Trợ từ, thán từ",
-              "Thành phần biệt lập",
-              "Nghĩa tường minh và hàm ý"
+              "Từ Hán Việt",
+              "Sắc thái nghĩa của từ",
+              "Câu hỏi tu từ",
+              "Nghĩa tường minh và nghĩa hàm ẩn"
             ],
-            "Nghị luận xã hội": [
-              "Viết đoạn văn nghị luận xã hội",
+            "Viết": [
+              "Kể lại một chuyến đi tham quan di tích lịch sử",
+              "Phân tích một bài thơ Đường luật",
               "Nghị luận về một vấn đề đời sống",
-              "Cách đưa dẫn chứng vào bài viết"
+              "Phân tích một tác phẩm thơ trào phúng",
+              "Nghị luận về một thói xấu trong xã hội hiện đại"
             ],
-            "Nghị luận văn học": [
-              "Phân tích nhân vật trong truyện",
-              "Phân tích chủ đề tác phẩm",
-              "Phân tích một bài thơ"
+            "Nói và nghe": [
+              "Giới thiệu một cuốn truyện lịch sử",
+              "Trình bày ý kiến về sản phẩm văn hóa truyền thống",
+              "Thảo luận về trách nhiệm với cộng đồng",
+              "Trình bày ý kiến về ý nghĩa của tiếng cười"
             ]
           },
           2: {
@@ -1778,105 +1989,2081 @@
     }
 
 
+    // ==========================================
+    // KHO TÀI LIỆU CHI TIẾT - NƠI THÊM NỘI DUNG MỚI
+    // ==========================================
+    /*
+      Muốn thêm tài liệu cho một bài, thêm một mục vào LESSON_MATERIALS.
+      Cú pháp khóa: "lớp|học kỳ|mã môn|tên chuyên đề|tên bài".
+      Mã môn: math, literature, english, science.
+
+      Ví dụ:
+      "8|1|math|Đại số|Đơn thức và đa thức": {
+        theory: ["Ý lý thuyết 1", "Ý lý thuyết 2"],
+        formulas: ["Công thức ..."],
+        examples: [{ title: "Ví dụ 1", question: "Đề bài", solution: "Lời giải" }],
+        applications: ["Ứng dụng hoặc dẫn chứng có nguồn kiểm chứng"],
+        exercises: ["Bài tập 1", "Bài tập 2"],
+        sources: ["Tên sách / đường dẫn nguồn"],
+        quiz: [{
+          question: "Câu hỏi?",
+          options: ["Phương án A", "Phương án B", "Phương án C", "Phương án D"],
+          answer: 1, // A=0, B=1, C=2, D=3
+          explanation: "Giải thích đáp án."
+        }]
+      }
+
+      Có thể bỏ qua mục nào chưa có nội dung. Trắc nghiệm phải có đúng 4 lựa chọn.
+    */
+    const LESSON_MATERIALS = {
+      // THÊM TÀI LIỆU MỚI BÊN DƯỚI DÒNG NÀY.
+
+
+      // ==========================================
+      // NGỮ VĂN 8 - KẾT NỐI TRI THỨC - BÀI 1
+      // CÂU CHUYỆN CỦA LỊCH SỬ
+      // ==========================================
+
+      "8|1|literature|Đọc hiểu|Lá cờ thêu sáu chữ vàng": {
+        theory: [
+          "Tác giả: Nguyễn Huy Tưởng. Văn bản trích từ tác phẩm Lá cờ thêu sáu chữ vàng, viết về người anh hùng trẻ tuổi Trần Quốc Toản trong lịch sử chống quân xâm lược Nguyên – Mông.",
+          "Thể loại: truyện lịch sử. Tác phẩm tái hiện nhân vật và sự kiện lịch sử bằng hình thức tự sự, kết hợp sự kiện có thật với tưởng tượng nghệ thuật.",
+          "Nhân vật trung tâm: Trần Quốc Toản – một thiếu niên giàu lòng yêu nước, có ý chí và khát vọng được góp sức bảo vệ đất nước.",
+          "Tình huống truyện làm nổi bật tâm trạng và hành động của Trần Quốc Toản khi tuổi trẻ, lòng yêu nước và khát vọng lập công chưa được ghi nhận đúng mức.",
+          "Chủ đề: ca ngợi lòng yêu nước, ý chí, tinh thần trách nhiệm và khát vọng cống hiến của tuổi trẻ.",
+          "Khi phân tích nhân vật, cần dựa vào hoàn cảnh, hành động, lời nói, suy nghĩ và các chi tiết nghệ thuật trong văn bản."
+        ],
+        formulas: [
+          "Cách phân tích nhân vật: giới thiệu nhân vật → nêu hoàn cảnh → chọn chi tiết tiêu biểu → phân tích phẩm chất → đánh giá ý nghĩa nhân vật.",
+          "Khi phân tích truyện lịch sử: xác định sự kiện, nhân vật lịch sử → phân biệt yếu tố lịch sử và sáng tạo nghệ thuật → nêu tác dụng của cách kể."
+        ],
+        examples: [
+          {
+            title: "Phân tích phẩm chất nhân vật",
+            question: "Qua hình tượng Trần Quốc Toản, người đọc có thể nhận ra những phẩm chất nổi bật nào?",
+            solution: "Có thể nhận ra lòng yêu nước, ý thức trách nhiệm, lòng tự trọng và khát vọng cống hiến. Khi làm bài, cần chọn hành động hoặc lời nói cụ thể trong đoạn trích để chứng minh từng phẩm chất, không chỉ liệt kê phẩm chất."
+          },
+          {
+            title: "Nhận biết thể loại",
+            question: "Vì sao Lá cờ thêu sáu chữ vàng được xếp vào truyện lịch sử?",
+            solution: "Vì tác phẩm xây dựng nhân vật và bối cảnh gắn với lịch sử dân tộc, đồng thời sử dụng cách kể chuyện và sáng tạo nghệ thuật để tái hiện quá khứ."
+          }
+        ],
+        applications: [
+          "Bài học gợi nhắc người trẻ cần có trách nhiệm với tập thể, biết biến tình yêu quê hương thành hành động có ích.",
+          "Có thể liên hệ với việc học tập, tham gia hoạt động cộng đồng và giữ gìn truyền thống lịch sử."
+        ],
+        exercises: [
+          "Tóm tắt đoạn trích bằng khoảng 5–7 câu.",
+          "Nêu hai phẩm chất của Trần Quốc Toản và tìm chi tiết trong văn bản làm căn cứ.",
+          "Viết đoạn văn khoảng 8–10 câu phân tích lòng yêu nước của nhân vật.",
+          "Giải thích ý nghĩa nhan đề Lá cờ thêu sáu chữ vàng."
+        ],
+        sources: [
+          "SGK Ngữ văn 8, tập 1, bộ Kết nối tri thức với cuộc sống, Bài 1: Câu chuyện của lịch sử.",
+          "Nguyễn Huy Tưởng, Lá cờ thêu sáu chữ vàng."
+        ],
+        quiz: [{
+          question: "Lá cờ thêu sáu chữ vàng thuộc thể loại nào?",
+          options: [
+            "Truyện lịch sử",
+            "Thơ trữ tình",
+            "Văn bản thông tin",
+            "Văn bản nghị luận"
+          ],
+          answer: 0,
+          explanation: "Tác phẩm tái hiện nhân vật và bối cảnh lịch sử bằng hình thức tự sự nên thuộc thể loại truyện lịch sử."
+        }]
+      },
+
+      "8|1|literature|Đọc hiểu|Quang Trung đại phá quân Thanh": {
+        theory: [
+          "Văn bản trích từ Hoàng Lê nhất thống chí của Ngô gia văn phái, tái hiện chiến thắng của nghĩa quân Tây Sơn dưới sự chỉ huy của vua Quang Trung.",
+          "Thể loại: tiểu thuyết chương hồi mang tính lịch sử. Tác phẩm ghi lại những biến động lớn của xã hội và lịch sử cuối thế kỉ XVIII.",
+          "Nhân vật Quang Trung được khắc họa qua hành động quyết đoán, tài tổ chức và chỉ huy, tinh thần quyết tâm cùng tầm nhìn của người lãnh đạo.",
+          "Nghệ thuật kể chuyện nổi bật ở việc lựa chọn các sự kiện tiêu biểu, nhịp kể nhanh, miêu tả hành động và tái hiện không khí chiến trận.",
+          "Chủ đề: ca ngợi chiến thắng chống ngoại xâm và tài năng, bản lĩnh của người anh hùng áo vải Quang Trung.",
+          "Cần chú ý cách tác giả khắc họa cả người chỉ huy lẫn khí thế của nghĩa quân để làm nổi bật sức mạnh của chiến thắng."
+        ],
+        formulas: [
+          "Phân tích nhân vật lịch sử: hoàn cảnh xuất hiện → hành động và quyết định → phẩm chất → vai trò trong sự kiện → đánh giá.",
+          "Phân tích nghệ thuật kể chuyện: trình tự sự kiện → tốc độ kể → chi tiết miêu tả → tác dụng khắc họa nhân vật và không khí."
+        ],
+        examples: [
+          {
+            title: "Phân tích hình tượng Quang Trung",
+            question: "Những phương diện nào cần chú ý khi phân tích nhân vật Quang Trung trong văn bản?",
+            solution: "Chú ý sự quyết đoán trong hành động, khả năng tổ chức và chỉ huy, tinh thần quyết tâm cùng sự quan tâm đến tướng sĩ. Mỗi nhận xét cần gắn với chi tiết cụ thể của đoạn trích."
+          },
+          {
+            title: "Tác dụng của nhịp kể",
+            question: "Nhịp kể nhanh trong đoạn miêu tả chiến thắng có tác dụng gì?",
+            solution: "Nhịp kể nhanh góp phần tái hiện diễn biến khẩn trương, dồn dập, làm nổi bật khí thế tiến công và tài chỉ huy của người lãnh đạo."
+          }
+        ],
+        applications: [
+          "Văn bản giúp người học hiểu thêm về lịch sử chống ngoại xâm và trân trọng những người có công với đất nước.",
+          "Có thể rút ra bài học về tinh thần đoàn kết, sự chuẩn bị chu đáo và trách nhiệm khi thực hiện nhiệm vụ chung."
+        ],
+        exercises: [
+          "Nêu những nét chính về bối cảnh lịch sử được tái hiện trong văn bản.",
+          "Tìm các chi tiết thể hiện tài năng lãnh đạo của Quang Trung.",
+          "Phân tích tác dụng của cách kể chuyện trong việc tái hiện chiến thắng.",
+          "Viết đoạn văn khoảng 8–10 câu nêu cảm nhận về hình tượng Quang Trung."
+        ],
+        sources: [
+          "SGK Ngữ văn 8, tập 1, bộ Kết nối tri thức với cuộc sống, Bài 1.",
+          "Ngô gia văn phái, Hoàng Lê nhất thống chí."
+        ],
+        quiz: [{
+          question: "Quang Trung đại phá quân Thanh được trích từ tác phẩm nào?",
+          options: [
+            "Lá cờ thêu sáu chữ vàng",
+            "Hoàng Lê nhất thống chí",
+            "Đại Việt sử ký toàn thư",
+            "Hịch tướng sĩ"
+          ],
+          answer: 1,
+          explanation: "Văn bản được trích từ Hoàng Lê nhất thống chí của Ngô gia văn phái."
+        }]
+      },
+
+      "8|1|literature|Đọc hiểu|Ta đi tới": {
+        theory: [
+          "Tác giả: Tố Hữu. Văn bản là đoạn trích thơ thể hiện niềm vui, niềm tự hào và tình yêu đất nước sau những năm tháng đấu tranh.",
+          "Thể loại: thơ trữ tình. Người đọc cần chú ý chủ thể trữ tình, cảm xúc chủ đạo, hình ảnh thơ, từ ngữ và nhịp điệu.",
+          "Nhan đề Ta đi tới gợi cảm giác về một hành trình tiếp nối, hướng về tương lai và khẳng định ý chí tiến lên.",
+          "Hình ảnh thơ gắn với con người, quê hương và đất nước góp phần thể hiện niềm vui, niềm tin và tinh thần lạc quan.",
+          "Giọng thơ hào hùng, sôi nổi kết hợp cảm xúc tự hào tạo nên âm hưởng tích cực, mạnh mẽ.",
+          "Chủ đề: ca ngợi đất nước, con người Việt Nam và niềm tin vào con đường phát triển của dân tộc."
+        ],
+        formulas: [
+          "Phân tích thơ: giới thiệu tác giả và tác phẩm → nêu cảm xúc chủ đạo → phân tích hình ảnh, từ ngữ, biện pháp nghệ thuật → đánh giá chủ đề.",
+          "Khi phân tích một hình ảnh thơ: trích dẫn → giải nghĩa trong ngữ cảnh → chỉ ra cảm xúc gợi ra → liên hệ với chủ đề."
+        ],
+        examples: [
+          {
+            title: "Phân tích nhan đề",
+            question: "Nhan đề Ta đi tới gợi ra cảm nhận gì?",
+            solution: "Nhan đề gợi hành trình vận động không ngừng, tinh thần hướng về phía trước và niềm tin vào tương lai. Cần kết nối ý nghĩa nhan đề với mạch cảm xúc của toàn đoạn thơ."
+          },
+          {
+            title: "Phân tích giọng điệu",
+            question: "Giọng thơ sôi nổi, hào hùng thường góp phần thể hiện điều gì?",
+            solution: "Giọng thơ góp phần thể hiện niềm vui, niềm tự hào, tinh thần lạc quan và ý chí tiến lên. Khi phân tích, cần lấy từ ngữ, hình ảnh hoặc nhịp thơ làm căn cứ."
+          }
+        ],
+        applications: [
+          "Bài thơ gợi tình yêu quê hương, đất nước và ý thức trân trọng những thành quả mà các thế hệ đi trước đã xây dựng.",
+          "Có thể liên hệ với trách nhiệm học tập, rèn luyện và đóng góp vào những việc có ích cho cộng đồng."
+        ],
+        exercises: [
+          "Xác định cảm xúc chủ đạo của đoạn thơ.",
+          "Chọn hai hình ảnh thơ tiêu biểu và phân tích ý nghĩa.",
+          "Nhận xét giọng điệu và tác dụng của giọng điệu.",
+          "Viết đoạn văn khoảng 8–10 câu nêu cảm nhận về tinh thần lạc quan trong đoạn trích."
+        ],
+        sources: [
+          "SGK Ngữ văn 8, tập 1, bộ Kết nối tri thức với cuộc sống, Bài 1.",
+          "Tố Hữu, Ta đi tới."
+        ],
+        quiz: [{
+          question: "Nhan đề Ta đi tới chủ yếu gợi lên tinh thần nào?",
+          options: [
+            "Hoài niệm và tiếc nuối quá khứ",
+            "Bế tắc, mất phương hướng",
+            "Ý chí tiến lên và niềm tin vào tương lai",
+            "Tâm trạng cô đơn, khép kín"
+          ],
+          answer: 2,
+          explanation: "Nhan đề gợi hành trình tiếp tục tiến về phía trước, thể hiện ý chí và niềm tin."
+        }]
+      },
+
+      // ==========================================
+      // NGỮ VĂN 8 - KẾT NỐI TRI THỨC - BÀI 2
+      // VẺ ĐẸP CỔ ĐIỂN
+      // ==========================================
+
+      "8|1|literature|Đọc hiểu|Thu điếu": {
+        theory: [
+          "Tác giả: Nguyễn Khuyến (1835–1909), nhà thơ lớn của văn học Việt Nam. Thơ ông thường viết về làng quê, thiên nhiên và cuộc sống với ngôn ngữ giản dị mà tinh tế.",
+          "Thể thơ: thất ngôn bát cú Đường luật, gồm 8 câu, mỗi câu 7 tiếng.",
+          "Bố cục thường được chia thành bốn phần: đề (câu 1–2), thực (câu 3–4), luận (câu 5–6), kết (câu 7–8).",
+          "Nhan đề Thu điếu có nghĩa là câu cá mùa thu. Cảnh câu cá là tình huống để nhà thơ cảm nhận thiên nhiên và bộc lộ tâm trạng.",
+          "Bức tranh mùa thu hiện lên với không gian làng quê Bắc Bộ yên tĩnh, trong trẻo, mang những nét đặc trưng của mùa thu vùng đồng bằng Bắc Bộ.",
+          "Nghệ thuật: sử dụng từ ngữ giàu sức gợi, hình ảnh chọn lọc, phép đối, cách gieo vần và nhịp thơ phù hợp với không khí tĩnh lặng.",
+          "Chủ đề: thể hiện tình yêu thiên nhiên, quê hương và tâm trạng sâu kín của nhà thơ trước cảnh thu."
+        ],
+        formulas: [
+          "Thất ngôn bát cú Đường luật: 8 câu × 7 tiếng; chú ý niêm, luật, vần, đối và bố cục đề – thực – luận – kết.",
+          "Khi phân tích cảnh thu: xác định không gian → màu sắc, âm thanh, chuyển động → từ ngữ đặc sắc → cảm nhận về cảnh và tâm trạng.",
+          "Khi phân tích tâm trạng: dựa vào hình ảnh, từ ngữ, tư thế và hoạt động của nhân vật trữ tình; không suy diễn khi văn bản chưa có căn cứ."
+        ],
+        examples: [
+          {
+            title: "Nhận biết thể thơ",
+            question: "Thu điếu được viết theo thể thơ nào?",
+            solution: "Bài thơ được viết theo thể thất ngôn bát cú Đường luật, có 8 câu, mỗi câu 7 tiếng."
+          },
+          {
+            title: "Phân tích không gian",
+            question: "Không gian mùa thu trong Thu điếu được khắc họa bằng những phương diện nào?",
+            solution: "Có thể phân tích qua mặt nước, bầu trời, cảnh vật, màu sắc, âm thanh và những chuyển động rất nhẹ. Các chi tiết kết hợp tạo nên không khí thanh sơ, yên tĩnh của làng quê Bắc Bộ."
+          },
+          {
+            title: "Liên hệ cảnh và tình",
+            question: "Vì sao khi phân tích Thu điếu cần chú ý mối quan hệ giữa cảnh vật và tâm trạng?",
+            solution: "Vì cảnh thu không chỉ được miêu tả để tái hiện thiên nhiên mà còn góp phần bộc lộ cảm xúc, suy tư của nhà thơ."
+          }
+        ],
+        applications: [
+          "Tác phẩm giúp người đọc nhận ra vẻ đẹp của cảnh sắc quê hương từ những điều bình dị.",
+          "Khi viết bài phân tích thơ, cần kết hợp nhận xét nội dung với nghệ thuật, tránh chỉ kể lại hình ảnh trong bài."
+        ],
+        exercises: [
+          "Nêu đặc điểm thể thơ thất ngôn bát cú Đường luật.",
+          "Xác định bố cục đề – thực – luận – kết của Thu điếu.",
+          "Phân tích hai chi tiết góp phần tạo nên vẻ đẹp mùa thu trong bài thơ.",
+          "Viết đoạn văn khoảng 8–10 câu nêu cảm nhận về bức tranh mùa thu trong Thu điếu."
+        ],
+        sources: [
+          "SGK Ngữ văn 8, tập 1, bộ Kết nối tri thức với cuộc sống, Bài 2.",
+          "Nguyễn Khuyến, Thu điếu."
+        ],
+        quiz: [{
+          question: "Thu điếu được sáng tác theo thể thơ nào?",
+          options: [
+            "Lục bát",
+            "Thất ngôn bát cú Đường luật",
+            "Song thất lục bát",
+            "Thơ tự do"
+          ],
+          answer: 1,
+          explanation: "Thu điếu có 8 câu, mỗi câu 7 tiếng, thuộc thể thất ngôn bát cú Đường luật."
+        }]
+      },
+
+      "8|1|literature|Đọc hiểu|Thiên Trường vãn vọng": {
+        theory: [
+          "Tác giả: Trần Nhân Tông (1258–1308), vị vua anh minh, đồng thời là nhà văn hóa, nhà thơ và người sáng lập thiền phái Trúc Lâm.",
+          "Nhan đề Thiên Trường vãn vọng có thể hiểu là buổi chiều đứng nhìn cảnh ở phủ Thiên Trường.",
+          "Bài thơ khắc họa cảnh làng quê vào buổi chiều với vẻ đẹp thanh bình, yên ả và giàu sức sống.",
+          "Không gian thiên nhiên và hoạt động của con người hòa quyện, tạo nên bức tranh sinh hoạt bình dị.",
+          "Ngôn ngữ thơ cô đọng, hình ảnh giàu sức gợi, cách miêu tả tinh tế giúp cảnh vật vừa gần gũi vừa mang vẻ đẹp cổ điển.",
+          "Chủ đề: thể hiện tình yêu thiên nhiên, cuộc sống thanh bình và sự gắn bó với quê hương, đất nước."
+        ],
+        formulas: [
+          "Phân tích thơ cổ: giải thích nhan đề → xác định bối cảnh → phân tích hình ảnh → nhận xét nghệ thuật → nêu cảm xúc, chủ đề.",
+          "Khi phân tích bức tranh thiên nhiên, chú ý thời gian, không gian, màu sắc, âm thanh và hoạt động của con người."
+        ],
+        examples: [
+          {
+            title: "Giải thích nhan đề",
+            question: "Nhan đề Thiên Trường vãn vọng gợi ra bối cảnh nào?",
+            solution: "Nhan đề gợi cảnh nhìn ngắm Thiên Trường vào buổi chiều, giúp người đọc hình dung thời gian và không gian của bức tranh thơ."
+          },
+          {
+            title: "Cảm nhận bức tranh quê",
+            question: "Vẻ đẹp nổi bật của cảnh quê trong bài thơ là gì?",
+            solution: "Đó là vẻ đẹp thanh bình, yên ả, có sự hòa hợp giữa thiên nhiên và đời sống con người. Cần dựa vào hình ảnh cụ thể trong văn bản để làm rõ nhận xét."
+          }
+        ],
+        applications: [
+          "Tác phẩm giúp người đọc trân trọng cuộc sống bình yên và vẻ đẹp của thiên nhiên, làng quê.",
+          "Khi cảm nhận thơ trung đại, cần chú ý sự cô đọng của ngôn ngữ và ý nghĩa gợi ra từ hình ảnh."
+        ],
+        exercises: [
+          "Nêu hiểu biết của em về tác giả Trần Nhân Tông.",
+          "Giải thích ý nghĩa nhan đề Thiên Trường vãn vọng.",
+          "Phân tích sự hòa hợp giữa thiên nhiên và con người trong bài thơ.",
+          "Viết đoạn văn khoảng 8–10 câu nêu cảm nhận về vẻ đẹp thanh bình của bức tranh quê."
+        ],
+        sources: [
+          "SGK Ngữ văn 8, tập 1, bộ Kết nối tri thức với cuộc sống, Bài 2.",
+          "Trần Nhân Tông, Thiên Trường vãn vọng."
+        ],
+        quiz: [{
+          question: "Tác giả của bài thơ Thiên Trường vãn vọng là ai?",
+          options: [
+            "Nguyễn Khuyến",
+            "Trần Nhân Tông",
+            "Nguyễn Trãi",
+            "Trần Quang Khải"
+          ],
+          answer: 1,
+          explanation: "Thiên Trường vãn vọng là tác phẩm của Trần Nhân Tông."
+        }]
+      },
+
+      // ==========================================
+      // NGỮ VĂN 8 - KẾT NỐI TRI THỨC - BÀI 3
+      // LỜI SÔNG NÚI
+      // ==========================================
+
+      "8|1|literature|Đọc hiểu|Hịch tướng sĩ": {
+        theory: [
+          "Tác giả: Trần Quốc Tuấn (Hưng Đạo Đại Vương), danh tướng kiệt xuất của dân tộc Việt Nam thời Trần.",
+          "Thể loại: hịch – thể văn nghị luận cổ, thường được dùng để kêu gọi, cổ vũ hoặc thuyết phục người nghe thực hiện một nhiệm vụ quan trọng.",
+          "Hoàn cảnh: văn bản được viết nhằm khích lệ tướng sĩ học tập binh thư, nâng cao ý thức trách nhiệm và quyết tâm chống giặc ngoại xâm.",
+          "Tác phẩm thể hiện lòng yêu nước sâu sắc, tinh thần căm thù giặc và ý thức trách nhiệm của người làm tướng đối với đất nước.",
+          "Tác giả sử dụng lập luận chặt chẽ, lí lẽ sắc bén, dẫn chứng tiêu biểu và kết hợp hài hòa giữa lí trí với cảm xúc.",
+          "Giọng văn thay đổi linh hoạt: khi tha thiết, khi nghiêm khắc, khi mạnh mẽ, quyết liệt.",
+          "Chủ đề: khơi dậy lòng yêu nước, tinh thần trách nhiệm, ý chí chiến đấu và quyết tâm bảo vệ non sông."
+        ],
+        formulas: [
+          "Phân tích văn bản nghị luận: xác định luận đề → tìm luận điểm → phân tích lí lẽ → xem xét bằng chứng → đánh giá cách lập luận.",
+          "Khi phân tích giọng điệu: xác định sắc thái cảm xúc → tìm từ ngữ thể hiện → nêu tác dụng đối với người đọc.",
+          "Hịch thường có mục đích kêu gọi, cổ vũ tinh thần và thúc đẩy người nghe hành động."
+        ],
+        examples: [
+          {
+            title: "Xác định mục đích văn bản",
+            question: "Hịch tướng sĩ được viết nhằm mục đích chủ yếu nào?",
+            solution: "Tác phẩm nhằm khích lệ tướng sĩ nâng cao ý thức trách nhiệm, học tập binh thư, nuôi dưỡng lòng yêu nước và quyết tâm chống giặc."
+          },
+          {
+            title: "Phân tích lập luận",
+            question: "Vì sao tác phẩm có sức thuyết phục mạnh mẽ?",
+            solution: "Vì tác giả kết hợp lí lẽ, dẫn chứng, cảm xúc chân thành và giọng văn biến đổi linh hoạt để tác động đến nhận thức và tình cảm của người nghe."
+          },
+          {
+            title: "Liên hệ trách nhiệm",
+            question: "Từ văn bản, em có thể rút ra bài học gì về trách nhiệm?",
+            solution: "Mỗi người cần ý thức trách nhiệm với cộng đồng, không thờ ơ trước những vấn đề chung và biết đóng góp bằng hành động phù hợp."
+          }
+        ],
+        applications: [
+          "Văn bản giúp người học hiểu giá trị của lòng yêu nước và tinh thần đoàn kết trong lịch sử.",
+          "Trong đời sống học đường, có thể vận dụng bài học về trách nhiệm, kỉ luật và sự chủ động khi thực hiện nhiệm vụ tập thể."
+        ],
+        exercises: [
+          "Nêu đặc điểm của thể loại hịch.",
+          "Xác định mục đích viết Hịch tướng sĩ.",
+          "Phân tích sự kết hợp giữa lí lẽ và cảm xúc trong văn bản.",
+          "Viết đoạn văn khoảng 10 câu trình bày suy nghĩ về trách nhiệm của thế hệ trẻ đối với đất nước."
+        ],
+        sources: [
+          "SGK Ngữ văn 8, tập 1, bộ Kết nối tri thức với cuộc sống, Bài 3.",
+          "Trần Quốc Tuấn, Hịch tướng sĩ."
+        ],
+        quiz: [{
+          question: "Hịch tướng sĩ thuộc thể loại nào?",
+          options: [
+            "Truyện truyền kì",
+            "Hịch",
+            "Thơ trữ tình",
+            "Văn bản thông tin"
+          ],
+          answer: 1,
+          explanation: "Hịch là thể văn nghị luận cổ thường dùng để kêu gọi, cổ vũ và thuyết phục."
+        }]
+      },
+
+      "8|1|literature|Đọc hiểu|Tinh thần yêu nước của nhân dân ta": {
+        theory: [
+          "Tác giả: Hồ Chí Minh. Văn bản được trích từ Báo cáo chính trị tại Đại hội đại biểu lần thứ II của Đảng Lao động Việt Nam năm 1951.",
+          "Thể loại: văn bản nghị luận. Tác phẩm bàn về truyền thống yêu nước quý báu của nhân dân Việt Nam.",
+          "Luận đề: lòng yêu nước là một truyền thống tốt đẹp, có sức mạnh to lớn trong lịch sử dân tộc.",
+          "Luận điểm được triển khai theo trình tự: khẳng định truyền thống yêu nước → nêu biểu hiện qua các thời kì lịch sử → chỉ ra nhiệm vụ phát huy truyền thống trong hoàn cảnh hiện tại.",
+          "Hệ thống dẫn chứng phong phú, tiêu biểu, được sắp xếp theo trình tự lịch sử, giúp khẳng định sức mạnh của lòng yêu nước.",
+          "Hình ảnh so sánh lòng yêu nước với những thứ quý giá, có sức lan tỏa góp phần làm cho cách diễn đạt sinh động và dễ hiểu.",
+          "Chủ đề: khẳng định, ca ngợi truyền thống yêu nước và kêu gọi nhân dân phát huy truyền thống ấy."
+        ],
+        formulas: [
+          "Luận đề: vấn đề chính mà toàn bộ văn bản tập trung bàn luận.",
+          "Luận điểm: những ý lớn làm sáng tỏ luận đề.",
+          "Lí lẽ: những lập luận dùng để giải thích, phân tích và bảo vệ luận điểm.",
+          "Bằng chứng: sự việc, số liệu, nhân vật hoặc hiện tượng cụ thể được đưa ra để chứng minh.",
+          "Cách phân tích nghị luận: luận đề → luận điểm → lí lẽ → bằng chứng → tác dụng."
+        ],
+        examples: [
+          {
+            title: "Phân biệt luận đề và luận điểm",
+            question: "Trong văn bản Tinh thần yêu nước của nhân dân ta, luận đề là gì?",
+            solution: "Luận đề là truyền thống yêu nước quý báu của nhân dân Việt Nam. Các luận điểm triển khai làm rõ biểu hiện và sức mạnh của truyền thống ấy."
+          },
+          {
+            title: "Vai trò của bằng chứng",
+            question: "Việc đưa ra các dẫn chứng lịch sử có tác dụng gì?",
+            solution: "Dẫn chứng giúp chứng minh lòng yêu nước đã được thể hiện qua nhiều thời kì, làm cho lập luận cụ thể, có sức thuyết phục và giàu tính thực tế."
+          }
+        ],
+        applications: [
+          "Có thể thể hiện lòng yêu nước qua việc tìm hiểu lịch sử, giữ gìn văn hóa, học tập nghiêm túc và có trách nhiệm với cộng đồng.",
+          "Khi viết văn nghị luận, cần lựa chọn bằng chứng tiêu biểu, chính xác và phù hợp với luận điểm."
+        ],
+        exercises: [
+          "Nêu luận đề của văn bản.",
+          "Phân biệt luận đề, luận điểm, lí lẽ và bằng chứng.",
+          "Phân tích cách sắp xếp dẫn chứng trong văn bản.",
+          "Viết đoạn văn khoảng 10 câu trình bày một biểu hiện của lòng yêu nước trong cuộc sống hiện nay."
+        ],
+        sources: [
+          "SGK Ngữ văn 8, tập 1, bộ Kết nối tri thức với cuộc sống, Bài 3.",
+          "Hồ Chí Minh, Tinh thần yêu nước của nhân dân ta."
+        ],
+        quiz: [{
+          question: "Yếu tố nào sau đây dùng để chứng minh và làm sáng tỏ luận điểm?",
+          options: [
+            "Nhan đề",
+            "Bằng chứng",
+            "Lời chào",
+            "Lời kết"
+          ],
+          answer: 1,
+          explanation: "Bằng chứng là những thông tin, sự việc hoặc ví dụ cụ thể được dùng để hỗ trợ và chứng minh luận điểm."
+        }]
+      },
+
+      "8|1|literature|Đọc hiểu|Nam quốc sơn hà": {
+        theory: [
+          "Nam quốc sơn hà là bài thơ gắn với truyền thống chống ngoại xâm của dân tộc Việt Nam, thường được xem là bản tuyên ngôn độc lập đầu tiên.",
+          "Thể thơ: thất ngôn tứ tuyệt Đường luật, gồm 4 câu, mỗi câu 7 tiếng.",
+          "Nội dung khẳng định chủ quyền lãnh thổ, ý thức độc lập và quyết tâm bảo vệ đất nước.",
+          "Giọng thơ đanh thép, mạnh mẽ, thể hiện niềm tin vào chính nghĩa và sức mạnh của dân tộc.",
+          "Nghệ thuật: ngôn ngữ cô đọng, lập luận ngắn gọn nhưng dứt khoát, giọng điệu trang nghiêm và hào hùng.",
+          "Chủ đề: khẳng định chủ quyền đất nước và ý chí kiên quyết chống mọi hành động xâm phạm độc lập dân tộc."
+        ],
+        formulas: [
+          "Thất ngôn tứ tuyệt: 4 câu, mỗi câu 7 tiếng.",
+          "Phân tích thơ: xác định thể thơ → nội dung từng câu → từ ngữ quan trọng → giọng điệu → chủ đề.",
+          "Khi phân tích văn bản khẳng định chủ quyền: chú ý đối tượng được khẳng định, căn cứ khẳng định và thái độ của tác giả."
+        ],
+        examples: [
+          {
+            title: "Nhận biết thể thơ",
+            question: "Nam quốc sơn hà được viết theo thể thơ nào?",
+            solution: "Bài thơ được viết theo thể thất ngôn tứ tuyệt Đường luật, gồm 4 câu, mỗi câu 7 tiếng."
+          },
+          {
+            title: "Nêu nội dung chính",
+            question: "Nội dung tư tưởng nổi bật của Nam quốc sơn hà là gì?",
+            solution: "Bài thơ khẳng định chủ quyền của đất nước và thể hiện ý chí quyết tâm bảo vệ nền độc lập dân tộc."
+          }
+        ],
+        applications: [
+          "Tác phẩm góp phần bồi đắp niềm tự hào dân tộc và ý thức tôn trọng chủ quyền quốc gia.",
+          "Học sinh có thể thể hiện tình yêu đất nước bằng cách tìm hiểu lịch sử và trân trọng các giá trị văn hóa."
+        ],
+        exercises: [
+          "Nêu đặc điểm thể thơ thất ngôn tứ tuyệt.",
+          "Trình bày nội dung chính của bài thơ.",
+          "Phân tích giọng điệu và tác dụng của giọng điệu trong bài.",
+          "Viết đoạn văn khoảng 8–10 câu nêu cảm nhận về ý thức độc lập dân tộc trong tác phẩm."
+        ],
+        sources: [
+          "SGK Ngữ văn 8, tập 1, bộ Kết nối tri thức với cuộc sống, Bài 3.",
+          "Nam quốc sơn hà."
+        ],
+        quiz: [{
+          question: "Nam quốc sơn hà thường được xem là tác phẩm nào?",
+          options: [
+            "Bản tuyên ngôn độc lập đầu tiên",
+            "Một truyện lịch sử",
+            "Một bài thơ lục bát",
+            "Một văn bản thông tin"
+          ],
+          answer: 0,
+          explanation: "Tác phẩm khẳng định chủ quyền đất nước và ý chí bảo vệ nền độc lập, thường được xem là bản tuyên ngôn độc lập đầu tiên."
+        }]
+      },
+
+      // ==========================================
+      // NGỮ VĂN 8 - KẾT NỐI TRI THỨC - BÀI 4
+      // TIẾNG CƯỜI TRÀO PHÚNG TRONG THƠ
+      // ==========================================
+
+      "8|1|literature|Đọc hiểu|Lễ xướng danh khoa Đinh Dậu": {
+        theory: [
+          "Tác giả: Trần Tế Xương (1870–1907), thường được gọi là Tú Xương. Ông là nhà thơ tiêu biểu với phong cách trào phúng sắc sảo, phản ánh xã hội Việt Nam thời kì giao thời cuối thế kỉ XIX – đầu thế kỉ XX.",
+          "Thể thơ: thất ngôn bát cú Đường luật, gồm 8 câu, mỗi câu 7 tiếng.",
+          "Hoàn cảnh sáng tác: bài thơ viết về khoa thi Hương năm Đinh Dậu 1897 tại Nam Định, khi trường thi có nhiều biểu hiện lộn xộn và chịu ảnh hưởng của thực dân Pháp.",
+          "Hai câu đề giới thiệu việc tổ chức khoa thi và tình trạng hai trường thi Nam Định, Hà Nội phải thi chung.",
+          "Hai câu thực khắc họa hình ảnh sĩ tử và quan trường bằng những từ ngữ giàu tính tạo hình, có sắc thái châm biếm.",
+          "Hai câu luận tái hiện sự xuất hiện của quan sứ và mụ đầm, qua đó làm nổi bật sự lố bịch, nhục nhã của cảnh trường thi.",
+          "Hai câu kết hướng tới những người có tài, có trách nhiệm với đất nước, đồng thời thể hiện nỗi đau và tâm trạng xót xa trước cảnh nước nhà.",
+          "Nghệ thuật: sử dụng từ láy giàu sức gợi, phép đối, cách miêu tả phóng đại và giọng điệu trào phúng sâu cay.",
+          "Chủ đề: phê phán sự lộn xộn, suy tàn của chế độ khoa cử và thực trạng xã hội dưới ách thực dân; thể hiện nỗi đau đáu của nhà thơ trước vận mệnh đất nước."
+        ],
+        formulas: [
+          "Thất ngôn bát cú Đường luật: 8 câu, mỗi câu 7 tiếng; bố cục đề (1–2), thực (3–4), luận (5–6), kết (7–8).",
+          "Phân tích thơ trào phúng: xác định đối tượng bị châm biếm → tìm chi tiết gây cười → phân tích thủ pháp nghệ thuật → nhận xét thái độ tác giả → rút ra ý nghĩa phê phán.",
+          "Phép đối: đặt các từ ngữ, hình ảnh hoặc ý nghĩa tương ứng ở hai vế để tạo sự cân xứng hoặc làm nổi bật sự tương phản.",
+          "Từ tượng hình: gợi hình ảnh, dáng vẻ, trạng thái. Từ tượng thanh: mô phỏng âm thanh."
+        ],
+        examples: [
+          {
+            title: "Phân tích hình ảnh sĩ tử và quan trường",
+            question: "Tác dụng của những từ ngữ miêu tả sĩ tử và quan trường trong bài thơ là gì?",
+            solution: "Những từ ngữ giàu sức gợi giúp tái hiện dáng vẻ nhếch nhác của sĩ tử và sự ồn ào, thiếu nghiêm túc của quan trường. Qua đó, nhà thơ tạo tiếng cười châm biếm, phê phán sự suy thoái của nền khoa cử."
+          },
+          {
+            title: "Phân tích phép đối",
+            question: "Phép đối trong hai câu thực góp phần thể hiện điều gì?",
+            solution: "Phép đối làm nổi bật hai hình ảnh sĩ tử và quan trường. Cách miêu tả tương ứng nhưng giàu tính chất biếm họa khiến cảnh trường thi trở nên lộn xộn, đáng cười."
+          },
+          {
+            title: "Cảm xúc chủ đạo",
+            question: "Đằng sau tiếng cười châm biếm của tác giả là cảm xúc gì?",
+            solution: "Đó không chỉ là thái độ mỉa mai, phê phán mà còn là nỗi đau, sự xót xa và tâm trạng trăn trở trước tình cảnh đất nước."
+          }
+        ],
+        applications: [
+          "Tiếng cười trào phúng có thể giúp con người nhận ra những biểu hiện giả dối, lố bịch và những điều chưa tốt trong xã hội.",
+          "Khi phê bình một hiện tượng, cần hướng đến việc làm rõ vấn đề và giúp cuộc sống tốt đẹp hơn, không chế giễu ngoại hình hay hoàn cảnh cá nhân."
+        ],
+        exercises: [
+          "Nêu hoàn cảnh sáng tác và thể thơ của tác phẩm.",
+          "Xác định bố cục đề – thực – luận – kết.",
+          "Phân tích tác dụng của từ ngữ miêu tả sĩ tử và quan trường.",
+          "Phân tích hình ảnh quan sứ và mụ đầm trong hai câu luận.",
+          "Viết đoạn văn 7–9 câu phân tích một chi tiết trào phúng mà em ấn tượng."
+        ],
+        sources: [
+          "SGK Ngữ văn 8, tập 1, bộ Kết nối tri thức với cuộc sống, Bài 4.",
+          "Trần Tế Xương, Lễ xướng danh khoa Đinh Dậu."
+        ],
+        quiz: [{
+          question: "Lễ xướng danh khoa Đinh Dậu được viết theo thể thơ nào?",
+          options: [
+            "Thất ngôn bát cú Đường luật",
+            "Thất ngôn tứ tuyệt",
+            "Lục bát",
+            "Thơ tự do"
+          ],
+          answer: 0,
+          explanation: "Bài thơ có 8 câu, mỗi câu 7 tiếng, thuộc thể thất ngôn bát cú Đường luật."
+        }]
+      },
+
+      "8|1|literature|Đọc hiểu|Lai Tân": {
+        theory: [
+          "Tác giả: Hồ Chí Minh (1890–1969), vị lãnh tụ cách mạng, đồng thời là nhà văn, nhà thơ lớn của dân tộc.",
+          "Văn bản được trích từ tập Nhật kí trong tù, sáng tác trong thời gian Hồ Chí Minh bị chính quyền Quốc dân đảng giam giữ tại Quảng Tây, Trung Quốc.",
+          "Thể thơ: thất ngôn tứ tuyệt, gồm 4 câu, mỗi câu 7 tiếng.",
+          "Ba câu đầu lần lượt khắc họa những hành động sai trái của ban trưởng, cảnh trưởng và huyện trưởng trong bộ máy cai trị ở Lai Tân.",
+          "Câu cuối sử dụng lời nhận xét mang sắc thái mỉa mai. Sự đối lập giữa những hiện tượng tiêu cực được miêu tả và lời khẳng định về cảnh thái bình tạo nên tiếng cười châm biếm.",
+          "Nghệ thuật: kết cấu ngắn gọn, cách kể có vẻ khách quan, sử dụng sự tương phản và giọng điệu mỉa mai kín đáo.",
+          "Chủ đề: phê phán bộ máy quan lại mục nát, giả dối; qua đó thể hiện khả năng quan sát sắc sảo và thái độ phê phán của tác giả."
+        ],
+        formulas: [
+          "Thất ngôn tứ tuyệt: 4 câu, mỗi câu 7 tiếng.",
+          "Phân tích tiếng cười mỉa mai: tìm điều được nói trực tiếp → đối chiếu với thực tế được miêu tả → nhận ra ý nghĩa ngược hoặc hàm ý phê phán.",
+          "Nghệ thuật tương phản: đặt hai hình ảnh, trạng thái hoặc ý nghĩa trái ngược cạnh nhau để làm nổi bật vấn đề."
+        ],
+        examples: [
+          {
+            title: "Phân tích ba câu đầu",
+            question: "Ba câu đầu của bài thơ tập trung khắc họa điều gì?",
+            solution: "Ba câu đầu lần lượt cho thấy những hành động tiêu cực của các viên chức trong bộ máy cai trị. Các chi tiết được kể ngắn gọn nhưng đủ để phơi bày sự tha hóa và thiếu trách nhiệm."
+          },
+          {
+            title: "Phân tích câu kết",
+            question: "Vì sao lời nhận xét về cảnh thái bình ở câu cuối tạo nên tiếng cười trào phúng?",
+            solution: "Bởi lời nhận xét ấy đối lập với những hành động sai trái vừa được kể ở ba câu đầu. Sự đối lập khiến câu thơ mang ý nghĩa mỉa mai, qua đó phê phán bộ máy cai trị giả dối."
+          },
+          {
+            title: "Nhận xét nghệ thuật",
+            question: "Điều gì làm nên sức mạnh châm biếm của bài thơ dù lời thơ rất ngắn?",
+            solution: "Tác giả lựa chọn chi tiết tiêu biểu, kể theo trình tự rõ ràng và tạo sự tương phản ở câu kết. Cách diễn đạt cô đọng khiến ý nghĩa phê phán trở nên sâu sắc."
+          }
+        ],
+        applications: [
+          "Tác phẩm nhắc nhở con người cần trung thực, có trách nhiệm và không được lợi dụng chức vụ để trục lợi.",
+          "Trong đời sống, cần nhìn nhận sự việc từ bằng chứng cụ thể, không chỉ tin vào những lời tuyên bố bề ngoài."
+        ],
+        exercises: [
+          "Nêu xuất xứ của bài thơ Lai Tân.",
+          "Xác định thể thơ và nội dung chính của từng phần.",
+          "Phân tích sự đối lập giữa ba câu đầu và câu cuối.",
+          "Chỉ ra thái độ của tác giả đối với bộ máy quan lại được miêu tả.",
+          "Viết đoạn văn khoảng 8–10 câu phân tích tiếng cười trào phúng trong bài thơ."
+        ],
+        sources: [
+          "SGK Ngữ văn 8, tập 1, bộ Kết nối tri thức với cuộc sống, Bài 4.",
+          "Hồ Chí Minh, Nhật kí trong tù, bài Lai Tân."
+        ],
+        quiz: [{
+          question: "Tiếng cười trào phúng trong Lai Tân chủ yếu được tạo ra bằng thủ pháp nào?",
+          options: [
+            "Kể chuyện phiêu lưu",
+            "Tương phản giữa thực tế và lời nhận xét ở câu kết",
+            "Miêu tả thiên nhiên",
+            "Sử dụng yếu tố thần kì"
+          ],
+          answer: 1,
+          explanation: "Sự đối lập giữa những hành động tiêu cực ở ba câu đầu và lời nhận xét về cảnh thái bình ở câu cuối tạo nên tiếng cười mỉa mai."
+        }]
+      },
+
+      "8|1|literature|Đọc hiểu|Một số giọng điệu của tiếng cười trong thơ trào phúng": {
+        theory: [
+          "Đây là văn bản nghị luận giúp người đọc nhận biết những sắc thái khác nhau của tiếng cười trong thơ trào phúng.",
+          "Thơ trào phúng là thơ sử dụng tiếng cười để phê phán, châm biếm những thói xấu, hiện tượng tiêu cực hoặc điều lố bịch trong đời sống.",
+          "Tiếng cười hài hước thường nhẹ nhàng, vui vẻ, tạo sự thú vị và giúp người đọc nhận ra điểm đáng cười.",
+          "Tiếng cười mỉa mai – châm biếm thường kín đáo hoặc sắc sảo, dùng cách nói có ý phê phán để làm lộ ra sự giả dối, đáng chê trách.",
+          "Tiếng cười đả kích có sắc thái mạnh mẽ, quyết liệt, nhằm phê phán những đối tượng hoặc hiện tượng tiêu cực nghiêm trọng.",
+          "Các sắc thái tiếng cười có thể đan xen trong cùng một tác phẩm, không phải lúc nào cũng tách biệt tuyệt đối.",
+          "Mục đích sâu xa của tiếng cười trào phúng là phê phán cái xấu, bảo vệ những giá trị tốt đẹp và hướng con người đến chân, thiện, mĩ."
+        ],
+        formulas: [
+          "Đọc văn bản nghị luận: xác định vấn đề chính → tìm các luận điểm → phân tích lí lẽ và bằng chứng → nhận xét cách triển khai.",
+          "Hài hước: nhẹ nhàng, tạo tiếng cười vui vẻ.",
+          "Mỉa mai – châm biếm: dùng lời nói hoặc hình ảnh có ý phê phán, làm nổi bật sự trái khoáy.",
+          "Đả kích: phê phán mạnh mẽ, trực diện những điều xấu xa, tiêu cực.",
+          "Khi xác định giọng điệu, cần dựa vào đối tượng bị phê phán, cách dùng từ, hình ảnh và mức độ gay gắt của tiếng cười."
+        ],
+        examples: [
+          {
+            title: "Phân biệt các giọng điệu",
+            question: "Một bài thơ nhẹ nhàng tạo tiếng cười vui vẻ trước một thói quen vụng về thường gần với giọng điệu nào?",
+            solution: "Đó thường là giọng điệu hài hước vì tiếng cười nhẹ nhàng, không nhằm công kích gay gắt."
+          },
+          {
+            title: "Nhận biết mỉa mai",
+            question: "Một tác giả dùng lời khen có vẻ tích cực nhưng thực chất để phơi bày hành vi đáng chê trách. Đây là cách tạo tiếng cười nào?",
+            solution: "Đây là tiếng cười mỉa mai – châm biếm. Ý nghĩa thực tế trái ngược với vẻ ngoài của lời khen."
+          },
+          {
+            title: "Ý nghĩa của tiếng cười",
+            question: "Vì sao tiếng cười trào phúng không chỉ nhằm làm người đọc vui?",
+            solution: "Vì tiếng cười còn có chức năng nhận diện, phê phán cái xấu và khuyến khích con người thay đổi theo hướng tích cực."
+          }
+        ],
+        applications: [
+          "Có thể sử dụng tiếng cười lành mạnh để góp ý, phê bình những hành vi chưa đúng trong đời sống.",
+          "Cần phân biệt trào phúng với việc xúc phạm, bắt nạt hoặc chế giễu người khác. Tiếng cười có ý nghĩa cần hướng đến hành vi và hiện tượng, không hạ thấp giá trị con người."
+        ],
+        exercises: [
+          "Nêu khái niệm thơ trào phúng.",
+          "Phân biệt ba giọng điệu: hài hước, mỉa mai – châm biếm và đả kích.",
+          "Lấy ví dụ về một tình huống trong đời sống có thể tạo tiếng cười hài hước lành mạnh.",
+          "Vì sao nói tiếng cười trào phúng góp phần hướng con người đến cuộc sống tốt đẹp hơn?",
+          "So sánh giọng điệu trào phúng trong Lễ xướng danh khoa Đinh Dậu và Lai Tân."
+        ],
+        sources: [
+          "SGK Ngữ văn 8, tập 1, bộ Kết nối tri thức với cuộc sống, Bài 4.",
+          "Trần Thị Hoa Lê, Một số giọng điệu của tiếng cười trong thơ trào phúng."
+        ],
+        quiz: [{
+          question: "Đặc điểm nổi bật của tiếng cười đả kích là gì?",
+          options: [
+            "Nhẹ nhàng, vui vẻ, không có ý phê phán",
+            "Chỉ nhằm kể lại một câu chuyện",
+            "Mạnh mẽ, quyết liệt trong việc phê phán cái xấu",
+            "Chỉ dùng để miêu tả thiên nhiên"
+          ],
+          answer: 2,
+          explanation: "Tiếng cười đả kích có sắc thái mạnh mẽ, quyết liệt, nhằm phê phán những hiện tượng tiêu cực."
+        }]
+      },
+
+      // ==========================================
+      // NGỮ VĂN 8 - KẾT NỐI TRI THỨC - BÀI 5
+      // NHỮNG CÂU CHUYỆN HÀI
+      // ==========================================
+
+      "8|1|literature|Đọc hiểu|Truyện cười dân gian": {
+        theory: [
+          "Truyện cười là thể loại tự sự dân gian có dung lượng ngắn, thường kể về những tình huống gây cười nhằm giải trí hoặc phê phán thói hư, tật xấu.",
+          "Nhân vật trong truyện cười thường được xây dựng với một nét tính cách hoặc hành động nổi bật, giúp làm rõ đối tượng gây cười.",
+          "Tình huống truyện thường bất ngờ, trái với suy đoán thông thường, tạo nên tiếng cười ở phần kết.",
+          "Tiếng cười có thể mang tính giải trí, hài hước hoặc phê phán, châm biếm.",
+          "Nghệ thuật thường gặp: phóng đại, tương phản, chơi chữ, nói quá, tạo tình huống bất ngờ và sử dụng lời thoại ngắn gọn.",
+          "Khi phân tích truyện cười, cần xác định tình huống gây cười, chi tiết then chốt, đối tượng bị phê phán và ý nghĩa của tiếng cười.",
+          "Chủ đề thường hướng đến việc phê phán thói khoe khoang, thiếu hiểu biết, tham lam, lười biếng, giả dối hoặc những hành vi đáng chê trách khác."
+        ],
+        formulas: [
+          "Phân tích truyện cười: giới thiệu truyện → tóm tắt tình huống → xác định chi tiết gây cười → phân tích thủ pháp → nêu ý nghĩa.",
+          "Tiếng cười bất ngờ: chuẩn bị tình huống → tạo mong đợi → xuất hiện chi tiết trái ngược → tạo hiệu quả gây cười.",
+          "Phóng đại: làm nổi bật đặc điểm bằng cách miêu tả vượt quá mức độ thông thường.",
+          "Tương phản: đặt hai hình ảnh hoặc hành động trái ngược cạnh nhau để làm nổi bật sự bất hợp lí."
+        ],
+        examples: [
+          {
+            title: "Phân tích tình huống gây cười",
+            question: "Vì sao kết thúc bất ngờ thường tạo hiệu quả gây cười trong truyện cười?",
+            solution: "Vì kết thúc làm thay đổi suy đoán của người đọc, tạo sự đối lập giữa điều được mong đợi và điều thực sự xảy ra."
+          },
+          {
+            title: "Xác định ý nghĩa phê phán",
+            question: "Một nhân vật luôn khoe kiến thức nhưng lại trả lời sai những câu hỏi rất đơn giản. Tiếng cười hướng đến điều gì?",
+            solution: "Tiếng cười hướng đến thói khoe khoang, thiếu hiểu biết và sự tự đánh giá bản thân không đúng mức. Đây là tình huống minh họa tự tạo, không phải dẫn chứng từ một truyện cụ thể."
+          },
+          {
+            title: "Nhận biết nghệ thuật",
+            question: "Tác giả đặt một nhân vật luôn nói mình rất tiết kiệm nhưng lại tiêu xài hoang phí để tạo tiếng cười. Thủ pháp nổi bật là gì?",
+            solution: "Đó là thủ pháp tương phản giữa lời nói và hành động, qua đó làm lộ ra sự mâu thuẫn trong tính cách nhân vật."
+          }
+        ],
+        applications: [
+          "Truyện cười giúp người đọc nhận ra những thói quen và hành vi chưa tốt trong đời sống.",
+          "Có thể vận dụng tiếng cười lành mạnh để tự nhìn nhận khuyết điểm, góp ý tích cực và xây dựng môi trường giao tiếp vui vẻ."
+        ],
+        exercises: [
+          "Nêu đặc điểm của thể loại truyện cười.",
+          "Tìm một chi tiết bất ngờ trong truyện cười đã học và giải thích tác dụng.",
+          "Phân biệt truyện cười giải trí với truyện cười mang ý nghĩa phê phán.",
+          "Phân tích một nhân vật có thói xấu bị phê phán trong truyện.",
+          "Viết đoạn văn khoảng 8–10 câu nêu bài học rút ra từ một truyện cười."
+        ],
+        sources: [
+          "SGK Ngữ văn 8, tập 1, bộ Kết nối tri thức với cuộc sống, Bài 5.",
+          "Truyện cười dân gian Việt Nam."
+        ],
+        quiz: [{
+          question: "Đặc điểm nổi bật của truyện cười là gì?",
+          options: [
+            "Luôn kể về các vị thần",
+            "Có tình huống gây cười và thường mang ý nghĩa giải trí hoặc phê phán",
+            "Chỉ sử dụng ngôn ngữ thơ",
+            "Luôn có kết thúc bi thương"
+          ],
+          answer: 1,
+          explanation: "Truyện cười thường xây dựng tình huống gây cười để giải trí hoặc phê phán những thói xấu, hiện tượng đáng chê trách."
+        }]
+      },
+
+      "8|1|literature|Đọc hiểu|Truyện cười hiện đại": {
+        theory: [
+          "Truyện cười hiện đại là những câu chuyện ngắn sử dụng tình huống hài hước để phản ánh đời sống con người và xã hội hiện nay.",
+          "Khác với truyện cười dân gian, truyện cười hiện đại thường gắn với bối cảnh, cách giao tiếp và những vấn đề của đời sống đương thời.",
+          "Nhân vật có thể được khắc họa qua lời nói, hành động, cách ứng xử hoặc sự mâu thuẫn giữa suy nghĩ và việc làm.",
+          "Tình huống gây cười thường xuất phát từ sự hiểu nhầm, cách suy luận máy móc, thói khoe khoang hoặc những hành động thiếu hợp lí.",
+          "Tiếng cười có thể giúp người đọc giải trí, đồng thời nhận ra những biểu hiện chưa tốt trong giao tiếp và ứng xử.",
+          "Khi phân tích cần chú ý bối cảnh, nhân vật, mâu thuẫn, lời thoại và chi tiết tạo bất ngờ."
+        ],
+        formulas: [
+          "Phân tích tình huống: hoàn cảnh → mâu thuẫn → hành động hoặc lời thoại → kết quả bất ngờ → ý nghĩa.",
+          "Phân tích nhân vật: lời nói → hành động → tính cách → thói xấu hoặc vấn đề được phản ánh.",
+          "Khi nhận xét tiếng cười, cần phân biệt tiếng cười vui vẻ với tiếng cười có mục đích phê phán."
+        ],
+        examples: [
+          {
+            title: "Tình huống hiểu nhầm",
+            question: "Một người nghe không đầy đủ lời người khác rồi đưa ra câu trả lời hoàn toàn lệch chủ đề. Yếu tố nào tạo ra tiếng cười?",
+            solution: "Sự hiểu nhầm và khoảng cách giữa câu hỏi với câu trả lời tạo nên tình huống bất ngờ. Đây là ví dụ minh họa tự tạo."
+          },
+          {
+            title: "Ý nghĩa của lời thoại",
+            question: "Vì sao lời thoại ngắn gọn có thể tạo hiệu quả hài hước?",
+            solution: "Lời thoại ngắn giúp tình huống diễn ra nhanh, tập trung vào mâu thuẫn và làm nổi bật chi tiết bất ngờ ở phần kết."
+          }
+        ],
+        applications: [
+          "Có thể liên hệ truyện cười với những tình huống giao tiếp thường gặp trong trường học và gia đình.",
+          "Bài học quan trọng là cần lắng nghe đầy đủ, suy nghĩ trước khi nói và tránh những hành vi khoe khoang hoặc thiếu trung thực."
+        ],
+        exercises: [
+          "Nêu những yếu tố tạo nên tiếng cười trong một truyện cười hiện đại.",
+          "Phân tích một lời thoại tạo hiệu quả hài hước.",
+          "So sánh truyện cười dân gian với truyện cười hiện đại.",
+          "Tự xây dựng một tình huống hài hước ngắn có ý nghĩa giáo dục."
+        ],
+        sources: [
+          "SGK Ngữ văn 8, tập 1, bộ Kết nối tri thức với cuộc sống, Bài 5."
+        ],
+        quiz: [{
+          question: "Yếu tố nào thường tạo nên tiếng cười trong truyện cười?",
+          options: [
+            "Tình huống bất ngờ hoặc mâu thuẫn",
+            "Chỉ có cảnh thiên nhiên",
+            "Chỉ có lời miêu tả dài",
+            "Không có nhân vật"
+          ],
+          answer: 0,
+          explanation: "Tình huống bất ngờ hoặc mâu thuẫn giữa lời nói, hành động và thực tế thường tạo ra tiếng cười."
+        }]
+      },
+
+      // ==========================================
+      // NGỮ VĂN 8 - THỰC HÀNH TIẾNG VIỆT
+      // KẾT NỐI TRI THỨC - HỌC KỲ 1
+      // ==========================================
+
+      "8|1|literature|Tiếng Việt|Từ Hán Việt": {
+        theory: [
+          "Từ Hán Việt là từ ngữ tiếng Việt có nguồn gốc từ tiếng Hán, được đọc theo âm Hán Việt.",
+          "Ví dụ: quốc gia, độc lập, nhân dân, thiên nhiên, giáo dục, văn hóa, lịch sử.",
+          "Yếu tố Hán Việt là bộ phận cấu tạo nên từ Hán Việt. Một yếu tố có thể xuất hiện trong nhiều từ khác nhau.",
+          "Ví dụ: quốc có nghĩa là nước, xuất hiện trong quốc gia, quốc kì, quốc ca.",
+          "Từ Hán Việt thường được sử dụng trong văn bản chính luận, khoa học, hành chính và những ngữ cảnh cần sắc thái trang trọng.",
+          "Khi sử dụng từ Hán Việt cần hiểu đúng nghĩa, phù hợp với hoàn cảnh giao tiếp, tránh lạm dụng khiến câu văn khó hiểu."
+        ],
+        formulas: [
+          "Cách nhận biết: xem xét nguồn gốc và nghĩa của từ; không phải cứ từ có hai tiếng là từ Hán Việt.",
+          "Phân tích từ Hán Việt: tách các yếu tố → giải thích nghĩa từng yếu tố → xác định nghĩa của cả từ.",
+          "Ví dụ: độc lập = độc (riêng, một mình) + lập (đứng vững, tồn tại) → tự chủ, không phụ thuộc."
+        ],
+        examples: [
+          {
+            title: "Giải thích yếu tố Hán Việt",
+            question: "Yếu tố quốc trong từ quốc gia, quốc kì có nghĩa là gì?",
+            solution: "Quốc có nghĩa là nước. Quốc gia là một nước hoặc đất nước; quốc kì là lá cờ đại diện cho một quốc gia."
+          },
+          {
+            title: "Hiểu nghĩa từ",
+            question: "Từ độc lập có nghĩa là gì?",
+            solution: "Độc lập là trạng thái tự chủ, không bị lệ thuộc hoặc chi phối bởi một chủ thể khác."
+          }
+        ],
+        applications: [
+          "Khi viết văn nghị luận, từ Hán Việt có thể giúp câu văn trang trọng và cô đọng hơn.",
+          "Trong giao tiếp hằng ngày, nên lựa chọn từ ngữ dễ hiểu và phù hợp với người nghe."
+        ],
+        exercises: [
+          "Giải thích nghĩa của các yếu tố: quốc, gia, nhân, dân, học, giáo.",
+          "Đặt câu với các từ: độc lập, nhân ái, trách nhiệm.",
+          "Tìm năm từ Hán Việt trong một văn bản đã học và giải thích nghĩa.",
+          "Phân biệt cách dùng từ Hán Việt và từ thuần Việt trong hai câu có nội dung tương đương."
+        ],
+        sources: [
+          "SGK Ngữ văn 8, tập 1, bộ Kết nối tri thức với cuộc sống."
+        ],
+        quiz: [{
+          question: "Yếu tố quốc trong từ quốc gia có nghĩa là gì?",
+          options: [
+            "Người",
+            "Nước",
+            "Nhà",
+            "Trời"
+          ],
+          answer: 1,
+          explanation: "Quốc là yếu tố Hán Việt có nghĩa là nước."
+        }]
+      },
+
+      "8|1|literature|Tiếng Việt|Từ ngữ và sắc thái biểu cảm": {
+        theory: [
+          "Từ ngữ không chỉ biểu thị sự vật, hoạt động hoặc đặc điểm mà còn có thể thể hiện thái độ, tình cảm và cách đánh giá của người nói.",
+          "Sắc thái biểu cảm là phần ý nghĩa thể hiện cảm xúc hoặc thái độ của người sử dụng từ ngữ.",
+          "Có những từ gần nghĩa nhưng khác nhau về sắc thái biểu cảm. Ví dụ: chết, mất, hi sinh đều nói về sự kết thúc cuộc sống nhưng có sắc thái sử dụng khác nhau.",
+          "Từ ngữ có thể mang sắc thái tích cực, tiêu cực, trang trọng, thân mật hoặc trung hòa.",
+          "Khi phân tích sắc thái của từ, cần đặt từ vào câu văn và hoàn cảnh giao tiếp cụ thể."
+        ],
+        formulas: [
+          "Phân tích sắc thái từ: xác định nghĩa cơ bản → xác định cảm xúc, thái độ → xét hoàn cảnh sử dụng → nhận xét tác dụng.",
+          "Từ trung hòa: chủ yếu thông báo thông tin.",
+          "Từ biểu cảm: ngoài nghĩa cơ bản còn thể hiện thái độ, cảm xúc hoặc đánh giá."
+        ],
+        examples: [
+          {
+            title: "So sánh sắc thái",
+            question: "Hai từ hi sinh và chết có hoàn toàn giống nhau về sắc thái biểu cảm không?",
+            solution: "Không. Chết là cách nói trung hòa hơn trong nhiều ngữ cảnh; hi sinh thường dùng khi nói về sự mất mát gắn với một mục đích hoặc lí tưởng cao đẹp."
+          },
+          {
+            title: "Chọn từ phù hợp",
+            question: "Trong câu văn tưởng nhớ những người đã ngã xuống vì Tổ quốc, nên dùng từ nào: chết hay hi sinh?",
+            solution: "Từ hi sinh phù hợp hơn vì thể hiện sự trân trọng và biết ơn đối với những người đã cống hiến vì đất nước."
+          }
+        ],
+        applications: [
+          "Hiểu sắc thái từ giúp viết văn giàu cảm xúc và tránh diễn đạt thiếu tế nhị.",
+          "Trong giao tiếp, lựa chọn từ phù hợp giúp thể hiện sự tôn trọng đối với người khác."
+        ],
+        exercises: [
+          "So sánh sắc thái của các cặp từ: ăn – xơi; nhìn – ngắm; chết – hi sinh.",
+          "Đặt câu với một từ mang sắc thái trang trọng và một từ mang sắc thái thân mật.",
+          "Giải thích vì sao cần lựa chọn từ ngữ phù hợp với hoàn cảnh giao tiếp."
+        ],
+        sources: [
+          "SGK Ngữ văn 8, tập 1, bộ Kết nối tri thức với cuộc sống."
+        ],
+        quiz: [{
+          question: "Từ hi sinh thường mang sắc thái nào?",
+          options: [
+            "Châm biếm",
+            "Trân trọng, thể hiện sự cống hiến",
+            "Thờ ơ",
+            "Chế giễu"
+          ],
+          answer: 1,
+          explanation: "Hi sinh thường được dùng để thể hiện sự trân trọng đối với sự cống hiến vì một mục đích cao đẹp."
+        }]
+      },
+
+      "8|1|literature|Tiếng Việt|Câu hỏi tu từ": {
+        theory: [
+          "Câu hỏi tu từ là câu có hình thức hỏi nhưng không nhằm mục đích chính là yêu cầu người nghe trả lời.",
+          "Câu hỏi tu từ thường được dùng để khẳng định, phủ định, bộc lộ cảm xúc hoặc nhấn mạnh một nội dung.",
+          "Câu hỏi tu từ có thể kết thúc bằng dấu chấm hỏi, nhưng cần dựa vào ngữ cảnh để nhận biết chức năng.",
+          "Câu hỏi tu từ thường xuất hiện trong văn học, văn nghị luận và giao tiếp biểu cảm."
+        ],
+        formulas: [
+          "Nhận biết: câu có hình thức nghi vấn nhưng mục đích chủ yếu không phải tìm kiếm thông tin.",
+          "Phân tích tác dụng: xác định nội dung được nhấn mạnh → xác định cảm xúc hoặc thái độ → nêu hiệu quả biểu đạt."
+        ],
+        examples: [
+          {
+            title: "Nhận diện câu hỏi tu từ",
+            question: "Câu 'Ai mà chẳng yêu quê hương mình?' có phải câu hỏi tu từ không?",
+            solution: "Có. Câu hỏi không nhằm yêu cầu người nghe liệt kê câu trả lời mà nhằm khẳng định tình yêu quê hương là tình cảm tự nhiên, phổ biến."
+          },
+          {
+            title: "Nêu tác dụng",
+            question: "Câu hỏi tu từ có thể tạo hiệu quả gì trong bài văn nghị luận?",
+            solution: "Có thể nhấn mạnh vấn đề, khơi gợi suy nghĩ, tăng sức biểu cảm và khiến lập luận trở nên sinh động."
+          }
+        ],
+        applications: [
+          "Có thể sử dụng câu hỏi tu từ trong mở bài hoặc kết bài để tạo ấn tượng.",
+          "Không nên lạm dụng vì có thể khiến đoạn văn thiếu tự nhiên."
+        ],
+        exercises: [
+          "Đặt hai câu hỏi tu từ về tình yêu quê hương.",
+          "Phân biệt câu hỏi dùng để hỏi thông tin với câu hỏi tu từ.",
+          "Phân tích tác dụng của câu hỏi tu từ trong một đoạn văn em tự chọn."
+        ],
+        sources: [
+          "SGK Ngữ văn 8, tập 1, bộ Kết nối tri thức với cuộc sống."
+        ],
+        quiz: [{
+          question: "Mục đích chính của câu hỏi tu từ là gì?",
+          options: [
+            "Luôn yêu cầu người nghe trả lời",
+            "Chỉ dùng để hỏi tên người",
+            "Nhấn mạnh nội dung hoặc bộc lộ cảm xúc",
+            "Chỉ dùng trong văn bản hành chính"
+          ],
+          answer: 2,
+          explanation: "Câu hỏi tu từ có hình thức hỏi nhưng thường nhằm nhấn mạnh, khẳng định hoặc bộc lộ cảm xúc."
+        }]
+      },
+
+      "8|1|literature|Tiếng Việt|Nghĩa tường minh và nghĩa hàm ẩn": {
+        theory: [
+          "Nghĩa tường minh là phần ý nghĩa được diễn đạt trực tiếp bằng từ ngữ trong câu.",
+          "Nghĩa hàm ẩn là phần ý nghĩa không được nói trực tiếp nhưng người đọc hoặc người nghe có thể suy ra từ ngữ cảnh.",
+          "Để hiểu nghĩa hàm ẩn, cần chú ý hoàn cảnh giao tiếp, quan hệ giữa những người tham gia, mục đích nói và nội dung câu chuyện.",
+          "Một câu nói có thể đồng thời có nghĩa tường minh và nghĩa hàm ẩn.",
+          "Nghĩa hàm ẩn thường được sử dụng để nói giảm, nói tránh, mỉa mai, châm biếm hoặc thể hiện thái độ một cách tế nhị."
+        ],
+        formulas: [
+          "Xác định nghĩa tường minh: đọc trực tiếp câu nói và xác định thông tin được thể hiện rõ ràng.",
+          "Xác định nghĩa hàm ẩn: đặt câu nói vào ngữ cảnh → tìm điều người nói muốn ngụ ý → giải thích căn cứ suy luận.",
+          "Không suy diễn tùy tiện: nghĩa hàm ẩn phải có căn cứ từ ngôn ngữ và hoàn cảnh."
+        ],
+        examples: [
+          {
+            title: "Nhận biết nghĩa hàm ẩn",
+            question: "Một người nhìn căn phòng bừa bộn và nói: 'Phòng mình gọn gàng quá nhỉ!' Người đó có thể đang muốn nói gì?",
+            solution: "Trong ngữ cảnh này, câu nói có thể mang ý mỉa mai: căn phòng thực tế rất bừa bộn. Nghĩa hàm ẩn được nhận ra nhờ sự đối lập giữa lời nói và hoàn cảnh."
+          },
+          {
+            title: "Phân biệt hai loại nghĩa",
+            question: "Trong câu 'Trời đã tối rồi', nghĩa tường minh là gì? Trong một hoàn cảnh, câu nói này có thể hàm ẩn điều gì?",
+            solution: "Nghĩa tường minh: thời gian đã chuyển sang buổi tối. Nghĩa hàm ẩn tùy ngữ cảnh có thể là lời nhắc nên về nhà hoặc nên kết thúc một hoạt động."
+          }
+        ],
+        applications: [
+          "Hiểu nghĩa hàm ẩn giúp người đọc cảm nhận được ý nghĩa sâu hơn của truyện cười, thơ trào phúng và lời thoại nhân vật.",
+          "Trong giao tiếp, cần chú ý ngữ cảnh để tránh hiểu nhầm ý người nói."
+        ],
+        exercises: [
+          "Phân biệt nghĩa tường minh và nghĩa hàm ẩn bằng một ví dụ tự đặt.",
+          "Phân tích nghĩa hàm ẩn trong một câu nói mỉa mai.",
+          "Viết một đoạn hội thoại ngắn có sử dụng nghĩa hàm ẩn và giải thích ý nghĩa.",
+          "Tìm một câu có nghĩa hàm ẩn trong truyện cười đã học."
+        ],
+        sources: [
+          "SGK Ngữ văn 8, tập 1, bộ Kết nối tri thức với cuộc sống."
+        ],
+        quiz: [{
+          question: "Nghĩa hàm ẩn là gì?",
+          options: [
+            "Ý nghĩa được diễn đạt trực tiếp bằng từ ngữ",
+            "Ý nghĩa có thể suy ra từ ngữ cảnh dù không được nói trực tiếp",
+            "Ý nghĩa của từng chữ cái",
+            "Ý nghĩa chỉ xuất hiện trong thơ"
+          ],
+          answer: 1,
+          explanation: "Nghĩa hàm ẩn không được diễn đạt trực tiếp mà cần suy ra từ câu nói và ngữ cảnh."
+        }]
+      },
+
+      // ==========================================
+      // NGỮ VĂN 8 - KĨ NĂNG VIẾT
+      // ==========================================
+
+      "8|1|literature|Viết|Viết bài văn nghị luận về một vấn đề đời sống": {
+        theory: [
+          "Văn nghị luận về một vấn đề đời sống là kiểu bài dùng lí lẽ và bằng chứng để trình bày ý kiến, quan điểm của người viết về một vấn đề trong xã hội.",
+          "Bài viết cần có luận đề rõ ràng, hệ thống luận điểm hợp lí, lí lẽ thuyết phục và bằng chứng phù hợp.",
+          "Luận đề là vấn đề chính được bàn luận trong bài viết.",
+          "Luận điểm là những ý kiến chính làm sáng tỏ luận đề.",
+          "Lí lẽ là những giải thích, phân tích giúp người đọc hiểu vì sao luận điểm hợp lí.",
+          "Bằng chứng là những sự việc, số liệu, nhân vật, hiện tượng hoặc dẫn chứng cụ thể được sử dụng để chứng minh.",
+          "Một bài nghị luận tốt cần có sự kết hợp giữa lí lẽ và bằng chứng, tránh nêu ý kiến chung chung."
+        ],
+        formulas: [
+          "Mở bài: giới thiệu vấn đề và nêu quan điểm của người viết.",
+          "Thân bài: giải thích vấn đề → phân tích biểu hiện → phân tích nguyên nhân → nêu tác hại hoặc ý nghĩa → đưa bằng chứng → bàn luận ý kiến trái chiều → đề xuất giải pháp.",
+          "Kết bài: khẳng định lại quan điểm và rút ra bài học nhận thức, hành động.",
+          "Công thức triển khai một luận điểm: Nêu luận điểm → giải thích → phân tích → đưa bằng chứng → nhận xét, đánh giá.",
+          "Công thức phân tích bằng chứng: Giới thiệu dẫn chứng → nêu sự việc cụ thể → phân tích ý nghĩa → liên hệ với luận điểm."
+        ],
+        examples: [
+          {
+            title: "Lập luận về thói quen sử dụng mạng xã hội",
+            question: "Hãy xây dựng một luận điểm về tác hại của việc sử dụng mạng xã hội thiếu kiểm soát.",
+            solution: "Luận điểm: Việc sử dụng mạng xã hội thiếu kiểm soát có thể ảnh hưởng tiêu cực đến học tập và đời sống. Lí lẽ: Người dùng dễ mất tập trung, dành quá nhiều thời gian cho nội dung giải trí và giảm thời gian học tập. Bằng chứng: Có thể sử dụng kết quả khảo sát đáng tin cậy về thời gian sử dụng thiết bị của học sinh."
+          },
+          {
+            title: "Phân tích một luận điểm",
+            question: "Vì sao cần đưa bằng chứng cụ thể trong bài văn nghị luận?",
+            solution: "Bằng chứng giúp làm rõ và củng cố luận điểm, khiến lập luận đáng tin cậy hơn. Tuy nhiên, bằng chứng phải chính xác, tiêu biểu và liên quan trực tiếp đến vấn đề."
+          }
+        ],
+        applications: [
+          "Có thể vận dụng kiểu bài này khi bàn luận về bạo lực học đường, ô nhiễm môi trường, lối sống ảo, nghiện trò chơi điện tử hoặc tinh thần tự học.",
+          "Nên chọn dẫn chứng có nguồn rõ ràng, ưu tiên sự kiện thực tế, số liệu từ cơ quan đáng tin cậy.",
+          "Không nên bịa số liệu hoặc sử dụng dẫn chứng chỉ vì chúng nghe có vẻ ấn tượng."
+        ],
+        exercises: [
+          "Lập dàn ý cho đề bài: Suy nghĩ về hiện tượng học sinh sử dụng mạng xã hội thiếu kiểm soát.",
+          "Viết đoạn văn khoảng 8 câu trình bày tác hại của thói quen trì hoãn.",
+          "Tìm một dẫn chứng thực tế về tinh thần tự học và phân tích ý nghĩa của dẫn chứng.",
+          "Viết đoạn văn phản biện ý kiến: Chỉ cần học giỏi, không cần rèn luyện kĩ năng sống."
+        ],
+        sources: [
+          "SGK Ngữ văn 8, tập 1, bộ Kết nối tri thức với cuộc sống.",
+          "Tài liệu bổ trợ về phương pháp làm bài văn nghị luận."
+        ],
+        quiz: [{
+          question: "Yếu tố nào giúp chứng minh và củng cố luận điểm?",
+          options: [
+            "Bằng chứng",
+            "Nhan đề",
+            "Lời chào",
+            "Câu cảm thán"
+          ],
+          answer: 0,
+          explanation: "Bằng chứng là những sự việc, số liệu hoặc hiện tượng cụ thể giúp chứng minh luận điểm."
+        }]
+      },
+
+      "8|1|literature|Viết|Viết bài văn phân tích một tác phẩm văn học": {
+        theory: [
+          "Bài văn phân tích tác phẩm văn học là kiểu bài làm rõ những đặc sắc về nội dung và nghệ thuật của một tác phẩm hoặc đoạn trích.",
+          "Nội dung phân tích có thể bao gồm chủ đề, tư tưởng, tình cảm, hình tượng nhân vật và thông điệp của tác phẩm.",
+          "Nghệ thuật có thể bao gồm ngôn ngữ, hình ảnh, giọng điệu, biện pháp tu từ, thể thơ, cách xây dựng nhân vật và tình huống.",
+          "Khi phân tích thơ, cần chú ý từ ngữ, hình ảnh, nhịp điệu, vần, biện pháp tu từ và cảm xúc của chủ thể trữ tình.",
+          "Khi phân tích truyện, cần chú ý nhân vật, tình huống truyện, cốt truyện, chi tiết tiêu biểu và cách kể chuyện.",
+          "Không nên chỉ kể lại nội dung tác phẩm. Cần phân tích chi tiết và chỉ ra tác dụng của chúng."
+        ],
+        formulas: [
+          "Mở bài: giới thiệu tác giả, tác phẩm và nhận xét khái quát.",
+          "Thân bài: phân tích nội dung → phân tích các đặc sắc nghệ thuật → đánh giá sự kết hợp giữa nội dung và nghệ thuật.",
+          "Kết bài: khẳng định giá trị tác phẩm và nêu cảm nhận.",
+          "Công thức phân tích một chi tiết: Nêu chi tiết → giải thích ý nghĩa → phân tích nghệ thuật → liên hệ chủ đề.",
+          "Công thức phân tích thơ: Dẫn thơ ngắn gọn → phân tích từ ngữ, hình ảnh → nhận xét biện pháp nghệ thuật → làm rõ cảm xúc và chủ đề."
+        ],
+        examples: [
+          {
+            title: "Phân tích hình ảnh thơ",
+            question: "Khi phân tích một hình ảnh thiên nhiên trong bài thơ Thu điếu, cần chú ý những gì?",
+            solution: "Cần chú ý từ ngữ miêu tả, màu sắc, âm thanh, không gian, cách sử dụng hình ảnh và tác dụng của chúng trong việc thể hiện cảnh thu cũng như tâm trạng của nhà thơ."
+          },
+          {
+            title: "Tránh kể lại tác phẩm",
+            question: "Vì sao bài phân tích truyện không nên chỉ tóm tắt cốt truyện?",
+            solution: "Tóm tắt chỉ giúp người đọc biết diễn biến. Phân tích cần làm rõ ý nghĩa của nhân vật, chi tiết, tình huống và nghệ thuật kể chuyện."
+          }
+        ],
+        applications: [
+          "Có thể vận dụng khi phân tích thơ trung đại, truyện lịch sử, truyện cười và các văn bản văn học trong chương trình.",
+          "Mỗi nhận xét cần gắn với chi tiết hoặc câu thơ cụ thể.",
+          "Nên trích dẫn vừa đủ, sau đó phân tích bằng lời văn của mình."
+        ],
+        exercises: [
+          "Lập dàn ý phân tích bài thơ Thu điếu.",
+          "Viết đoạn văn phân tích một hình ảnh thơ mà em yêu thích.",
+          "Chọn một chi tiết tiêu biểu trong truyện đã học và phân tích ý nghĩa.",
+          "Viết phần mở bài cho đề phân tích một tác phẩm văn học trong học kì I."
+        ],
+        sources: [
+          "SGK Ngữ văn 8, tập 1, bộ Kết nối tri thức với cuộc sống."
+        ],
+        quiz: [{
+          question: "Nội dung nào không phải mục đích chính của bài văn phân tích tác phẩm?",
+          options: [
+            "Làm rõ giá trị nội dung",
+            "Làm rõ đặc sắc nghệ thuật",
+            "Chỉ kể lại toàn bộ cốt truyện",
+            "Đánh giá giá trị tác phẩm"
+          ],
+          answer: 2,
+          explanation: "Bài phân tích cần làm rõ nội dung và nghệ thuật, không chỉ kể lại diễn biến tác phẩm."
+        }]
+      },
+
+      "8|1|literature|Viết|Viết đoạn văn trình bày cảm nhận về tác phẩm": {
+        theory: [
+          "Đoạn văn trình bày cảm nhận về tác phẩm văn học thể hiện suy nghĩ, cảm xúc và nhận xét của người viết về một tác phẩm hoặc chi tiết văn học.",
+          "Đoạn văn cần có câu chủ đề hoặc ý chính rõ ràng.",
+          "Cảm nhận cần dựa trên chi tiết cụ thể của tác phẩm, tránh nhận xét chung chung.",
+          "Người viết có thể kết hợp cảm xúc cá nhân với phân tích nội dung và nghệ thuật.",
+          "Đoạn văn cần có sự liên kết giữa các câu và thống nhất về chủ đề."
+        ],
+        formulas: [
+          "Câu mở đoạn: giới thiệu tác phẩm hoặc nội dung cần cảm nhận.",
+          "Các câu triển khai: nêu chi tiết → phân tích → bộc lộ cảm xúc → nhận xét nghệ thuật.",
+          "Câu kết đoạn: khái quát giá trị hoặc nêu ấn tượng sâu sắc.",
+          "Cấu trúc gợi ý: Giới thiệu → Cảm nhận nội dung → Phân tích nghệ thuật → Đánh giá."
+        ],
+        examples: [
+          {
+            title: "Cảm nhận về một bài thơ",
+            question: "Khi viết cảm nhận về bài Thu điếu, cần làm rõ những phương diện nào?",
+            solution: "Có thể cảm nhận vẻ đẹp của cảnh thu vùng đồng bằng Bắc Bộ, không gian tĩnh lặng, nghệ thuật sử dụng từ ngữ và hình ảnh, đồng thời liên hệ với tâm trạng của nhà thơ."
+          }
+        ],
+        applications: [
+          "Dùng trong câu hỏi đọc hiểu yêu cầu nêu cảm nhận về một hình ảnh, nhân vật hoặc đoạn thơ.",
+          "Có thể vận dụng khi viết đoạn văn khoảng 6–8 câu trong bài kiểm tra."
+        ],
+        exercises: [
+          "Viết đoạn văn 6–8 câu nêu cảm nhận về một hình ảnh trong bài thơ đã học.",
+          "Viết đoạn văn nêu cảm nhận về một nhân vật văn học.",
+          "Tự gạch chân câu chủ đề và các câu triển khai trong đoạn văn của em."
+        ],
+        sources: [
+          "Tài liệu bổ trợ kĩ năng viết Ngữ văn 8."
+        ],
+        quiz: [{
+          question: "Yếu tố nào giúp đoạn văn cảm nhận có sức thuyết phục?",
+          options: [
+            "Chỉ sử dụng cảm xúc cá nhân",
+            "Có nhận xét gắn với chi tiết cụ thể của tác phẩm",
+            "Kể lại toàn bộ tác phẩm",
+            "Lặp lại một ý nhiều lần"
+          ],
+          answer: 1,
+          explanation: "Cảm nhận cần dựa trên chi tiết cụ thể để nhận xét có căn cứ và thuyết phục."
+        }]
+      },
+
+      // ==========================================
+      // NGỮ VĂN 8 - NÓI VÀ NGHE
+      // ==========================================
+
+      "8|1|literature|Nói và nghe|Thuyết trình về một vấn đề đời sống": {
+        theory: [
+          "Thuyết trình là hoạt động trình bày bằng lời nói những thông tin, ý kiến và quan điểm về một vấn đề trước người nghe.",
+          "Một bài thuyết trình hiệu quả cần có nội dung rõ ràng, bố cục hợp lí, lí lẽ thuyết phục và cách diễn đạt phù hợp.",
+          "Người thuyết trình cần xác định mục đích, đối tượng nghe và phạm vi vấn đề trước khi chuẩn bị.",
+          "Nội dung trình bày cần có luận điểm, lí lẽ và bằng chứng cụ thể.",
+          "Ngôn ngữ cơ thể, ánh mắt, giọng nói và cách sử dụng phương tiện hỗ trợ góp phần tăng hiệu quả thuyết trình.",
+          "Không nên đọc nguyên văn toàn bộ nội dung trên giấy hoặc slide."
+        ],
+        formulas: [
+          "Chuẩn bị: xác định đề tài → tìm hiểu thông tin → lựa chọn luận điểm → lập dàn ý → chuẩn bị phương tiện hỗ trợ.",
+          "Trình bày: giới thiệu vấn đề → triển khai các ý chính → đưa dẫn chứng → khẳng định quan điểm → kết thúc.",
+          "Kết thúc: tóm tắt thông điệp chính → cảm ơn người nghe → sẵn sàng trả lời câu hỏi."
+        ],
+        examples: [
+          {
+            title: "Thuyết trình về bảo vệ môi trường",
+            question: "Nếu thuyết trình về việc hạn chế sử dụng túi ni-lông, em cần triển khai những ý nào?",
+            solution: "Có thể trình bày: thực trạng sử dụng túi ni-lông; tác động đến môi trường; nguyên nhân; giải pháp như sử dụng túi tái sử dụng và hạn chế đồ nhựa dùng một lần; lời kêu gọi hành động."
+          },
+          {
+            title: "Xử lí tình huống",
+            question: "Nếu quên một ý khi đang thuyết trình, em nên làm gì?",
+            solution: "Bình tĩnh, nhìn lại dàn ý, chuyển sang ý tiếp theo hoặc diễn đạt lại bằng cách khác. Không nên dừng bài quá lâu vì một chi tiết nhỏ."
+          }
+        ],
+        applications: [
+          "Vận dụng khi trình bày một vấn đề xã hội trước lớp.",
+          "Có thể sử dụng slide, hình ảnh hoặc sơ đồ để minh họa, nhưng nội dung nói vẫn phải là trọng tâm.",
+          "Nên luyện tập trước để điều chỉnh thời lượng và cách diễn đạt."
+        ],
+        exercises: [
+          "Lập dàn ý thuyết trình về tác hại của việc xả rác bừa bãi.",
+          "Chuẩn bị bài nói khoảng 3 phút về ý nghĩa của tinh thần tự học.",
+          "Tự ghi âm bài thuyết trình và nhận xét tốc độ nói, độ rõ ràng, cách chuyển ý.",
+          "Viết ba câu mở đầu hấp dẫn cho một bài thuyết trình về môi trường."
+        ],
+        sources: [
+          "Tài liệu bổ trợ kĩ năng Nói và nghe Ngữ văn 8."
+        ],
+        quiz: [{
+          question: "Việc nào nên thực hiện trước khi thuyết trình?",
+          options: [
+            "Nói ngay mà không chuẩn bị",
+            "Xác định đề tài và lập dàn ý",
+            "Chỉ chuẩn bị hình nền slide",
+            "Học thuộc mọi câu hỏi có thể xuất hiện"
+          ],
+          answer: 1,
+          explanation: "Xác định đề tài và lập dàn ý giúp bài thuyết trình có trọng tâm và bố cục rõ ràng."
+        }]
+      },
+
+      "8|1|literature|Nói và nghe|Thảo luận về một vấn đề": {
+        theory: [
+          "Thảo luận là hoạt động trao đổi ý kiến giữa nhiều người nhằm làm rõ một vấn đề hoặc tìm ra hướng giải quyết.",
+          "Người tham gia cần trình bày quan điểm rõ ràng, có lí lẽ và bằng chứng phù hợp.",
+          "Khi nghe ý kiến của người khác, cần tập trung, ghi nhận những điểm quan trọng và không ngắt lời tùy tiện.",
+          "Có thể đồng tình, bổ sung hoặc phản biện ý kiến của người khác nhưng phải giữ thái độ tôn trọng.",
+          "Ý kiến phản biện cần tập trung vào nội dung lập luận, không công kích cá nhân.",
+          "Kết quả thảo luận có thể là sự thống nhất, một phương án chung hoặc những quan điểm khác nhau được làm rõ."
+        ],
+        formulas: [
+          "Trước thảo luận: xác định vấn đề → tìm hiểu thông tin → chuẩn bị ý kiến.",
+          "Trong thảo luận: nêu quan điểm → giải thích → đưa bằng chứng → lắng nghe → phản hồi.",
+          "Sau thảo luận: tổng hợp ý kiến → xác định điểm thống nhất → ghi nhận vấn đề còn khác biệt."
+        ],
+        examples: [
+          {
+            title: "Thảo luận về việc sử dụng điện thoại",
+            question: "Một bạn cho rằng học sinh không nên sử dụng điện thoại trong bất cứ hoàn cảnh nào. Em có thể phản hồi ra sao?",
+            solution: "Có thể đồng tình rằng cần hạn chế sử dụng điện thoại khi học tập. Tuy nhiên, không nên phủ nhận hoàn toàn lợi ích của thiết bị này vì điện thoại cũng hỗ trợ tra cứu tài liệu, học trực tuyến và liên lạc khi cần thiết. Điều quan trọng là sử dụng đúng mục đích và có kiểm soát."
+          },
+          {
+            title: "Phản hồi lịch sự",
+            question: "Nếu không đồng tình với ý kiến của bạn, em nên mở đầu như thế nào?",
+            solution: "Có thể nói: 'Mình hiểu ý kiến của bạn, tuy nhiên mình có một góc nhìn khác...' Sau đó trình bày lí lẽ và bằng chứng."
+          }
+        ],
+        applications: [
+          "Vận dụng trong hoạt động nhóm, sinh hoạt lớp và các buổi trao đổi về vấn đề xã hội.",
+          "Rèn luyện khả năng lắng nghe, tư duy phản biện và hợp tác.",
+          "Tôn trọng sự khác biệt trong quan điểm."
+        ],
+        exercises: [
+          "Thảo luận về vấn đề: Có nên sử dụng mạng xã hội trong học tập?",
+          "Viết hai ý kiến đồng tình và hai ý kiến phản đối đối với một vấn đề đời sống.",
+          "Đưa ra phản hồi lịch sự trước một ý kiến mà em không đồng tình.",
+          "Tổng hợp kết quả của một cuộc thảo luận nhóm thành đoạn văn ngắn."
+        ],
+        sources: [
+          "Tài liệu bổ trợ kĩ năng Nói và nghe Ngữ văn 8."
+        ],
+        quiz: [{
+          question: "Khi phản biện ý kiến của người khác, điều nào cần tránh?",
+          options: [
+            "Đưa ra lí lẽ",
+            "Sử dụng bằng chứng",
+            "Công kích cá nhân",
+            "Lắng nghe quan điểm đối lập"
+          ],
+          answer: 2,
+          explanation: "Phản biện cần tập trung vào vấn đề và lập luận, không công kích người đưa ra ý kiến."
+        }]
+      },
+
+      "8|1|literature|Nói và nghe|Lắng nghe và phản hồi ý kiến": {
+        theory: [
+          "Lắng nghe tích cực là tập trung tiếp nhận nội dung, thái độ và thông điệp của người nói.",
+          "Phản hồi là đưa ra ý kiến sau khi tiếp nhận thông tin từ người khác.",
+          "Một phản hồi tốt cần đúng trọng tâm, lịch sự và có căn cứ.",
+          "Có thể đặt câu hỏi để làm rõ thông tin chưa hiểu.",
+          "Không nên vội kết luận khi chưa nghe đầy đủ ý kiến của người khác.",
+          "Khi tiếp nhận thông tin, cần phân biệt sự thật, ý kiến cá nhân và suy đoán."
+        ],
+        formulas: [
+          "Lắng nghe: tập trung → ghi nhận ý chính → xác định quan điểm → nhận diện bằng chứng.",
+          "Phản hồi: nhắc lại ý cần trao đổi → thể hiện thái độ → giải thích quan điểm → đưa lí lẽ.",
+          "Đặt câu hỏi: ngắn gọn → rõ ràng → liên quan trực tiếp đến nội dung đang trao đổi."
+        ],
+        examples: [
+          {
+            title: "Đặt câu hỏi làm rõ",
+            question: "Khi bạn nói 'Mạng xã hội luôn có hại', em có thể hỏi gì để làm rõ ý kiến?",
+            solution: "Có thể hỏi: 'Bạn có thể giải thích vì sao bạn cho rằng mạng xã hội luôn có hại không? Bạn có xét đến những lợi ích của nó trong học tập và kết nối không?'"
+          },
+          {
+            title: "Phản hồi có căn cứ",
+            question: "Làm thế nào để phản hồi một ý kiến mà em cho là chưa thuyết phục?",
+            solution: "Trước tiên cần xác định điểm chưa hợp lí, sau đó giải thích bằng lí lẽ và bằng chứng. Nên dùng cách diễn đạt tôn trọng, tránh quy chụp."
+          }
+        ],
+        applications: [
+          "Sử dụng trong giao tiếp hằng ngày, học nhóm và thảo luận trên lớp.",
+          "Giúp hạn chế hiểu nhầm và tăng khả năng hợp tác.",
+          "Giúp người học đánh giá thông tin một cách bình tĩnh, có căn cứ."
+        ],
+        exercises: [
+          "Viết ba câu hỏi để làm rõ một ý kiến trong cuộc thảo luận.",
+          "Nêu cách phản hồi lịch sự khi không đồng tình với người khác.",
+          "Phân biệt sự thật và ý kiến cá nhân trong một đoạn hội thoại.",
+          "Thực hành nghe một bài thuyết trình ngắn và ghi lại ba ý chính."
+        ],
+        sources: [
+          "Tài liệu bổ trợ kĩ năng giao tiếp và Nói và nghe Ngữ văn 8."
+        ],
+        quiz: [{
+          question: "Đâu là biểu hiện của lắng nghe tích cực?",
+          options: [
+            "Ngắt lời liên tục",
+            "Chỉ chờ đến lượt mình nói",
+            "Tập trung và ghi nhận ý chính",
+            "Bỏ qua ý kiến trái chiều"
+          ],
+          answer: 2,
+          explanation: "Lắng nghe tích cực đòi hỏi tập trung, tiếp nhận và ghi nhận nội dung người nói truyền đạt."
+        }]
+      },
+
+      // ==========================================
+      // ÔN TẬP CUỐI HỌC KÌ 1 - NGỮ VĂN 8
+      // ==========================================
+
+      "8|1|literature|Ôn tập|Hệ thống kiến thức văn học": {
+        theory: [
+          "Khi ôn tập văn bản văn học, cần nắm được tên tác phẩm, tác giả, thể loại, nội dung chính và đặc sắc nghệ thuật.",
+          "Với thơ, cần chú ý thể thơ, hình ảnh, từ ngữ, nhịp điệu, vần và cảm xúc của chủ thể trữ tình.",
+          "Với truyện, cần chú ý nhân vật, cốt truyện, tình huống, chi tiết tiêu biểu và ngôi kể.",
+          "Với văn bản nghị luận, cần xác định vấn đề nghị luận, luận điểm, lí lẽ, bằng chứng và mục đích của người viết.",
+          "Với văn bản trào phúng, cần chú ý đối tượng bị phê phán, tình huống gây cười, giọng điệu và ý nghĩa phê bình.",
+          "Khi trả lời câu hỏi đọc hiểu, cần dựa vào văn bản, diễn đạt rõ ràng và tránh suy diễn thiếu căn cứ."
+        ],
+        formulas: [
+          "Đọc hiểu thơ: thể thơ → hình ảnh → từ ngữ → biện pháp nghệ thuật → cảm xúc → chủ đề.",
+          "Đọc hiểu truyện: ngôi kể → nhân vật → sự việc → chi tiết → ý nghĩa.",
+          "Đọc hiểu nghị luận: vấn đề → luận điểm → lí lẽ → bằng chứng → thông điệp.",
+          "Đọc hiểu trào phúng: đối tượng phê phán → thủ pháp gây cười → thái độ tác giả → ý nghĩa."
+        ],
+        examples: [
+          {
+            title: "Nhận diện chủ đề",
+            question: "Chủ đề của một tác phẩm văn học được hiểu là gì?",
+            solution: "Chủ đề là vấn đề cơ bản, nội dung chính mà tác phẩm tập trung thể hiện và khám phá."
+          },
+          {
+            title: "Phân tích nghệ thuật",
+            question: "Khi đề yêu cầu nêu tác dụng của một biện pháp tu từ, cần trả lời như thế nào?",
+            solution: "Nêu tên biện pháp tu từ, chỉ ra từ ngữ hoặc hình ảnh thể hiện biện pháp đó, sau đó phân tích tác dụng về nội dung và nghệ thuật trong ngữ cảnh."
+          }
+        ],
+        applications: [
+          "Lập bảng tổng hợp tác phẩm đã học để tránh nhầm lẫn tác giả, thể loại và nội dung.",
+          "Luyện đọc hiểu văn bản mới, không chỉ học thuộc nội dung sách giáo khoa.",
+          "Tự viết câu trả lời ngắn rồi đối chiếu với đáp án và sửa cách diễn đạt."
+        ],
+        exercises: [
+          "Lập bảng gồm tên văn bản, tác giả, thể loại, nội dung và nghệ thuật.",
+          "Chọn một văn bản thơ và phân tích một hình ảnh tiêu biểu.",
+          "Chọn một văn bản nghị luận và xác định luận điểm, lí lẽ, bằng chứng.",
+          "Viết đoạn văn khoảng 8 câu nêu cảm nhận về một văn bản đã học."
+        ],
+        sources: [
+          "SGK Ngữ văn 8, tập 1, bộ Kết nối tri thức với cuộc sống."
+        ],
+        quiz: [
+          {
+            question: "Khi phân tích tác dụng của biện pháp tu từ, cần làm rõ điều gì?",
+            options: [
+              "Chỉ gọi tên biện pháp",
+              "Chỉ chép lại câu văn",
+              "Biện pháp, biểu hiện và tác dụng trong ngữ cảnh",
+              "Chỉ nêu cảm xúc cá nhân"
+            ],
+            answer: 2,
+            explanation: "Câu trả lời đầy đủ cần xác định biện pháp, chỉ ra biểu hiện và phân tích tác dụng cụ thể."
+          },
+          {
+            question: "Yếu tố nào thuộc văn bản nghị luận?",
+            options: [
+              "Luận điểm",
+              "Nhân vật chính bắt buộc",
+              "Cốt truyện",
+              "Lời thoại nhân vật"
+            ],
+            answer: 0,
+            explanation: "Luận điểm là thành phần quan trọng trong hệ thống lập luận của văn bản nghị luận."
+          },
+          {
+            question: "Khi đọc hiểu một văn bản truyện, yếu tố nào cần được chú ý?",
+            options: [
+              "Chỉ số chữ trong văn bản",
+              "Nhân vật và tình huống truyện",
+              "Chỉ số câu trong mỗi đoạn",
+              "Màu sắc của trang sách"
+            ],
+            answer: 1,
+            explanation: "Nhân vật và tình huống truyện góp phần thể hiện nội dung, chủ đề và ý nghĩa của tác phẩm."
+          },
+          {
+            question: "Văn bản trào phúng thường sử dụng tiếng cười nhằm mục đích nào?",
+            options: [
+              "Chỉ tạo không khí vui vẻ",
+              "Phê phán những thói xấu và hiện tượng đáng chê trách",
+              "Kể lại sự kiện lịch sử",
+              "Miêu tả phong cảnh"
+            ],
+            answer: 1,
+            explanation: "Tiếng cười trào phúng thường mang ý nghĩa phê phán, châm biếm những điều tiêu cực."
+          }
+        ]
+      },
+
+      "8|1|literature|Ôn tập|Đề kiểm tra thử học kì 1": {
+        theory: [
+          "Đề luyện tập dưới đây là đề tham khảo tự biên soạn, không phải đề thi chính thức của trường.",
+          "Thời gian gợi ý: 90 phút.",
+          "Cấu trúc: Đọc hiểu 4 điểm; Viết 6 điểm.",
+          "Nên làm bài độc lập trước khi xem đáp án."
+        ],
+        examples: [
+          {
+            title: "Hướng dẫn phân bổ thời gian",
+            question: "Làm thế nào để phân bổ 90 phút hợp lí?",
+            solution: "Có thể dành khoảng 25–30 phút cho đọc hiểu, 55–60 phút cho phần viết và 5 phút cuối để kiểm tra bài."
+          }
+        ],
+        exercises: [
+          "PHẦN I – ĐỌC HIỂU (4,0 điểm). Đọc đoạn văn sau: 'Mỗi ngày, con người đều đứng trước những lựa chọn. Có người chọn trì hoãn, có người chọn bắt đầu. Thành công không đến chỉ nhờ mong muốn mà còn cần sự kiên trì và hành động. Một việc nhỏ được thực hiện đều đặn đôi khi có giá trị hơn một kế hoạch lớn nhưng mãi nằm trên giấy.'",
+          "Câu 1 (0,5 điểm): Xác định phương thức biểu đạt chính của đoạn văn.",
+          "Câu 2 (0,5 điểm): Theo đoạn văn, thành công cần những yếu tố nào?",
+          "Câu 3 (1,0 điểm): Chỉ ra và nêu tác dụng của phép đối lập trong câu: 'Có người chọn trì hoãn, có người chọn bắt đầu.'",
+          "Câu 4 (1,0 điểm): Em hiểu như thế nào về câu: 'Một việc nhỏ được thực hiện đều đặn đôi khi có giá trị hơn một kế hoạch lớn nhưng mãi nằm trên giấy.'",
+          "Câu 5 (1,0 điểm): Từ đoạn văn, hãy rút ra một bài học có ý nghĩa đối với bản thân.",
+          "PHẦN II – VIẾT (6,0 điểm). Hãy viết bài văn nghị luận trình bày suy nghĩ của em về ý nghĩa của tinh thần tự học đối với học sinh.",
+          "Yêu cầu: Có mở bài, thân bài, kết bài; giải thích vấn đề; trình bày vai trò, biểu hiện và giải pháp; sử dụng lí lẽ và bằng chứng phù hợp; diễn đạt mạch lạc."
+        ],
+        applications: [
+          "Làm bài trong thời gian quy định để rèn kĩ năng quản lí thời gian.",
+          "Sau khi làm, tự đánh dấu những câu chưa chắc chắn và xem lại kiến thức liên quan.",
+          "Với bài viết, kiểm tra luận điểm, bằng chứng, liên kết đoạn và lỗi chính tả."
+        ],
+        sources: [
+          "Đề luyện tập tự biên soạn theo định hướng ôn tập Ngữ văn THCS."
+        ],
+        quiz: [{
+          question: "Phương thức biểu đạt chính của đoạn văn đọc hiểu là gì?",
+          options: [
+            "Tự sự",
+            "Miêu tả",
+            "Nghị luận",
+            "Biểu cảm"
+          ],
+          answer: 2,
+          explanation: "Đoạn văn chủ yếu nêu quan điểm và sử dụng lí lẽ để bàn về lựa chọn, sự kiên trì và hành động."
+        }]
+      },
+
+      "8|1|literature|Ôn tập|Đáp án đề kiểm tra thử học kì 1": {
+        theory: [
+          "Đây là đáp án tham khảo cho đề kiểm tra thử ở chuyên đề Đề kiểm tra thử học kì 1.",
+          "Phần đọc hiểu: tổng 4 điểm.",
+          "Phần viết: tổng 6 điểm."
+        ],
+        examples: [
+          {
+            title: "Câu 1 – Đọc hiểu (0,5 điểm)",
+            question: "Xác định phương thức biểu đạt chính.",
+            solution: "Nghị luận."
+          },
+          {
+            title: "Câu 2 – Đọc hiểu (0,5 điểm)",
+            question: "Thành công cần những yếu tố nào?",
+            solution: "Cần sự kiên trì và hành động, không chỉ dừng lại ở mong muốn."
+          },
+          {
+            title: "Câu 3 – Đọc hiểu (1,0 điểm)",
+            question: "Chỉ ra và nêu tác dụng của phép đối lập.",
+            solution: "Đối lập giữa 'trì hoãn' và 'bắt đầu'. Tác dụng: làm nổi bật hai cách lựa chọn khác nhau, nhấn mạnh ý nghĩa của việc chủ động hành động."
+          },
+          {
+            title: "Câu 4 – Đọc hiểu (1,0 điểm)",
+            question: "Giải thích câu nói về việc nhỏ được thực hiện đều đặn.",
+            solution: "Câu nói khẳng định giá trị của hành động thực tế và sự kiên trì. Một kế hoạch dù lớn nhưng không được thực hiện sẽ không tạo ra kết quả."
+          },
+          {
+            title: "Câu 5 – Đọc hiểu (1,0 điểm)",
+            question: "Rút ra bài học cho bản thân.",
+            solution: "Học sinh cần chủ động bắt đầu từ những việc nhỏ, xây dựng thói quen học tập đều đặn, không trì hoãn và kiên trì theo đuổi mục tiêu."
+          },
+          {
+            title: "Phần viết – Hướng dẫn chấm (6,0 điểm)",
+            question: "Nghị luận về ý nghĩa của tinh thần tự học.",
+            solution: "Mở bài: giới thiệu vấn đề (0,5 điểm). Giải thích tự học và biểu hiện (1,0 điểm). Phân tích vai trò, ý nghĩa (1,5 điểm). Lí lẽ và bằng chứng phù hợp (1,0 điểm). Bàn luận hạn chế, đề xuất giải pháp và liên hệ bản thân (1,0 điểm). Bố cục, diễn đạt, chính tả (1,0 điểm). Có thể linh hoạt chấp nhận cách triển khai khác nếu hợp lí và thuyết phục."
+          }
+        ],
+        exercises: [
+          "Tự chấm phần đọc hiểu theo đáp án tham khảo.",
+          "Viết lại những câu trả lời còn thiếu ý.",
+          "Đối chiếu bài nghị luận với hướng dẫn chấm và bổ sung dẫn chứng.",
+          "Tự sửa ít nhất ba lỗi diễn đạt hoặc lập luận trong bài viết."
+        ],
+        sources: [
+          "Đáp án và hướng dẫn chấm tự biên soạn cho đề luyện tập."
+        ],
+        quiz: [{
+          question: "Thông điệp chính của đoạn văn đọc hiểu là gì?",
+          options: [
+            "Chỉ cần lập kế hoạch là đủ",
+            "Nên trì hoãn khi gặp khó khăn",
+            "Cần kiên trì và biến kế hoạch thành hành động",
+            "Không cần đặt mục tiêu"
+          ],
+          answer: 2,
+          explanation: "Đoạn văn nhấn mạnh sự kiên trì và hành động thực tế thay vì chỉ mong muốn hoặc lập kế hoạch."
+        }]
+      },
+
+      // ==========================================
+      // NGÂN HÀNG 30 CÂU TRẮC NGHIỆM NGỮ VĂN 8
+      // PHẦN 1: VĂN HỌC VÀ ĐỌC HIỂU
+      // ==========================================
+
+      "8|1|literature|Ôn tập|Trắc nghiệm văn học và đọc hiểu": {
+        theory: [
+          "Bộ câu hỏi gồm 10 câu trắc nghiệm về kiến thức văn học và đọc hiểu.",
+          "Mỗi câu có 4 phương án A, B, C, D.",
+          "Đáp án được đánh số: 0 là A, 1 là B, 2 là C, 3 là D."
+        ],
+        exercises: [
+          "Câu 1. Khi phân tích một tác phẩm văn học, yếu tố nào cần được chú ý?",
+          "Câu 2. Chủ đề của tác phẩm văn học là gì?",
+          "Câu 3. Chi tiết nghệ thuật trong truyện có vai trò gì?",
+          "Câu 4. Khi phân tích thơ, yếu tố nào cần được xem xét?",
+          "Câu 5. Văn bản nghị luận chủ yếu sử dụng những yếu tố nào?",
+          "Câu 6. Bằng chứng trong văn bản nghị luận có tác dụng gì?",
+          "Câu 7. Tiếng cười trong thơ trào phúng thường nhằm mục đích gì?",
+          "Câu 8. Khi xác định nội dung chính của văn bản, cần làm gì?",
+          "Câu 9. Ngôi kể thứ nhất thường được nhận biết qua dấu hiệu nào?",
+          "Câu 10. Khi phân tích một hình ảnh thơ, cần chú ý điều gì?"
+        ],
+        sources: [
+          "Bộ câu hỏi tự biên soạn theo kiến thức Ngữ văn THCS."
+        ],
+        quiz: [
+          {
+            question: "Câu 1. Khi phân tích một tác phẩm văn học, yếu tố nào cần được chú ý?",
+            options: [
+              "Chỉ số trang của tác phẩm",
+              "Nội dung và nghệ thuật",
+              "Tên nhà xuất bản בלבד",
+              "Số lượng chữ trong từng câu"
+            ],
+            answer: 1,
+            explanation: "Phân tích tác phẩm cần làm rõ cả giá trị nội dung và đặc sắc nghệ thuật."
+          },
+          {
+            question: "Câu 2. Chủ đề của tác phẩm văn học là gì?",
+            options: [
+              "Tên gọi của tác phẩm",
+              "Số lượng nhân vật",
+              "Vấn đề cơ bản mà tác phẩm tập trung thể hiện",
+              "Thời điểm tác phẩm được in"
+            ],
+            answer: 2,
+            explanation: "Chủ đề là vấn đề trung tâm được tác phẩm khám phá và thể hiện."
+          },
+          {
+            question: "Câu 3. Chi tiết nghệ thuật trong truyện có vai trò gì?",
+            options: [
+              "Góp phần thể hiện nhân vật và chủ đề",
+              "Chỉ làm văn bản dài hơn",
+              "Không có tác dụng đối với nội dung",
+              "Chỉ dùng để trang trí câu chuyện"
+            ],
+            answer: 0,
+            explanation: "Chi tiết nghệ thuật có thể thể hiện tính cách nhân vật, thúc đẩy cốt truyện và làm rõ chủ đề."
+          },
+          {
+            question: "Câu 4. Khi phân tích thơ, yếu tố nào cần được xem xét?",
+            options: [
+              "Chỉ tên tác giả",
+              "Chỉ số dòng thơ",
+              "Chỉ hoàn cảnh xuất bản",
+              "Từ ngữ, hình ảnh, nhịp điệu và cảm xúc"
+            ],
+            answer: 3,
+            explanation: "Các yếu tố ngôn ngữ và hình thức nghệ thuật góp phần tạo nên ý nghĩa, cảm xúc của bài thơ."
+          },
+          {
+            question: "Câu 5. Văn bản nghị luận chủ yếu sử dụng những yếu tố nào?",
+            options: [
+              "Nhân vật và lời thoại",
+              "Luận điểm, lí lẽ và bằng chứng",
+              "Vần và nhịp",
+              "Cốt truyện và tình huống"
+            ],
+            answer: 1,
+            explanation: "Luận điểm, lí lẽ và bằng chứng là những yếu tố quan trọng tạo nên lập luận."
+          },
+          {
+            question: "Câu 6. Bằng chứng trong văn bản nghị luận có tác dụng gì?",
+            options: [
+              "Thay thế hoàn toàn luận điểm",
+              "Làm văn bản có nhiều chữ hơn",
+              "Củng cố và chứng minh luận điểm",
+              "Chỉ tạo cảm xúc vui vẻ"
+            ],
+            answer: 2,
+            explanation: "Bằng chứng cụ thể giúp lập luận có căn cứ và tăng sức thuyết phục."
+          },
+          {
+            question: "Câu 7. Tiếng cười trong thơ trào phúng thường nhằm mục đích gì?",
+            options: [
+              "Phê phán thói xấu và hiện tượng đáng chê trách",
+              "Chỉ miêu tả thiên nhiên",
+              "Kể lại cuộc đời tác giả",
+              "Ca ngợi mọi hiện tượng xã hội"
+            ],
+            answer: 0,
+            explanation: "Tiếng cười trào phúng thường mang ý nghĩa châm biếm, phê phán."
+          },
+          {
+            question: "Câu 8. Khi xác định nội dung chính của văn bản, cần làm gì?",
+            options: [
+              "Chỉ đọc câu đầu tiên",
+              "Chỉ đếm số đoạn",
+              "Chỉ tìm những từ dài nhất",
+              "Xác định thông tin và ý tưởng xuyên suốt văn bản"
+            ],
+            answer: 3,
+            explanation: "Cần xem xét toàn bộ văn bản để nhận ra nội dung và thông điệp trung tâm."
+          },
+          {
+            question: "Câu 9. Ngôi kể thứ nhất thường được nhận biết qua dấu hiệu nào?",
+            options: [
+              "Người kể luôn gọi nhân vật bằng tên",
+              "Người kể xưng tôi, chúng tôi hoặc cách xưng tương đương",
+              "Không có người kể chuyện",
+              "Chỉ sử dụng lời thoại"
+            ],
+            answer: 1,
+            explanation: "Người kể chuyện ngôi thứ nhất thường trực tiếp tham gia hoặc chứng kiến câu chuyện và xưng tôi."
+          },
+          {
+            question: "Câu 10. Khi phân tích một hình ảnh thơ, cần chú ý điều gì?",
+            options: [
+              "Chỉ đếm số từ",
+              "Chỉ chép lại hình ảnh",
+              "Ý nghĩa, từ ngữ và tác dụng biểu đạt của hình ảnh",
+              "Chỉ tìm từ có nhiều chữ cái"
+            ],
+            answer: 2,
+            explanation: "Cần phân tích hình ảnh trong ngữ cảnh để làm rõ ý nghĩa và cảm xúc mà nó thể hiện."
+          }
+        ]
+      },
+
+      // ==========================================
+      // PHẦN 2: TRẮC NGHIỆM TIẾNG VIỆT
+      // CÂU 11 - 20
+      // ==========================================
+
+      "8|1|literature|Ôn tập|Trắc nghiệm kiến thức Tiếng Việt": {
+        theory: [
+          "Bộ câu hỏi gồm 10 câu về từ Hán Việt, sắc thái biểu cảm, câu hỏi tu từ, nghĩa tường minh và nghĩa hàm ẩn.",
+          "Mỗi câu có 4 phương án A, B, C, D.",
+          "Đáp án được đánh số: 0 là A, 1 là B, 2 là C, 3 là D."
+        ],
+        exercises: [
+          "Câu 11. Từ Hán Việt là gì?",
+          "Câu 12. Yếu tố quốc trong quốc gia có nghĩa là gì?",
+          "Câu 13. Từ hi sinh thường mang sắc thái nào?",
+          "Câu 14. Câu hỏi tu từ có mục đích chính là gì?",
+          "Câu 15. Câu hỏi tu từ thường được dùng để làm gì?",
+          "Câu 16. Nghĩa tường minh là gì?",
+          "Câu 17. Nghĩa hàm ẩn được xác định dựa vào đâu?",
+          "Câu 18. Câu 'Ai mà chẳng yêu quê hương?' có tác dụng gì?",
+          "Câu 19. Khi lựa chọn từ ngữ trong giao tiếp cần chú ý điều gì?",
+          "Câu 20. Câu 'Trời tối rồi' trong ngữ cảnh phù hợp có thể hàm ẩn điều gì?"
+        ],
+        sources: [
+          "Bộ câu hỏi tự biên soạn theo kiến thức Tiếng Việt THCS."
+        ],
+        quiz: [
+          {
+            question: "Câu 11. Từ Hán Việt là gì?",
+            options: [
+              "Từ chỉ gồm một tiếng",
+              "Từ có nguồn gốc từ tiếng Hán và được đọc theo âm Hán Việt",
+              "Từ chỉ dùng trong thơ",
+              "Từ không có nghĩa"
+            ],
+            answer: 1,
+            explanation: "Từ Hán Việt có nguồn gốc từ tiếng Hán và được đọc theo âm Hán Việt."
+          },
+          {
+            question: "Câu 12. Yếu tố quốc trong quốc gia có nghĩa là gì?",
+            options: [
+              "Người",
+              "Nhà",
+              "Nước",
+              "Trời"
+            ],
+            answer: 2,
+            explanation: "Quốc là yếu tố Hán Việt có nghĩa là nước."
+          },
+          {
+            question: "Câu 13. Từ hi sinh thường mang sắc thái nào?",
+            options: [
+              "Trân trọng, thể hiện sự cống hiến",
+              "Chế giễu",
+              "Thờ ơ",
+              "Khinh thường"
+            ],
+            answer: 0,
+            explanation: "Hi sinh thường thể hiện sự trân trọng đối với người đã cống hiến vì mục đích cao đẹp."
+          },
+          {
+            question: "Câu 14. Câu hỏi tu từ có mục đích chính là gì?",
+            options: [
+              "Luôn yêu cầu người nghe trả lời",
+              "Chỉ dùng để hỏi thông tin",
+              "Chỉ xuất hiện trong hội thoại",
+              "Nhấn mạnh nội dung hoặc bộc lộ cảm xúc"
+            ],
+            answer: 3,
+            explanation: "Câu hỏi tu từ có hình thức hỏi nhưng chủ yếu nhằm nhấn mạnh, khẳng định hoặc biểu cảm."
+          },
+          {
+            question: "Câu 15. Câu hỏi tu từ thường được dùng để làm gì?",
+            options: [
+              "Thông báo giờ giấc",
+              "Khơi gợi suy nghĩ và tăng sức biểu cảm",
+              "Liệt kê nhân vật",
+              "Thay thế mọi câu trần thuật"
+            ],
+            answer: 1,
+            explanation: "Câu hỏi tu từ giúp lời văn sinh động, nhấn mạnh nội dung và khơi gợi suy nghĩ."
+          },
+          {
+            question: "Câu 16. Nghĩa tường minh là gì?",
+            options: [
+              "Ý nghĩa được diễn đạt trực tiếp bằng từ ngữ",
+              "Ý nghĩa hoàn toàn không thể hiểu",
+              "Ý nghĩa chỉ có trong thơ",
+              "Ý nghĩa trái ngược với câu nói"
+            ],
+            answer: 0,
+            explanation: "Nghĩa tường minh là phần ý nghĩa được thể hiện trực tiếp trong câu."
+          },
+          {
+            question: "Câu 17. Nghĩa hàm ẩn được xác định dựa vào đâu?",
+            options: [
+              "Số lượng tiếng trong câu",
+              "Tên người nói",
+              "Ngữ cảnh và nội dung giao tiếp",
+              "Độ dài của câu"
+            ],
+            answer: 2,
+            explanation: "Muốn hiểu nghĩa hàm ẩn cần dựa vào ngữ cảnh, quan hệ giao tiếp và mục đích của người nói."
+          },
+          {
+            question: "Câu 18. Câu 'Ai mà chẳng yêu quê hương?' có tác dụng gì?",
+            options: [
+              "Hỏi tên quê hương",
+              "Yêu cầu liệt kê mọi người",
+              "Thông báo một sự kiện",
+              "Khẳng định tình yêu quê hương là tình cảm phổ biến"
+            ],
+            answer: 3,
+            explanation: "Đây là câu hỏi tu từ nhằm khẳng định tình yêu quê hương."
+          },
+          {
+            question: "Câu 19. Khi lựa chọn từ ngữ trong giao tiếp cần chú ý điều gì?",
+            options: [
+              "Luôn dùng từ khó",
+              "Phù hợp hoàn cảnh và đối tượng giao tiếp",
+              "Dùng càng nhiều từ Hán Việt càng tốt",
+              "Chỉ sử dụng từ trang trọng"
+            ],
+            answer: 1,
+            explanation: "Từ ngữ cần phù hợp với hoàn cảnh, đối tượng và mục đích giao tiếp."
+          },
+          {
+            question: "Câu 20. Khi một người nhìn căn phòng bừa bộn và nói 'Phòng gọn gàng quá nhỉ!', câu nói có thể hàm ẩn điều gì?",
+            options: [
+              "Căn phòng rất sạch sẽ",
+              "Người nói đang khen thật lòng",
+              "Căn phòng thực tế rất bừa bộn và người nói đang mỉa mai",
+              "Người nói không nhìn thấy căn phòng"
+            ],
+            answer: 2,
+            explanation: "Sự đối lập giữa lời nói và hoàn cảnh tạo nên nghĩa hàm ẩn mang sắc thái mỉa mai."
+          }
+        ]
+      },
+
+      // ==========================================
+      // PHẦN 3: TRẮC NGHIỆM KĨ NĂNG VIẾT
+      // CÂU 21 - 30
+      // ==========================================
+
+      "8|1|literature|Ôn tập|Trắc nghiệm kĩ năng viết": {
+        theory: [
+          "Bộ câu hỏi gồm 10 câu về văn nghị luận, phân tích tác phẩm và kĩ năng triển khai đoạn văn.",
+          "Mỗi câu có 4 phương án A, B, C, D.",
+          "Đáp án được đánh số: 0 là A, 1 là B, 2 là C, 3 là D."
+        ],
+        exercises: [
+          "Câu 21. Luận đề là gì?",
+          "Câu 22. Luận điểm có vai trò gì?",
+          "Câu 23. Bằng chứng trong bài nghị luận cần đáp ứng yêu cầu nào?",
+          "Câu 24. Phần mở bài của văn nghị luận thường có nhiệm vụ gì?",
+          "Câu 25. Khi triển khai một luận điểm, cần làm gì?",
+          "Câu 26. Bài văn phân tích tác phẩm cần làm rõ những phương diện nào?",
+          "Câu 27. Khi phân tích thơ, việc trích dẫn câu thơ có tác dụng gì?",
+          "Câu 28. Câu chủ đề trong đoạn văn có vai trò gì?",
+          "Câu 29. Khi phản biện một ý kiến, cần chú ý điều gì?",
+          "Câu 30. Yếu tố nào giúp bài văn có sức thuyết phục?"
+        ],
+        sources: [
+          "Bộ câu hỏi tự biên soạn theo kiến thức và kĩ năng Ngữ văn THCS."
+        ],
+        quiz: [
+          {
+            question: "Câu 21. Luận đề là gì?",
+            options: [
+              "Một ví dụ trong bài viết",
+              "Vấn đề chính được bàn luận",
+              "Một câu miêu tả",
+              "Tên tác giả"
+            ],
+            answer: 1,
+            explanation: "Luận đề là vấn đề trung tâm mà bài văn nghị luận tập trung bàn luận."
+          },
+          {
+            question: "Câu 22. Luận điểm có vai trò gì?",
+            options: [
+              "Làm rõ luận đề",
+              "Thay thế toàn bộ bằng chứng",
+              "Chỉ dùng để trang trí",
+              "Giới thiệu tên tác giả"
+            ],
+            answer: 0,
+            explanation: "Luận điểm là những ý kiến chính giúp triển khai và làm sáng tỏ luận đề."
+          },
+          {
+            question: "Câu 23. Bằng chứng trong bài nghị luận cần đáp ứng yêu cầu nào?",
+            options: [
+              "Càng dài càng tốt",
+              "Không cần liên quan đến vấn đề",
+              "Có thể tự bịa để tăng sức thuyết phục",
+              "Chính xác, tiêu biểu và phù hợp với luận điểm"
+            ],
+            answer: 3,
+            explanation: "Bằng chứng cần đáng tin cậy và trực tiếp hỗ trợ cho luận điểm."
+          },
+          {
+            question: "Câu 24. Phần mở bài của văn nghị luận thường có nhiệm vụ gì?",
+            options: [
+              "Phân tích toàn bộ dẫn chứng",
+              "Đưa ra tất cả giải pháp",
+              "Giới thiệu vấn đề và nêu quan điểm",
+              "Kể lại một câu chuyện dài không liên quan"
+            ],
+            answer: 2,
+            explanation: "Mở bài giúp giới thiệu vấn đề nghị luận và định hướng quan điểm của người viết."
+          },
+          {
+            question: "Câu 25. Khi triển khai một luận điểm, cần làm gì?",
+            options: [
+              "Chỉ nhắc lại luận điểm",
+              "Giải thích, phân tích và đưa bằng chứng",
+              "Chuyển sang vấn đề khác",
+              "Không cần lập luận"
+            ],
+            answer: 1,
+            explanation: "Giải thích, phân tích và bằng chứng giúp luận điểm rõ ràng, thuyết phục."
+          },
+          {
+            question: "Câu 26. Bài văn phân tích tác phẩm cần làm rõ những phương diện nào?",
+            options: [
+              "Nội dung và nghệ thuật",
+              "Chỉ số trang và kích thước sách",
+              "Chỉ tiểu sử tác giả",
+              "Chỉ thời gian xuất bản"
+            ],
+            answer: 0,
+            explanation: "Phân tích tác phẩm cần làm rõ giá trị nội dung và đặc sắc nghệ thuật."
+          },
+          {
+            question: "Câu 27. Khi phân tích thơ, việc trích dẫn câu thơ có tác dụng gì?",
+            options: [
+              "Làm bài viết dài hơn",
+              "Thay thế phần phân tích",
+              "Không có tác dụng",
+              "Làm căn cứ để phân tích hình ảnh và ngôn từ"
+            ],
+            answer: 3,
+            explanation: "Trích dẫn phù hợp giúp nhận xét có căn cứ, nhưng cần phân tích chứ không chỉ chép thơ."
+          },
+          {
+            question: "Câu 28. Câu chủ đề trong đoạn văn có vai trò gì?",
+            options: [
+              "Chỉ dùng để kết thúc bài",
+              "Thay thế toàn bộ đoạn văn",
+              "Nêu ý chính của đoạn văn",
+              "Chỉ xuất hiện trong thơ"
+            ],
+            answer: 2,
+            explanation: "Câu chủ đề thể hiện nội dung chính mà đoạn văn tập trung triển khai."
+          },
+          {
+            question: "Câu 29. Khi phản biện một ý kiến, cần chú ý điều gì?",
+            options: [
+              "Công kích người đưa ra ý kiến",
+              "Phân tích lập luận và đưa lí lẽ có căn cứ",
+              "Bỏ qua mọi bằng chứng",
+              "Cố tình làm sai lệch ý kiến đối phương"
+            ],
+            answer: 1,
+            explanation: "Phản biện cần tập trung vào nội dung và lập luận, sử dụng lí lẽ phù hợp."
+          },
+          {
+            question: "Câu 30. Yếu tố nào giúp bài văn có sức thuyết phục?",
+            options: [
+              "Luận điểm rõ ràng, lí lẽ hợp lí và bằng chứng xác thực",
+              "Sử dụng thật nhiều từ khó",
+              "Lặp lại một ý nhiều lần",
+              "Viết càng dài càng tốt"
+            ],
+            answer: 0,
+            explanation: "Sự kết hợp giữa luận điểm, lí lẽ và bằng chứng là nền tảng của bài nghị luận thuyết phục."
+          }
+        ]
+      },
+
+    };
+
+    let quizCorrectIndex = 0;
+    let quizExplanation = "";
+
+    function getLessonMaterial(subjectKey, part, title, grade = currentGrade, term = currentTerm) {
+      const key = [grade, term, subjectKey, part, title].join("|");
+      return LESSON_MATERIALS[key] || null;
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;",
+        '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+
+    function renderMaterialList(items, ordered = false) {
+      if (!Array.isArray(items) || !items.length) {
+        return "<p class=\"muted\">Chưa bổ sung nội dung cho mục này.</p>";
+      }
+      const tag = ordered ? "ol" : "ul";
+      return `<${tag}>${items.map(item => `<li>${escapeHTML(item)}</li>`).join("")}</${tag}>`;
+    }
+
     // Nội dung khởi đầu cho bài học
-    function makeLessonContent(subjectKey, part, title) {
+    function makeLessonContent(subjectKey, part, title, grade = currentGrade, term = currentTerm) {
       const subjectName = SUBJECTS[subjectKey].name;
+      const material = getLessonMaterial(subjectKey, part, title, grade, term);
+
+      if (material) {
+        const examples = (material.examples || []).map((example, index) => `
+          <div class="material-example">
+            <strong>${escapeHTML(example.title || `Ví dụ ${index + 1}`)}</strong>
+            <p><strong>Đề bài:</strong> ${escapeHTML(example.question || "Chưa bổ sung đề bài.")}</p>
+            <p><strong>Hướng dẫn / lời giải:</strong> ${escapeHTML(example.solution || "Chưa bổ sung lời giải.")}</p>
+          </div>
+        `).join("") || '<p class="muted">Chưa có ví dụ minh họa.</p>';
+
+        const sources = (material.sources || []).map(source =>
+          `<li class="material-source">${escapeHTML(source)}</li>`
+        ).join("") || '<li class="material-source">Chưa thêm nguồn tham khảo.</li>';
+
+        return `
+          <div class="lesson-intro">
+            <p>📘 Môn học: <strong>${escapeHTML(subjectName)}</strong></p>
+            <p>📂 Chuyên đề: <strong>${escapeHTML(part)}</strong></p>
+            <p>📖 Bài học: <strong>${escapeHTML(title)}</strong></p>
+          </div>
+          <section class="material-section">
+            <h2>1. Lý thuyết / Kiến thức trọng tâm</h2>
+            ${renderMaterialList(material.theory)}
+          </section>
+          <section class="material-section">
+            <h2>2. Công thức / Quy tắc cần nhớ</h2>
+            ${renderMaterialList(material.formulas)}
+          </section>
+          <section class="material-section">
+            <h2>3. Ví dụ minh họa</h2>
+            ${examples}
+          </section>
+          <section class="material-section">
+            <h2>4. Ứng dụng thực tế / Dẫn chứng</h2>
+            ${renderMaterialList(material.applications)}
+          </section>
+          <section class="material-section">
+            <h2>5. Bài tập tự luyện</h2>
+            ${renderMaterialList(material.exercises, true)}
+          </section>
+          <section class="material-section">
+            <h2>6. Nguồn tham khảo</h2>
+            <ul>${sources}</ul>
+          </section>
+          <div class="material-note">
+            ✦ Nội dung được lấy từ kho LESSON_MATERIALS trong mã nguồn.
+            Khi thêm dẫn chứng hoặc số liệu thực tế, hãy ghi rõ nguồn và kiểm tra độ tin cậy.
+          </div>
+        `;
+      }
 
       const introductions = {
         math: `
           <h2>1. Kiến thức cần nhớ</h2>
-          <p>
-            Đây là phần tổng hợp kiến thức nền tảng của chủ đề
-            <strong>${title}</strong>.
-          </p>
+          <p>Đây là phần tổng hợp kiến thức nền tảng của chủ đề <strong>${escapeHTML(title)}</strong>.</p>
           <h2>2. Phương pháp học</h2>
-          <p>
-            Đọc kỹ định nghĩa, ghi nhớ công thức và xem xét
-            điều kiện áp dụng trước khi giải bài tập.
-          </p>
-          <h2>3. Luyện tập</h2>
-          <p>
-            Hãy tự giải bài tập theo từng bước, trình bày rõ ràng
-            và kiểm tra lại kết quả.
-          </p>
+          <p>Đọc kỹ định nghĩa, ghi nhớ công thức và xem xét điều kiện áp dụng trước khi giải bài tập.</p>
         `,
-
         literature: `
           <h2>1. Trọng tâm kiến thức</h2>
-          <p>
-            Chủ đề <strong>${title}</strong> thuộc phần
-            <strong>${part}</strong> của môn Ngữ văn.
-          </p>
+          <p>Chủ đề <strong>${escapeHTML(title)}</strong> thuộc phần <strong>${escapeHTML(part)}</strong> của môn Ngữ văn.</p>
           <h2>2. Cách triển khai</h2>
-          <p>
-            Xác định yêu cầu đề bài, tìm ý chính, lựa chọn dẫn chứng
-            phù hợp và sắp xếp lập luận theo trình tự hợp lý.
-          </p>
-          <h2>3. Ghi nhớ</h2>
-          <p>
-            Khi viết, cần diễn đạt mạch lạc, có liên kết giữa các ý
-            và tránh đưa dẫn chứng không liên quan.
-          </p>
+          <p>Xác định yêu cầu đề bài, tìm ý chính, lựa chọn dẫn chứng phù hợp và sắp xếp lập luận theo trình tự hợp lý.</p>
         `,
-
         english: `
           <h2>1. Key points</h2>
-          <p>
-            This lesson focuses on <strong>${title}</strong>
-            in the ${part} section.
-          </p>
+          <p>This lesson focuses on <strong>${escapeHTML(title)}</strong> in the ${escapeHTML(part)} section.</p>
           <h2>2. What to practise</h2>
-          <p>
-            Review the key language points, understand their usage
-            and practise with examples in context.
-          </p>
-          <h2>3. Remember</h2>
-          <p>
-            Try to use what you have learned in sentences,
-            short paragraphs and everyday communication.
-          </p>
+          <p>Review the key language points, understand their usage and practise with examples in context.</p>
         `,
-
         science: `
           <h2>1. Nội dung chính</h2>
-          <p>
-            Bài học <strong>${title}</strong> thuộc phân môn
-            <strong>${part}</strong> của Khoa học tự nhiên.
-          </p>
+          <p>Bài học <strong>${escapeHTML(title)}</strong> thuộc phân môn <strong>${escapeHTML(part)}</strong> của Khoa học tự nhiên.</p>
           <h2>2. Kiến thức cần nắm</h2>
-          <p>
-            Tìm hiểu khái niệm, hiện tượng, đặc điểm và mối liên hệ
-            giữa các kiến thức trong bài.
-          </p>
-          <h2>3. Vận dụng</h2>
-          <p>
-            Liên hệ kiến thức với các hiện tượng trong tự nhiên
-            và đời sống hằng ngày.
-          </p>
+          <p>Tìm hiểu khái niệm, hiện tượng, đặc điểm và mối liên hệ giữa các kiến thức trong bài.</p>
         `
       };
 
       return `
         <div class="lesson-intro">
-          <p>
-            📘 Môn học: <strong>${subjectName}</strong>
-          </p>
-          <p>
-            📂 Chuyên đề: <strong>${part}</strong>
-          </p>
+          <p>📘 Môn học: <strong>${escapeHTML(subjectName)}</strong></p>
+          <p>📂 Chuyên đề: <strong>${escapeHTML(part)}</strong></p>
         </div>
-
-        ${introductions[subjectKey]}
-
-        <div class="note-box">
-          <strong>✦ Ghi chú:</strong>
-          Nội dung này là khung ôn tập ban đầu.
-          Cần bổ sung bài giảng, ví dụ và bài tập chi tiết
-          theo đúng sách giáo khoa đang sử dụng.
+        <section class="material-section">
+          ${introductions[subjectKey]}
+        </section>
+        <section class="material-section">
+          <h2>3. Ví dụ minh họa</h2>
+          <p class="muted">Chưa có ví dụ cụ thể. Bổ sung trong kho <code>LESSON_MATERIALS</code>.</p>
+        </section>
+        <section class="material-section">
+          <h2>4. Ứng dụng thực tế / Dẫn chứng</h2>
+          <p class="muted">Chưa có dẫn chứng cụ thể. Với số liệu hoặc sự kiện, hãy ghi nguồn kiểm chứng.</p>
+        </section>
+        <section class="material-section">
+          <h2>5. Bài tập tự luyện</h2>
+          <p class="muted">Chưa có bài tập cụ thể. Bổ sung trong kho <code>LESSON_MATERIALS</code>.</p>
+        </section>
+        <section class="material-section">
+          <h2>6. Nguồn tham khảo</h2>
+          <p class="muted">Chưa thêm nguồn tham khảo.</p>
+        </section>
+        <div class="material-note">
+          ✦ Đây là khung nội dung. Muốn thêm bài giảng, ví dụ, bài tập và câu hỏi trắc nghiệm riêng,
+          hãy thêm dữ liệu ở <code>LESSON_MATERIALS</code> trong JavaScript.
         </div>
       `;
     }
-
+    const subjectName = SUBJECTS[subjectKey].name;
 
     // Mở trang môn học
     function openSubject(subjectKey) {
@@ -2055,7 +4242,9 @@
                     content: makeLessonContent(
                       subjectKey,
                       part,
-                      titles[index]
+                      titles[index],
+                      grade,
+                      term
                     )
                   };
                 }
@@ -2233,7 +4422,9 @@
                   content: makeLessonContent(
                     subjectKey,
                     part,
-                    title
+                    title,
+                    grade,
+                    term
                   )
                 });
               });
@@ -2507,41 +4698,145 @@
     }
 
 
+
     // ==========================================
-    // HỆ THỐNG KIỂM TRA NHANH
+    // HỆ THỐNG KIỂM TRA NHANH - NHIỀU CÂU
     // ==========================================
 
+    // Tạo bài trắc nghiệm
     function createQuiz() {
       if (!currentLesson) return;
-
-      const subjectName =
-        SUBJECTS[currentLesson.subjectKey].name;
 
       const question = $("#quizQuestion");
       const options = $("#quizOptions");
       const feedback = $("#quizFeedback");
+      const material = getLessonMaterial(
+        currentLesson.subjectKey,
+        currentLesson.part,
+        currentLesson.title,
+        currentLesson.grade,
+        currentLesson.term
+      );
 
-      question.textContent =
-        `Bài "${currentLesson.title}" thuộc môn học nào?`;
+      const customQuiz = Array.isArray(material?.quiz)
+        ? material.quiz
+        : [];
 
-      const choices = [
-        subjectName,
-        "Môn học khác",
-        "Không xác định",
-        "Tất cả các môn"
-      ];
+      const subjectName = SUBJECTS[currentLesson.subjectKey].name;
 
-      quizSelected = null;
+      activeQuizQuestions = customQuiz.length
+        ? customQuiz
+        : [{
+          question: `Bài "${currentLesson.title}" thuộc môn học nào?`,
+          options: [
+            subjectName,
+            "Môn học khác",
+            "Không xác định",
+            "Tất cả các môn"
+          ],
+          answer: 0,
+          explanation: `Bài "${currentLesson.title}" đang nằm trong mục ${subjectName}.`
+        }];
+
+      activeQuizIndex = 0;
+      activeQuizAnswers = Array(activeQuizQuestions.length).fill(null);
+
+      const result = $("#quizResult");
+      if (result) {
+        result.style.display = "none";
+        result.innerHTML = "";
+      }
+
+      $("#quizArea").querySelector("#quizQuestion").style.display = "";
+      options.style.display = "";
+      feedback.style.display = "";
+
+      const checkButton = $("#quizArea").querySelector(".primary-button");
+      if (checkButton) checkButton.style.display = "";
+
+      renderQuizQuestion();
+    }
+
+
+    // Hiển thị câu hỏi hiện tại
+    function renderQuizQuestion() {
+      const question = $("#quizQuestion");
+      const options = $("#quizOptions");
+      const feedback = $("#quizFeedback");
+      const progress = $("#quizProgress");
+
+      const prev = $("#quizPrev");
+      const next = $("#quizNext");
+      const checkButton = $("#quizArea").querySelector(".primary-button");
+
+      const quiz = activeQuizQuestions[activeQuizIndex];
+
+      if (!quiz) return;
+
+      // Kiểm tra cấu hình câu hỏi
+      if (
+        !Array.isArray(quiz.options) ||
+        quiz.options.length !== 4 ||
+        !Number.isInteger(quiz.answer) ||
+        quiz.answer < 0 ||
+        quiz.answer > 3
+      ) {
+        question.textContent =
+          "Câu hỏi này chưa được cấu hình hợp lệ.";
+
+        options.innerHTML = "";
+        feedback.textContent =
+          "Hãy kiểm tra mục quiz trong LESSON_MATERIALS.";
+
+        checkButton.disabled = true;
+        prev.disabled = activeQuizIndex === 0;
+        next.disabled = true;
+
+        return;
+      }
+
+      question.textContent = quiz.question;
+
+      progress.textContent =
+        `Câu ${activeQuizIndex + 1} / ${activeQuizQuestions.length}`;
+
+      quizCorrectIndex = quiz.answer;
+      quizExplanation = quiz.explanation || "";
+
+      quizSelected = activeQuizAnswers[activeQuizIndex];
 
       options.innerHTML = "";
+      feedback.textContent = "";
 
-      choices.forEach((choice, index) => {
+      const labels = ["A", "B", "C", "D"];
+      const savedAnswer = activeQuizAnswers[activeQuizIndex];
+
+      quiz.options.forEach((choice, index) => {
         const button = document.createElement("button");
 
         button.className = "quiz-option";
-        button.textContent = choice;
+        button.dataset.index = index;
+        button.textContent = `${labels[index]}. ${choice}`;
+
+        if (savedAnswer !== null) {
+          button.disabled = true;
+
+          if (index === savedAnswer) {
+            button.classList.add("selected");
+          }
+
+          if (index === quiz.answer) {
+            button.classList.add("correct");
+          }
+
+          if (index === savedAnswer && savedAnswer !== quiz.answer) {
+            button.classList.add("incorrect");
+          }
+        }
 
         button.addEventListener("click", () => {
+          if (activeQuizAnswers[activeQuizIndex] !== null) return;
+
           quizSelected = index;
 
           options.querySelectorAll("button").forEach(item => {
@@ -2549,14 +4844,37 @@
           });
 
           button.classList.add("selected");
-
-          feedback.textContent = "";
         });
 
         options.appendChild(button);
       });
 
-      feedback.textContent = "";
+      // Khôi phục kết quả nếu đã trả lời câu này
+      if (savedAnswer !== null) {
+        if (savedAnswer === quiz.answer) {
+          feedback.textContent = `🎉 Chính xác! ${quiz.explanation || ""}`;
+          feedback.style.color = "#39865d";
+        } else {
+          feedback.textContent =
+            `Chưa chính xác. Đáp án đúng là ${labels[quiz.answer]}. ` +
+            (quiz.explanation || "");
+
+          feedback.style.color = "#d16b82";
+        }
+
+        checkButton.disabled = true;
+      } else {
+        checkButton.disabled = false;
+      }
+
+      prev.disabled = activeQuizIndex === 0;
+
+      next.disabled = savedAnswer === null;
+
+      next.textContent =
+        activeQuizIndex === activeQuizQuestions.length - 1
+          ? "Xem kết quả →"
+          : "Câu tiếp →";
     }
 
 
@@ -2569,37 +4887,174 @@
         return;
       }
 
-      const correct =
-        SUBJECTS[currentLesson.subjectKey].name;
+      // Không cho trả lời hoặc tính điểm hai lần
+      if (activeQuizAnswers[activeQuizIndex] !== null) return;
 
-      const choices = $("#quizOptions")
-        .querySelectorAll("button");
+      const quiz = activeQuizQuestions[activeQuizIndex];
 
-      const selected = choices[quizSelected];
+      if (!quiz) return;
 
+      const buttons = $("#quizOptions").querySelectorAll("button");
       const feedback = $("#quizFeedback");
 
-      if (selected.textContent === correct) {
-        feedback.textContent =
-          "🎉 Chính xác! Bạn đã trả lời đúng.";
+      const selected = buttons[quizSelected];
+      const correctButton = buttons[quiz.answer];
 
+      // Lưu câu trả lời
+      activeQuizAnswers[activeQuizIndex] = quizSelected;
+
+      quizCorrectIndex = quiz.answer;
+      quizExplanation = quiz.explanation || "";
+
+      if (quizSelected === quizCorrectIndex) {
+        feedback.textContent = `🎉 Chính xác! ${quizExplanation}`;
         feedback.style.color = "#39865d";
 
         selected.classList.add("correct");
       } else {
         feedback.textContent =
-          `Chưa chính xác. Đáp án đúng là: ${correct}.`;
+          `Chưa chính xác. Đáp án đúng là ${["A", "B", "C", "D"][quizCorrectIndex]}. ` +
+          quizExplanation;
 
         feedback.style.color = "#d16b82";
 
         selected.classList.add("incorrect");
+
+        if (correctButton) {
+          correctButton.classList.add("correct");
+        }
       }
 
-      $("#quizOptions")
-        .querySelectorAll("button")
-        .forEach(button => {
-          button.disabled = true;
-        });
+      // Khóa các phương án sau khi trả lời
+      buttons.forEach(button => {
+        button.disabled = true;
+      });
+
+      $("#quizArea").querySelector(".primary-button").disabled = true;
+
+      // Mở nút chuyển câu
+      $("#quizNext").disabled = false;
+    }
+
+
+    // Câu trước
+    function prevQuizQuestion() {
+      if (activeQuizIndex <= 0) return;
+
+      activeQuizIndex--;
+
+      renderQuizQuestion();
+    }
+
+
+    // Câu tiếp
+    function nextQuizQuestion() {
+      if (activeQuizAnswers[activeQuizIndex] === null) {
+        showToast("Hãy trả lời câu hỏi trước nhé!");
+        return;
+      }
+
+      if (activeQuizIndex < activeQuizQuestions.length - 1) {
+        activeQuizIndex++;
+        renderQuizQuestion();
+      } else {
+        showQuizResult();
+      }
+    }
+
+
+    // Hiển thị kết quả cuối bài
+    function showQuizResult() {
+      const total = activeQuizQuestions.length;
+
+      const correct = activeQuizAnswers.filter(
+        (answer, index) =>
+          answer === activeQuizQuestions[index].answer
+      ).length;
+
+      const percentage = total
+        ? Math.round((correct / total) * 100)
+        : 0;
+
+      $("#quizProgress").style.display = "none";
+      $("#quizQuestion").style.display = "none";
+      $("#quizOptions").style.display = "none";
+      $("#quizFeedback").style.display = "none";
+
+      $("#quizArea").querySelector(".primary-button").style.display = "none";
+
+      $("#quizPrev").style.display = "none";
+      $("#quizNext").style.display = "none";
+
+      const result = $("#quizResult");
+
+      result.style.display = "block";
+      result.innerHTML = `
+    <div class="quiz-result-content">
+      <h3>🎉 Hoàn thành bài kiểm tra!</h3>
+
+      <p>Bạn đã trả lời đúng:</p>
+
+      <h2>${correct} / ${total}</h2>
+
+      <p>Điểm chính xác: ${percentage}%</p>
+
+      <p>
+        ${percentage >= 80
+          ? "Xuất sắc! Bạn đã nắm khá vững kiến thức."
+          : percentage >= 50
+            ? "Khá tốt! Hãy ôn lại những câu chưa đúng nhé."
+            : "Đừng nản nhé! Hãy xem lại bài học và thử lại."
+        }
+      </p>
+
+      <button type="button" id="quizRestart" class="primary-button">
+        Làm lại bài kiểm tra
+      </button>
+    </div>
+  `;
+
+      $("#quizRestart").addEventListener("click", () => {
+        createQuiz();
+      });
+    }
+
+    // Quản lý bài trắc nghiệm nhiều câu
+    let activeQuizQuestions = [];
+    let activeQuizIndex = 0;
+    let activeQuizAnswers = [];
+
+
+    // Kiểm tra đáp án
+    function checkQuizAnswer() {
+      if (!currentLesson) return;
+
+      if (quizSelected === null) {
+        showToast("Hãy chọn một đáp án trước nhé!");
+        return;
+      }
+
+      const buttons = $("#quizOptions").querySelectorAll("button");
+      const selected = buttons[quizSelected];
+      const correctButton = buttons[quizCorrectIndex];
+      const feedback = $("#quizFeedback");
+
+      if (quizSelected === quizCorrectIndex) {
+        feedback.textContent = `🎉 Chính xác! ${quizExplanation}`;
+        feedback.style.color = "#39865d";
+        selected.classList.add("correct");
+      } else {
+        feedback.textContent =
+          `Chưa chính xác. Đáp án đúng là ${["A", "B", "C", "D"][quizCorrectIndex]}. ` +
+          quizExplanation;
+        feedback.style.color = "#d16b82";
+        selected.classList.add("incorrect");
+        if (correctButton) correctButton.classList.add("correct");
+      }
+
+      buttons.forEach(button => {
+        button.disabled = true;
+      });
     }
 
 
