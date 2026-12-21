@@ -672,6 +672,159 @@
         font-size: 13px;
       }
     }
+
+    /* Phần giao diện còn thiếu */
+    .primary-button,
+    .secondary-button,
+    .save-button,
+    .tab-button,
+    .open-lesson-button,
+    .mini-save-button {
+      padding: 10px 18px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--pink-light);
+      color: #a65374;
+      font-weight: 700;
+    }
+
+    .primary-button {
+      background: var(--pink-dark);
+      color: white;
+    }
+
+    .tab-button.active {
+      background: var(--pink-dark);
+      color: white;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .lesson-detail {
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: var(--shadow);
+    }
+
+    .lesson-detail-top,
+    .lesson-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .lesson-tag,
+    .lesson-number,
+    .lesson-status {
+      color: var(--pink-dark);
+      font-size: .8rem;
+      font-weight: 800;
+    }
+
+    .lesson-intro {
+      margin-bottom: 14px;
+    }
+
+    .lesson-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .lesson-card,
+    .empty-state,
+    .progress-panel {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: white;
+    }
+
+    .lesson-card-info {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .lesson-nav-item {
+      display: block;
+      width: 100%;
+      padding: 9px 10px;
+      border: none;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    .lesson-nav-item:hover {
+      background: var(--pink-light);
+    }
+
+    .empty-state,
+    .progress-panel {
+      text-align: center;
+    }
+
+    .progress-number {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--pink-dark);
+    }
+
+    .progress-heading {
+      margin: 14px 0 4px;
+    }
+
+    .progress-wrap,
+    .progress-track {
+      height: 9px;
+      margin: 12px 0;
+      overflow: hidden;
+      border-radius: 99px;
+      background: var(--pink-light);
+    }
+
+    .progress-bar,
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      background: var(--pink-dark);
+    }
+
+    .footer-brand {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 90px;
+      z-index: 200;
+      transform: translateX(-50%);
+      padding: 10px 18px;
+      border-radius: 99px;
+      background: var(--text);
+      color: white;
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
   </style>
 </head>
 
@@ -1933,8 +2086,10 @@
 
         card.innerHTML = `
           <div class="subject-icon">${subject.icon}</div>
-          <h3>${subject.name}</h3>
-          <p>${subject.description}</p>
+          <div>
+            <h3>${subject.name}</h3>
+            <p>${subject.description}</p>
+          </div>
           <span class="arrow">→</span>
         `;
 
@@ -5841,12 +5996,12 @@ II. CÔNG THỨC VIẾT ĐOẠN VĂN 6–8 CÂU
 
 1. Công thức 6 câu:
 
-Câu 1: Nêu vấn đề nghị luận.
-Câu 2: Giải thích vấn đề.
+Câu 1: Nêu vấn đề nghị luận (dẫn dắt).
+Câu 2: Giải thích vấn đề (vì sao...).
 Câu 3: Nêu biểu hiện hoặc thực trạng.
 Câu 4: Phân tích nguyên nhân hoặc ý nghĩa.
 Câu 5: Nêu hậu quả hoặc dẫn chứng.
-Câu 6: Đưa ra bài học, giải pháp hoặc khẳng định vấn đề.
+Câu 6: Đưa ra bài học, giải pháp hoặc khẳng định vấn đề (liên hệ bản thân).
 
 2. Công thức 7 câu:
 
@@ -7989,6 +8144,14 @@ X. LỖI THƯỜNG GẶP
     let quizCorrectIndex = 0;
     let quizExplanation = "";
 
+    // Bài nào có trong LESSON_MATERIALS mà chưa có trong TOPICS thì tự thêm vào
+    Object.keys(LESSON_MATERIALS).forEach(key => {
+      const [grade, term, subject, part, title] = key.split("|");
+      const list = (TOPICS[subject][grade][term][part] ||= []);
+      if (!list.includes(title)) list.push(title);
+    });
+
+
     function getLessonMaterial(subjectKey, part, title, grade = currentGrade, term = currentTerm) {
       const key = [grade, term, subjectKey, part, title].join("|");
       return LESSON_MATERIALS[key] || null;
@@ -8121,8 +8284,6 @@ X. LỖI THƯỜNG GẶP
         </div>
       `;
     }
-    const subjectName = SUBJECTS[subjectKey].name;
-
     // Mở trang môn học
     function openSubject(subjectKey) {
       currentSubject = subjectKey;
@@ -8143,7 +8304,7 @@ X. LỖI THƯỜNG GẶP
       $("#subjectEyebrow").textContent =
         `GRADE ${currentGrade} · SEMESTER ${currentTerm}`;
 
-      currentPart = subject.parts[0];
+      currentPart = Object.keys(TOPICS[subjectKey][currentGrade][currentTerm])[0];
 
       renderSubjectLessons();
 
@@ -8158,7 +8319,7 @@ X. LỖI THƯỜNG GẶP
 
       tabs.innerHTML = "";
 
-      subject.parts.forEach(part => {
+      Object.keys(TOPICS[currentSubject][currentGrade][currentTerm]).forEach(part => {
         const button = document.createElement("button");
 
         button.className =
@@ -8562,29 +8723,10 @@ X. LỖI THƯỜNG GẶP
 
     // Thống kê trên trang chủ
     function updateHomeStats() {
-      const savedCount = $("#savedCount");
-      const completedCount = $("#completedCount");
-      const progressCount = $("#progressCount");
-
-      if (savedCount) {
-        savedCount.textContent = savedIds.length;
-      }
-
-      if (completedCount) {
-        completedCount.textContent = completedIds.length;
-      }
-
-      if (progressCount) {
-        const total = getAllLessons().length;
-
-        const percent = total
-          ? Math.round(
-            completedIds.length / total * 100
-          )
-          : 0;
-
-        progressCount.textContent = `${percent}%`;
-      }
+      const total = getAllLessons().length;
+      $("#savedCount").textContent = `${savedIds.length} bài học yêu thích`;
+      $("#progressText").textContent = `${completedIds.length} / ${total} bài đã hoàn thành`;
+      $("#homeProgress").style.width = `${total ? completedIds.length / total * 100 : 0}%`;
     }
 
 
@@ -8661,7 +8803,7 @@ X. LỖI THƯỜNG GẶP
       const query = keyword.trim().toLocaleLowerCase("vi");
 
       if (!query) {
-        showToast("Hãy nhập nội dung cần tìm");
+        goHome();
         return;
       }
 
@@ -8808,6 +8950,9 @@ X. LỖI THƯỜNG GẶP
       $("#quizArea").querySelector("#quizQuestion").style.display = "";
       options.style.display = "";
       feedback.style.display = "";
+      $("#quizProgress").style.display = "";
+      $("#quizPrev").style.display = "";
+      $("#quizNext").style.display = "";
 
       const checkButton = $("#quizArea").querySelector(".primary-button");
       if (checkButton) checkButton.style.display = "";
@@ -9081,39 +9226,6 @@ X. LỖI THƯỜNG GẶP
     let activeQuizQuestions = [];
     let activeQuizIndex = 0;
     let activeQuizAnswers = [];
-
-
-    // Kiểm tra đáp án
-    function checkQuizAnswer() {
-      if (!currentLesson) return;
-
-      if (quizSelected === null) {
-        showToast("Hãy chọn một đáp án trước nhé!");
-        return;
-      }
-
-      const buttons = $("#quizOptions").querySelectorAll("button");
-      const selected = buttons[quizSelected];
-      const correctButton = buttons[quizCorrectIndex];
-      const feedback = $("#quizFeedback");
-
-      if (quizSelected === quizCorrectIndex) {
-        feedback.textContent = `🎉 Chính xác! ${quizExplanation}`;
-        feedback.style.color = "#39865d";
-        selected.classList.add("correct");
-      } else {
-        feedback.textContent =
-          `Chưa chính xác. Đáp án đúng là ${["A", "B", "C", "D"][quizCorrectIndex]}. ` +
-          quizExplanation;
-        feedback.style.color = "#d16b82";
-        selected.classList.add("incorrect");
-        if (correctButton) correctButton.classList.add("correct");
-      }
-
-      buttons.forEach(button => {
-        button.disabled = true;
-      });
-    }
 
 
     // Tạo câu hỏi mỗi khi mở bài học
